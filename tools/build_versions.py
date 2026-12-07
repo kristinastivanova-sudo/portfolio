@@ -159,7 +159,7 @@ PRODUCT_ALL = [  # applied to every page after the enterprise wording
 PRODUCT_INDEX = [
     ('>Full-funnel growth, scaled with AI</h1>', '>Growth marketer, moving into AI products</h1>'),
     ("I'm Kristina, a growth marketing manager with 10+ years across EdTech, mobile apps, SaaS and marketplaces. I own paid media, lifecycle and conversion, and build AI-enabled workflows that make marketing faster and more measurable.",
-     "I'm Kristina. I've spent 10+ years in growth marketing, trained in UX, and now design and build with AI: from research and prototypes to a live store built with Claude. I'm looking to move into product and go deeper into building AI products."),
+     "I'm Kristina, a growth marketer with UX training. I now design and build with AI: from research and prototypes to a live store built with Claude. I'm looking to move into product and go deeper into building AI products."),
     ("I connect Claude directly to the ad platforms, analytics, CRM and design tools, so reporting, segmentation and creative production are faster and more consistent. I review and approve every change, and nothing goes live without my sign-off.",
      "Claude is connected to my tools through MCP connectors (the ad platforms, analytics, CRM and design tools), so it works with live data, not copy-paste. Reporting, segmentation and creative production are faster, and I review and approve every change before anything goes live."),
     ("UX case studies showing how I use research and design to diagnose and fix conversion problems inside the product.",
