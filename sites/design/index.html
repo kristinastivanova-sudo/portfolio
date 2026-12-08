@@ -70,10 +70,44 @@ section[id]{scroll-margin-top:150px}
 @media (max-width:760px){.toc{top:83px}}
 </style>
 <style>
-.bigcard .bc-media img{transition:filter 300ms ease}
-.bigcard:hover .bc-media img{filter:brightness(1.03)}
-@media (max-width:900px){.bc-grid{grid-template-columns:minmax(0,1fr) !important;gap:32px !important}.bc-text{order:2 !important}.bc-shape{width:80% !important;height:46% !important;top:6% !important}}
-.bigcard:hover .bigcard-cta{text-decoration:underline;text-underline-offset:4px}
+.work{background:#F5EFE6;padding:clamp(64px,7vw,96px) 0 clamp(72px,7.5vw,104px)}
+.work .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.work .head{text-align:center;margin-bottom:clamp(32px,4vw,56px)}
+.work .eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5C5762;margin-bottom:12px}
+.work .head h2{margin:0 auto;max-width:760px;font-family:'Schibsted Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,48px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+.wcards{display:grid;gap:24px;list-style:none;margin:0;padding:0}
+.wcard{position:relative;background:#FFFDFA;border:1px solid #E9E2D6;border-radius:32px;overflow:hidden;transition:box-shadow .3s ease,border-color .3s ease,transform .3s ease}
+.wmedia{--h:clamp(300px,39vw,560px);display:flex;justify-content:center;padding:clamp(24px,3.4vw,48px) 24px 0}
+.wmedia img{height:var(--h);width:auto;max-width:100%;object-fit:contain;margin-top:calc(var(--h) * var(--lift,0));margin-bottom:calc(var(--h) * var(--trim,0) * -1);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.wbody{text-align:center;padding:24px 32px 64px;max-width:760px;margin:0 auto}
+.wname{font-size:15px;font-weight:600;color:#300045;margin:0 0 10px}
+.wbody h3{margin:0 0 12px;font-family:'Schibsted Grotesk',sans-serif;font-weight:700;font-size:clamp(26px,2.7vw,38px);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+.wbody h3 a{color:inherit;text-decoration:none;outline:none}
+.wbody h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.wbody p{margin:0 auto 28px;max-width:540px;font-size:18px;line-height:1.5;color:#5C5762;text-wrap:pretty}
+.wbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border:1.5px solid #300045;border-radius:12px;color:#300045;font-size:17px;font-weight:600;transition:background .2s ease,color .2s ease}
+.wbtn svg{transition:transform .25s ease}
+@media (hover:hover){
+ .wcard:hover{box-shadow:0 24px 60px rgba(48,0,69,.10);border-color:#DDD3C2;transform:translateY(-2px)}
+ .wcard:hover .wmedia img{transform:scale(1.02)}
+ .wcard:hover .wbtn{background:#300045;color:#FFFDFA}
+ .wcard:hover .wbtn svg{transform:translateX(4px)}
+}
+.wcard:has(a:focus-visible){outline:3px solid #300045;outline-offset:4px}
+.wcard:has(a:focus-visible) .wbtn{background:#300045;color:#FFFDFA}
+@media (prefers-reduced-motion:reduce){.wcard,.wmedia img,.wbtn,.wbtn svg{transition:none}.wcard:hover{transform:none}.wcard:hover .wmedia img{transform:none}}
+@media (max-width:640px){
+ .work .wrap{padding:0 16px}
+ .wcards{gap:16px}
+ .wcard{border-radius:24px}
+ .wmedia{padding:20px 8px 0;display:block}
+ .wmedia img{width:100%;height:auto;margin-top:0;margin-bottom:0}
+ .wmedia.phones{padding:16px 0 0}
+ .wmedia.phones img{margin-bottom:-4%}
+ .wbody{padding:20px 20px 32px}
+ .wbody h3{font-size:26px}
+ .wbody p{font-size:17px;margin-bottom:24px}
+}
 @media (max-width:760px){.hero-photo{display:none !important}.hero{padding-top:48px !important;padding-bottom:72px !important}}
 </style>
 </head>
@@ -131,83 +165,46 @@ section[id]{scroll-margin-top:150px}
 </div>
 </section>
 
-<section id="work" style="padding: 0 0 0">
-<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 56px; box-sizing: border-box"><div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5762">Selected work</div>
-<h2 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.08; letter-spacing: -0.025em">Four case studies, from research to a live product</h2>
-</div></div>
-<a class="bigcard" href="/homefans-design.html" style="display: block; position: relative; overflow: hidden; text-decoration: none; color: #FFFDFA; background: #001A53">
-<div class="bc-shape" aria-hidden="true" data-px="60" style="position: absolute; top: 12%; height: 76%; width: 58%; right: 0; border-radius: 999px 0 0 999px; background: #0D2F73"></div>
-<div class="bc-grid" style="position: relative; max-width: 1200px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) 24px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center">
-<div class="bc-text" style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
-<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="background: #FFC94C; color: #040005; font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 999px">Concepts</span><span style="font-size: 15px; color: rgba(255,253,250,0.8); font-weight: 500">Homefans · Football travel marketplace</span></div>
-<h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.1; letter-spacing: -0.02em">Helping fans find the matchday that fits their trip</h3>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: rgba(255,253,250,0.8)">A design system pulled together from four sources, then two match-first concepts built with it: club pages in three states and an experience finder.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px"><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,253,250,0.35)">Design system</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,253,250,0.35)">UX/UI</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,253,250,0.35)">Desktop &amp; mobile</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,253,250,0.35)">Clickable prototypes</span></div>
-<span class="bigcard-cta" style="font-size: 17px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; padding-top: 8px">View case study <span aria-hidden="true">→</span></span>
-</div>
-<div class="bc-media">
-<img src="/assets/mock/homefans.webp" alt="The Homefans club page concept on desktop and the experience finder on a phone" data-px="18" style="display: block; width: 100%; height: auto; will-change: transform">
-</div>
-</div>
-</a>
-<a class="bigcard bc-rev" href="/drops-of-emotions.html" style="display: block; position: relative; overflow: hidden; text-decoration: none; color: #040005; background: #F5E9EB">
-<div class="bc-shape" aria-hidden="true" data-px="60" style="position: absolute; top: 12%; height: 76%; width: 58%; left: 0; border-radius: 0 999px 999px 0; background: #EBD3DA"></div>
-<div class="bc-grid" style="position: relative; max-width: 1200px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) 24px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: center">
-<div class="bc-text" style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start; order: 2">
-<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="background: #300045; color: #FFFDFA; font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 999px">Live</span><span style="font-size: 15px; color: #5C5762; font-weight: 500">Drops of Emotions · Handmade jewellery</span></div>
-<h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.1; letter-spacing: -0.02em">From redesign to a live online shop for a handmade brand</h3>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #5C5762">A refreshed identity and a guided order form, critiqued and redesigned, then a new shop designed in Claude Design and built with Claude: Stripe checkout, courier integration and its own admin.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px"><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(4,0,5,0.16)">Brand</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(4,0,5,0.16)">UX/UI</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(4,0,5,0.16)">Built with Claude</span></div>
-<span class="bigcard-cta" style="font-size: 17px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; padding-top: 8px">View case study <span aria-hidden="true">→</span></span>
-</div>
-<div class="bc-media">
-<img src="/assets/mock/drops.webp" alt="The Drops of Emotions home page and custom order form" data-px="18" loading="lazy" style="display: block; width: 100%; height: auto; will-change: transform">
-</div>
-</div>
-</a>
-<a class="bigcard" href="/learnify.html" style="display: block; position: relative; overflow: hidden; text-decoration: none; color: #040005; background: #E4E6FF">
-<div class="bc-shape" aria-hidden="true" data-px="60" style="position: absolute; top: 12%; height: 76%; width: 58%; right: 0; border-radius: 999px 0 0 999px; background: #D2D5FA"></div>
-<div class="bc-grid" style="position: relative; max-width: 1200px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) 24px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center">
-<div class="bc-text" style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
-<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="font-size: 15px; color: #5C5762; font-weight: 500">Learnify Academy · E-learning</span></div>
-<h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.1; letter-spacing: -0.02em">Helping motivated learners finish what they start</h3>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #5C5762">Five user interviews, a first version and an honest critique of it, then a redesigned course builder and checkout for mobile and desktop.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px"><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(4,0,5,0.16)">Research</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(4,0,5,0.16)">UX/UI</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(4,0,5,0.16)">Clickable prototype</span></div>
-<span class="bigcard-cta" style="font-size: 17px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; padding-top: 8px">View case study <span aria-hidden="true">→</span></span>
-</div>
-<div class="bc-media">
-<img src="/assets/mock/learnify.webp" alt="Learnify home, module picker and course review screens" data-px="18" loading="lazy" style="display: block; width: 100%; height: auto; will-change: transform">
-</div>
-</div>
-</a>
-<a class="bigcard bc-rev" href="/mymultisport.html" style="display: block; position: relative; overflow: hidden; text-decoration: none; color: #040005; background: #EBEDFA">
-<div class="bc-shape" aria-hidden="true" data-px="60" style="position: absolute; top: 12%; height: 76%; width: 58%; left: 0; border-radius: 0 999px 999px 0; background: #DADEF5"></div>
-<div class="bc-grid" style="position: relative; max-width: 1200px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) 24px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: center">
-<div class="bc-text" style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start; order: 2">
-<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="font-size: 15px; color: #5C5762; font-weight: 500">MyMultiSport · Fitness benefits app</span></div>
-<h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.1; letter-spacing: -0.02em">Adding activity scheduling, then making it better</h3>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #5C5762">An MVP that turns a digital membership card into a daily companion, then a redesign that took booking from about 10 screens down to 3 steps.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px"><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(4,0,5,0.16)">MVP feature</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(4,0,5,0.16)">UX/UI</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(4,0,5,0.16)">v1 → v2</span></div>
-<span class="bigcard-cta" style="font-size: 17px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; padding-top: 8px">View case study <span aria-hidden="true">→</span></span>
-</div>
-<div class="bc-media">
-<img src="/assets/mock/multisport.webp" alt="MyMultiSport activities, add activity and booking screens" data-px="18" loading="lazy" style="display: block; width: 100%; height: auto; will-change: transform">
-</div>
-</div>
-</a>
+<section id="work" class="work" aria-labelledby="work-h"><div class="wrap">
+<div class="head"><div class="eyebrow">Selected work</div><h2 id="work-h">Four case studies, from first interview to live shop</h2></div>
+<ul class="wcards">
+<li class="wcard">
+<div class="wmedia wide" style="--lift:.04;--trim:.028"><img src="/assets/mock/homefans.webp" width="1600" height="846" alt="Homefans club page on desktop and the experience finder on a phone"></div>
+<div class="wbody"><div class="wname">Homefans</div>
+<h3><a href="/homefans-design.html">Helping fans find the matchday that fits their trip</a></h3>
+<p>One design system and two match-first concepts for a football travel marketplace.</p>
+<span class="wbtn" aria-hidden="true">View case study <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></li>
+<li class="wcard">
+<div class="wmedia wide" style="--trim:0"><img src="/assets/mock/drops.webp" width="1441" height="984" alt="Drops of Emotions home page and the guided order form" loading="lazy"></div>
+<div class="wbody"><div class="wname">Drops of Emotions</div>
+<h3><a href="/drops-of-emotions.html">From a redesign to a live online shop</a></h3>
+<p>A new identity, a guided order form and a shop built with Claude for a handmade jewellery brand.</p>
+<span class="wbtn" aria-hidden="true">View case study <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></li>
+<li class="wcard">
+<div class="wmedia phones" style="--trim:.05"><img src="/assets/mock/learnify.webp" width="1221" height="922" alt="Three Learnify Academy phone screens: home, pick your modules and course review" loading="lazy"></div>
+<div class="wbody"><div class="wname">Learnify Academy</div>
+<h3><a href="/learnify.html">Helping motivated learners finish what they start</a></h3>
+<p>Five interviews, an honest critique of my first version and a redesigned course builder.</p>
+<span class="wbtn" aria-hidden="true">View case study <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></li>
+<li class="wcard">
+<div class="wmedia phones" style="--trim:.05"><img src="/assets/mock/multisport.webp" width="1221" height="921" alt="Three MyMultiSport phone screens: activities, add activity and review and book" loading="lazy"></div>
+<div class="wbody"><div class="wname">MyMultiSport</div>
+<h3><a href="/mymultisport.html">Booking a class in 3 steps, down from about 10 screens</a></h3>
+<p>An activity-scheduling MVP for a fitness benefits app, then the redesign that simplified it.</p>
+<span class="wbtn" aria-hidden="true">View case study <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></li>
+</ul></div>
 </section>
 
-<section id="how" style="background: #F5EFE6">
+<section id="how" style="background: #FFFDFA">
 <div style="max-width: 1200px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 48px">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5762">How I work</div>
 <h2 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.08; letter-spacing: -0.025em">From a real problem to something people can use</h2>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
-<div style="background: #FFFDFA; border: 1px solid #E9E2D6; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 800; font-size: 15px; color: #300045">01</span><h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.25">Start with the problem</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5C5762">Talking to users before designing. Five interviews shaped Learnify's course builder, and looking back at my own first versions led to better second ones.</p></div>
-<div style="background: #FFFDFA; border: 1px solid #E9E2D6; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 800; font-size: 15px; color: #300045">02</span><h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.25">Design in a system</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5C5762">Tokens named by their job, not their colour. For Homefans I pulled four sources into one design system, then built every concept from it.</p></div>
-<div style="background: #FFFDFA; border: 1px solid #E9E2D6; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 800; font-size: 15px; color: #300045">03</span><h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.25">Prototype and ship with AI</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5C5762">Clickable prototypes in Figma and Claude Design, and a live store built with Claude. AI does the legwork; I make the calls and review every change.</p></div>
+<div style="background: #F5EFE6; border: 1px solid #E9E2D6; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 800; font-size: 15px; color: #300045">01</span><h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.25">Start with the problem</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5C5762">Talking to users before designing. Five interviews shaped Learnify's course builder, and looking back at my own first versions led to better second ones.</p></div>
+<div style="background: #F5EFE6; border: 1px solid #E9E2D6; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 800; font-size: 15px; color: #300045">02</span><h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.25">Design in a system</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5C5762">Tokens named by their job, not their colour. For Homefans I pulled four sources into one design system, then built every concept from it.</p></div>
+<div style="background: #F5EFE6; border: 1px solid #E9E2D6; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 800; font-size: 15px; color: #300045">03</span><h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.25">Prototype and ship with AI</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5C5762">Clickable prototypes in Figma and Claude Design, and a live store built with Claude. AI does the legwork; I make the calls and review every change.</p></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
 <div style="border-top: 1px solid #E9E2D6; padding-top: 24px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 20px">A growth background</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5C5762">Before design, I ran paid ads, email and funnels for startups. So I design with the numbers in mind: what a page needs to convert, and how to measure whether it does.</p></div>
