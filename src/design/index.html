@@ -70,42 +70,78 @@ section[id]{scroll-margin-top:150px}
 </style>
 <style>
 .work{background:#F5EFE6;padding:clamp(64px,7vw,96px) 0 clamp(72px,7.5vw,104px)}
-.work .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-.work .head{text-align:center;margin-bottom:clamp(32px,4vw,56px)}
-.work .eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5C5762;margin-bottom:12px}
-.work .head h2{margin:0 auto;max-width:760px;font-family:'Schibsted Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,48px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
-.wcards{display:grid;gap:24px;list-style:none;margin:0;padding:0}
-.wcard{position:relative;background:#FFFDFA;border:1px solid #E9E2D6;border-radius:32px;overflow:hidden;transition:box-shadow .3s ease,border-color .3s ease,transform .3s ease}
-.wmedia{--h:clamp(300px,39vw,560px);display:flex;justify-content:center;padding:clamp(24px,3.4vw,48px) 24px 0}
-.wmedia img{height:var(--h);width:auto;max-width:100%;object-fit:contain;margin-top:calc(var(--h) * var(--lift,0));margin-bottom:calc(var(--h) * var(--trim,0) * -1);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.wbody{text-align:center;padding:24px 32px 64px;max-width:760px;margin:0 auto}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5C5762;margin-bottom:12px}
+.sec-h{margin:0;font-family:'Schibsted Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,48px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+.work .head{margin-bottom:clamp(32px,4vw,56px)}
+.wcards{display:grid;gap:28px;list-style:none;margin:0;padding:0}
+.wcard{position:relative;background:#FFFDFA;border:1px solid #E9E2D6;border-radius:32px;overflow:hidden;transition:box-shadow .3s ease,border-color .3s ease}
+.wtxt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:end;padding:clamp(28px,4vw,56px) clamp(24px,4vw,56px) 0}
 .wname{font-size:15px;font-weight:600;color:#300045;margin:0 0 10px}
-.wbody h3{margin:0 0 12px;font-family:'Schibsted Grotesk',sans-serif;font-weight:700;font-size:clamp(26px,2.7vw,38px);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
-.wbody h3 a{color:inherit;text-decoration:none;outline:none}
-.wbody h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
-.wbody p{margin:0 auto 28px;max-width:540px;font-size:18px;line-height:1.5;color:#5C5762;text-wrap:pretty}
+.wtxt h3{margin:0;font-family:'Schibsted Grotesk',sans-serif;font-weight:700;font-size:clamp(26px,2.9vw,40px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+.wtxt h3 a{color:inherit;text-decoration:none;outline:none}
+.wtxt h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:2}
+.wtxt p{margin:0 0 18px;font-size:18px;line-height:1.5;color:#5C5762;text-wrap:pretty}
 .wbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border:1.5px solid #300045;border-radius:12px;color:#300045;font-size:17px;font-weight:600;transition:background .2s ease,color .2s ease}
 .wbtn svg{transition:transform .25s ease}
+/* screens rise out of the card's bottom edge; --ar is the image's width/height, --f the share of it that shows */
+.wmedia{position:relative;overflow:hidden;margin-top:clamp(28px,3.4vw,48px);aspect-ratio:calc(var(--ar) / (0.86 * var(--f)))}
+.wmedia img{position:absolute;left:7%;top:0;width:86%;height:auto;max-width:none;will-change:transform}
 @media (hover:hover){
- .wcard:hover{box-shadow:0 24px 60px rgba(48,0,69,.10);border-color:#DDD3C2;transform:translateY(-2px)}
- .wcard:hover .wmedia img{transform:scale(1.02)}
+ .wcard:hover{box-shadow:0 24px 60px rgba(48,0,69,.10);border-color:#DDD3C2}
  .wcard:hover .wbtn{background:#300045;color:#FFFDFA}
  .wcard:hover .wbtn svg{transform:translateX(4px)}
 }
 .wcard:has(a:focus-visible){outline:3px solid #300045;outline-offset:4px}
 .wcard:has(a:focus-visible) .wbtn{background:#300045;color:#FFFDFA}
-@media (prefers-reduced-motion:reduce){.wcard,.wmedia img,.wbtn,.wbtn svg{transition:none}.wcard:hover{transform:none}.wcard:hover .wmedia img{transform:none}}
+/* tools */
+.tools{border-top:1px solid #E9E2D6;padding:40px 0}
+.tools-in{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:center}
+.tools h2{margin:0;font-family:'Schibsted Grotesk',sans-serif;font-size:22px;font-weight:700;line-height:1.2;letter-spacing:-.02em}
+.trow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.tool{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:18px;background:#F5EFE6}
+.tool svg{width:40px;height:40px;margin-bottom:4px}
+.tool b{font-size:16px;line-height:1.2}.tool span{font-size:14px;color:#5C5762;line-height:1.35}
+/* now building */
+.now{background:#300045;color:#FFFDFA;padding:clamp(72px,8vw,112px) 0}
+.now-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#FFC94C;color:#040005;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;margin-bottom:20px}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#040005;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.now .sec-h{color:#FFFDFA}
+.now p{color:rgba(255,253,250,.82);font-size:19px;line-height:1.55;margin:18px 0 0;max-width:480px}
+.now ul{margin:24px 0 32px;padding:0;list-style:none;display:grid;gap:12px;color:rgba(255,253,250,.9);font-size:17px}
+.now li{padding-left:28px;position:relative}.now li::before{content:"";position:absolute;left:0;top:.7em;width:14px;height:2px;background:#FFC94C}
+.now a.out{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border:1.5px solid #FFFDFA;border-radius:12px;color:#FFFDFA;font-size:17px;font-weight:600;text-decoration:none}
+.now a.out:hover{background:#FFFDFA;color:#300045}
+.now .shot{justify-self:center;width:100%;max-width:420px;height:auto}
+/* growth */
+.growth{border-top:1px solid #E9E2D6;padding:clamp(72px,8vw,112px) 0}
+.growth-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.growth .lead{font-size:clamp(18px,1.5vw,20px);line-height:1.55;color:#5C5762;margin:16px 0 0;max-width:520px}
+.stats{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.stat{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 24px;align-items:center;background:#F5EFE6;border-radius:20px;padding:24px 28px}
+.stat b{font-family:'Schibsted Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,3vw,40px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.stat span{color:#5C5762;font-size:17px;line-height:1.4}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.pill::before{animation:none}.wcard,.wbtn,.wbtn svg{transition:none}}
+@media (max-width:900px){
+ .wtxt,.now-in,.growth-in{grid-template-columns:minmax(0,1fr)}
+ .tools-in{grid-template-columns:minmax(0,1fr);gap:20px}
+ .trow{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media (max-width:640px){
- .work .wrap{padding:0 16px}
- .wcards{gap:16px}
- .wcard{border-radius:24px}
- .wmedia{padding:20px 8px 0;display:block}
- .wmedia img{width:100%;height:auto;margin-top:0;margin-bottom:0}
- .wmedia.phones{padding:16px 0 0}
- .wmedia.phones img{margin-bottom:-4%}
- .wbody{padding:20px 20px 32px}
- .wbody h3{font-size:26px}
- .wbody p{font-size:17px;margin-bottom:24px}
+ .wrap{padding:0 16px}
+ .wcards{gap:16px}.wcard{border-radius:24px}
+ .wtxt{padding:24px 20px 0;gap:12px}
+ .wtxt h3{font-size:26px}.wtxt p{font-size:17px}
+ .wmedia{margin-top:24px;aspect-ratio:calc(var(--ar) / (0.92 * var(--f)))}
+ .wmedia img{left:4%;width:92%}
+ .trow{grid-template-columns:minmax(0,1fr);gap:8px}
+ .tool{display:grid;grid-template-columns:36px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:2px;align-items:center;padding:14px 16px}
+ .tool svg{grid-row:1 / 3;width:36px;height:36px;margin:0}
+ .now .shot{max-width:300px}
+ .stat{grid-template-columns:minmax(0,1fr);padding:20px 22px}
 }
 @media (max-width:760px){.hero-photo{display:none !important}.hero{padding-top:48px !important;padding-bottom:72px !important}}
 </style>
@@ -164,35 +200,40 @@ section[id]{scroll-margin-top:150px}
 </div>
 </section>
 
+<section class="tools" aria-labelledby="tools-h"><div class="wrap tools-in">
+<h2 id="tools-h">What I design and build with</h2>
+<ul class="trow"><li class="tool rv"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="2" width="8" height="12" rx="4" fill="#F24E1E"/><rect x="20" y="2" width="8" height="12" rx="4" fill="#FF7262"/><rect x="12" y="14" width="8" height="12" rx="4" fill="#A259FF"/><circle cx="24" cy="20" r="4" fill="#1ABCFE"/><rect x="12" y="26" width="8" height="12" rx="4" fill="#0ACF83"/></svg><b>Figma</b><span>Flows, UI, prototypes</span></li><li class="tool rv"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="7" width="22" height="22" rx="3" fill="#FFC94C"/><rect x="13" y="13" width="22" height="22" rx="3" fill="#9747FF"/></svg><b>FigJam</b><span>Research and journeys</span></li><li class="tool rv"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#D97757" d="M20 3l2.2 12.8L33 9l-8.6 9.8L37 20l-12.6 1.2L33 31l-10.8-6.8L20 37l-2.2-12.8L7 31l8.6-9.8L3 20l12.6-1.2L7 9l10.8 6.8z"/></svg><b>Claude Design</b><span>Design systems, concepts</span></li><li class="tool rv"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#F0EBE3"/><path fill="#D97757" d="M20 8l1.6 9.2L29 12l-6 7.2L32 20l-9 .8L29 28l-7.4-5L20 32l-1.6-9L11 28l6-7.2L8 20l9-.8L11 12l7.4 5.2z"/></svg><b>Claude</b><span>Building and shipping</span></li><li class="tool rv"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#300045"/><path d="M6 17l14-7 14 7-14 7z" fill="#FFC94C"/><path d="M12 21v6c0 2 4 4 8 4s8-2 8-4v-6l-8 4z" fill="#FFFDFA"/></svg><b>UX Academy</b><span>Trained at Designlab</span></li></ul></div></section>
+
 <section id="work" class="work" aria-labelledby="work-h"><div class="wrap">
-<div class="head"><div class="eyebrow">Selected work</div><h2 id="work-h">Four case studies, from first interview to live shop</h2></div>
+<div class="head"><div class="eyebrow">Selected work</div><h2 id="work-h" class="sec-h">Four case studies, from first interview to live shop</h2></div>
 <ul class="wcards">
 <li class="wcard">
-<div class="wmedia wide" style="--lift:.04;--trim:.028"><img src="assets/mock/homefans.webp" width="1600" height="846" alt="Homefans club page on desktop and the experience finder on a phone"></div>
-<div class="wbody"><div class="wname">Homefans</div>
-<h3><a href="homefans-design.html">Helping fans find the matchday that fits their trip</a></h3>
-<p>One design system and two match-first concepts for a football travel marketplace.</p>
-<span class="wbtn" aria-hidden="true">View case study <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></li>
+<div class="wtxt"><div><div class="wname">Homefans</div><h3><a href="homefans-design.html">Helping fans find the matchday that fits their trip</a></h3></div>
+<div><p>One design system and two match-first concepts for a football travel marketplace.</p><span class="wbtn" aria-hidden="true">View case study <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+<div class="wmedia" style="--ar:1.3781;--f:.645"><img src="assets/mock/homefans.webp" width="1600" height="1161" alt="Homefans club page and the experience finder on desktop" data-rise></div></li>
 <li class="wcard">
-<div class="wmedia wide" style="--trim:0"><img src="assets/mock/drops.webp" width="1441" height="984" alt="Drops of Emotions home page and the guided order form" loading="lazy"></div>
-<div class="wbody"><div class="wname">Drops of Emotions</div>
-<h3><a href="drops-of-emotions.html">From a redesign to a live online shop</a></h3>
-<p>A new identity, a guided order form and a shop built with Claude for a handmade jewellery brand.</p>
-<span class="wbtn" aria-hidden="true">View case study <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></li>
+<div class="wtxt"><div><div class="wname">Drops of Emotions</div><h3><a href="drops-of-emotions.html">From a redesign to a live online shop</a></h3></div>
+<div><p>A new identity, a guided order form and a shop built with Claude for a handmade jewellery brand.</p><span class="wbtn" aria-hidden="true">View case study <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+<div class="wmedia" style="--ar:1.5233;--f:.688"><img src="assets/mock/drops.webp" width="1441" height="946" alt="Drops of Emotions home page and the guided order form" data-rise loading="lazy"></div></li>
 <li class="wcard">
-<div class="wmedia phones" style="--trim:.05"><img src="assets/mock/learnify.webp" width="1221" height="922" alt="Three Learnify Academy phone screens: home, pick your modules and course review" loading="lazy"></div>
-<div class="wbody"><div class="wname">Learnify Academy</div>
-<h3><a href="learnify.html">Helping motivated learners finish what they start</a></h3>
-<p>Five interviews, an honest critique of my first version and a redesigned course builder.</p>
-<span class="wbtn" aria-hidden="true">View case study <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></li>
+<div class="wtxt"><div><div class="wname">Learnify Academy</div><h3><a href="learnify.html">Helping motivated learners finish what they start</a></h3></div>
+<div><p>Five interviews, an honest critique of my first version and a redesigned course builder.</p><span class="wbtn" aria-hidden="true">View case study <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+<div class="wmedia" style="--ar:1.3750;--f:.58"><img src="assets/mock/learnify.webp" width="1221" height="888" alt="Three Learnify Academy phone screens: home, pick your modules and course review" data-rise loading="lazy"></div></li>
 <li class="wcard">
-<div class="wmedia phones" style="--trim:.05"><img src="assets/mock/multisport.webp" width="1221" height="921" alt="Three MyMultiSport phone screens: activities, add activity and review and book" loading="lazy"></div>
-<div class="wbody"><div class="wname">MyMultiSport</div>
-<h3><a href="mymultisport.html">Booking a class in 3 steps, down from about 10 screens</a></h3>
-<p>An activity-scheduling MVP for a fitness benefits app, then the redesign that simplified it.</p>
-<span class="wbtn" aria-hidden="true">View case study <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></li>
+<div class="wtxt"><div><div class="wname">MyMultiSport</div><h3><a href="mymultisport.html">Booking a class in 3 steps, down from about 10 screens</a></h3></div>
+<div><p>An activity-scheduling MVP for a fitness benefits app, then the redesign that simplified it.</p><span class="wbtn" aria-hidden="true">View case study <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+<div class="wmedia" style="--ar:1.3766;--f:.58"><img src="assets/mock/multisport.webp" width="1221" height="887" alt="Three MyMultiSport phone screens: activities, add activity and review and book" data-rise loading="lazy"></div></li>
 </ul></div>
 </section>
+
+<section id="now" class="now" aria-labelledby="now-h"><div class="wrap now-in">
+<div class="rv"><span class="pill">In development</span>
+<h2 id="now-h" class="sec-h">Now building: Semgen</h2>
+<p>My own AI product: an SEO workspace for marketers who aren't SEO specialists.</p>
+<ul><li>The idea, the scope and every product decision are mine</li><li>Built with Claude Code, which I direct and review</li></ul>
+<a class="out" href="https://semgen.io" target="_blank" rel="noopener">Visit semgen.io →</a></div>
+<img class="shot" src="assets/semgen.webp" width="954" height="1000" alt="The Semgen website: Your SEO, planned, drafted and measured" loading="lazy" data-px="40">
+</div></section>
 
 <section id="how" style="background: #FFFDFA">
 <div style="max-width: 1200px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 48px">
@@ -205,13 +246,17 @@ section[id]{scroll-margin-top:150px}
 <div style="background: #F5EFE6; border: 1px solid #E9E2D6; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 800; font-size: 15px; color: #300045">02</span><h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.25">Design in a system</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5C5762">Tokens named by their job, not their colour. For Homefans I pulled four sources into one design system, then built every concept from it.</p></div>
 <div style="background: #F5EFE6; border: 1px solid #E9E2D6; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 800; font-size: 15px; color: #300045">03</span><h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.25">Prototype and ship with AI</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5C5762">Clickable prototypes in Figma and Claude Design, and a live store built with Claude. AI does the legwork; I make the calls and review every change.</p></div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
-<div style="border-top: 1px solid #E9E2D6; padding-top: 24px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 20px">A growth background</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5C5762">Before design, I ran paid ads, email and funnels for startups. So I design with the numbers in mind: what a page needs to convert, and how to measure whether it does.</p></div>
-<div style="border-top: 1px solid #E9E2D6; padding-top: 24px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 20px">Now building: Semgen</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5C5762">My own AI product, in development: an SEO workspace for marketers who aren't SEO specialists. I own the idea, scope and every product decision. <a href="https://semgen.io" target="_blank" rel="noopener" style="color: #300045; font-weight: 600">semgen.io</a></p></div>
-<div style="border-top: 1px solid #E9E2D6; padding-top: 24px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 20px">Tools</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5C5762">Figma, FigJam, Claude Design, Claude, Webflow. UX training: UX Academy at Designlab.</p></div>
-</div>
 </div>
 </section>
+
+<section id="growth" class="growth" aria-labelledby="growth-h"><div class="wrap growth-in">
+<div class="rv"><div class="eyebrow">Before design</div><h2 id="growth-h" class="sec-h">I design with the numbers in mind</h2>
+<p class="lead">Before design, I ran paid ads, email and funnels for startups. So I know what a page needs to convert, and how to measure whether it does.</p></div>
+<ul class="stats">
+<li class="stat rv"><b>€350K+</b><span>Revenue from full-funnel systems at Grow by Mia</span></li>
+<li class="stat rv"><b>+40%</b><span>Booking revenue year on year at Homefans (Jul–Oct)</span></li>
+<li class="stat rv"><b>3.13</b><span>ROAS from Meta Ads alone, at €1.98 per lead</span></li>
+</ul></div></section>
 
 <footer id="contact" style="background: #300045; color: #FFFDFA">
 <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 40px; display: flex; flex-direction: column; gap: 64px">
@@ -237,5 +282,10 @@ section[id]{scroll-margin-top:150px}
 
 <script>(function(){var nav=document.querySelector('.toc');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('.toc-in a'));var mlinks=[].slice.call(nav.querySelectorAll('.toc-list a'));var ids=links.map(function(a){return a.getAttribute('href').slice(1)});var secs=ids.map(function(id){return document.getElementById(id)});var cur=nav.querySelector('.toc-cur'),cnt=nav.querySelector('.toc-count'),bar=nav.querySelector('.toc-prog span'),det=nav.querySelector('.toc-m');var last=-2;function upd(){var y=nav.getBoundingClientRect().bottom+24,idx=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=y)idx=i});var h=document.documentElement.scrollHeight-innerHeight;if(bar)bar.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%';if(idx===last)return;last=idx;[links,mlinks].forEach(function(L){L.forEach(function(a,i){a.classList.toggle('on',i===idx);a.classList.toggle('done',i<idx)})});if(cur)cur.textContent=idx<0?'Jump to a section':links[idx].textContent.replace(/^\d+/,'');if(cnt)cnt.textContent=idx<0?ids.length+' sections':(idx+1)+' of '+ids.length;var a=links[idx];}window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);mlinks.forEach(function(a){a.addEventListener('click',function(){if(det)det.open=false})});upd()})();</script>
 <script>(function(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var els=[].slice.call(document.querySelectorAll('[data-px]'));var fl=document.querySelector('[data-float]');var t=false;function upd(){t=false;var vh=innerHeight,k=innerWidth<760?0.5:1;els.forEach(function(el){var r=el.parentNode.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;var p=(r.top+r.height/2-vh/2)/(vh/2+r.height/2);el.style.transform='translate3d(0,'+(p*parseFloat(el.getAttribute('data-px'))*k).toFixed(1)+'px,0)'});if(fl){fl.style.transform='translate3d(0,'+(Math.min(scrollY,600)*0.12).toFixed(1)+'px,0)'}}function req(){if(!t){t=true;requestAnimationFrame(upd)}}addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd()})();</script>
+<script>(function(){var rv=[].slice.call(document.querySelectorAll('.rv'));var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(rm||!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('in')})}else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});rv.forEach(function(e,i){e.style.transitionDelay=(i%5)*60+'ms';io.observe(e)})}
+if(rm)return;var ims=[].slice.call(document.querySelectorAll('[data-rise]'));var t=false;
+function upd(){t=false;var vh=innerHeight,k=innerWidth<640?.6:1;ims.forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;var p=(r.bottom-vh*.92)/(vh*.5);im.style.transform='translate3d(0,'+(Math.max(0,Math.min(1,p))*64*k).toFixed(1)+'px,0)'})}
+function req(){if(!t){t=true;requestAnimationFrame(upd)}}addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd()})();</script>
 </body>
 </html>
