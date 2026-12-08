@@ -209,6 +209,98 @@ def build_product():
     open(os.path.join(out, 'robots.txt'), 'w').write('User-agent: *\nDisallow:\n')
     print(f'sites/product (product, {PRODUCT_DOMAIN}) built, {len(used)} assets')
 
+# Design version: a standalone site for product/UX design roles, built into sites/design/
+# (links start at /), deployed by a third Vercel project (Root Directory = sites/design). Hidden.
+# Only the design case studies; its own homepage (big cards, parallax) and the Homefans design
+# case study live in src/design/, with their own assets (src/design/assets/) and prototypes.
+DESIGN_DOMAIN = 'kristina-design-portfolio.vercel.app'  # the third Vercel project (name it kristina-design-portfolio); the CV links here
+DESIGN_SRC = os.path.join(SRC, 'design')
+DESIGN_CHAIN = [  # page, title, label: the order of the next-project loop and the Work menu
+    ('homefans-design', 'Helping fans find the matchday that fits their trip', 'Homefans · Design system and concepts'),
+    ('drops-of-emotions', 'From redesign to a live online shop for a handmade brand', 'Drops of Emotions · Brand, design &amp; build'),
+    ('learnify', 'Helping motivated learners finish what they start', 'Learnify Academy · UX case study'),
+    ('mymultisport', 'Adding activity scheduling, then making it better', 'MyMultiSport · UX case study'),
+]
+DESIGN_CLOSING = "Looking for a product designer who understands growth? I'd like to hear about it."
+
+def design_header(home):
+    pre = '' if home else '/'
+    logo = '#top' if home else '/'
+    dd = ''.join(f'<a class="nav-dd-item" href="/{p}" style="text-decoration: none; color: #040005; padding: 12px 14px; border-radius: 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{l.split(" · ")[0]}</span><span style="font-size: 14px; color: #5C5762">{l.split(" · ")[1]}</span></a>\n' for p, t, l in DESIGN_CHAIN)
+    mob = ''.join(f'<a class="nav-m-link" href="/{p}" style="color: #5C5762; text-decoration: none; padding: 10px 0 10px 16px; border-left: 2px solid #E9E2D6; font-weight: 500; font-size: 17px">{l.split(" · ")[0]}</a>\n' for p, t, l in DESIGN_CHAIN)
+    return (f'<header style="position: sticky; top: 0; z-index: 10; background: rgba(255,253,250,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid #E9E2D6">\n'
+f'<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; position: relative">\n'
+f'<a href="{logo}" style="font-family: \'Schibsted Grotesk\', sans-serif; font-weight: 800; font-size: 22px; text-decoration: none; color: #040005; letter-spacing: -0.02em">Kristina G.</a>\n'
+f'<div class="nav-desktop" style="display: flex; align-items: center; gap: 28px; font-size: 16px; font-weight: 500">\n'
+f'<div class="nav-dd" style="position: relative">\n'
+f'<a class="navlink nav-dd-trigger" href="{pre}#work" aria-haspopup="true" style="color: #5C5762; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 12px 0">Work<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></a>\n'
+f'<div class="nav-dd-menu" style="position: absolute; top: 100%; left: -14px; min-width: 270px; background: #FFFDFA; border: 1px solid #E9E2D6; border-radius: 16px; box-shadow: 0 16px 40px rgba(48,0,69,0.12); padding: 8px; display: flex; flex-direction: column; gap: 2px; z-index: 20">\n'
+f'{dd}</div>\n</div>\n'
+f'<a class="navlink" href="{pre}#how" style="color: #5C5762; text-decoration: none">How I work</a>\n'
+f'<a class="navlink" href="#resume" style="color: #5C5762; text-decoration: none">Resume</a>\n'
+f'<a class="btn-primary" href="#contact" style="background: #FFC94C; color: #040005; text-decoration: none; padding: 12px 20px; border-radius: 12px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Get in touch</a>\n'
+f'</div>\n<details class="nav-mobile">\n'
+f'<summary aria-label="Menu" style="width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid #E9E2D6; display: flex; align-items: center; justify-content: center; color: #040005"><svg class="ic-open" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="ic-close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></summary>\n'
+f'<div class="nav-mobile-panel" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFDFA; border-bottom: 1px solid #E9E2D6; box-shadow: 0 16px 32px rgba(48,0,69,0.10); padding: 8px 24px 24px; display: flex; flex-direction: column; font-size: 18px; font-weight: 600">\n'
+f'<a class="nav-m-link" href="{pre}#work" style="color: #040005; text-decoration: none; padding: 14px 0 6px">Work</a>\n'
+f'{mob}<a class="nav-m-link" href="{pre}#how" style="color: #040005; text-decoration: none; padding: 14px 0; border-top: 1px solid #F0EBE3; margin-top: 8px">How I work</a>\n'
+f'<a class="nav-m-link" href="#resume" style="color: #040005; text-decoration: none; padding: 14px 0; border-top: 1px solid #F0EBE3">Resume</a>\n'
+f'<a class="btn-primary" href="#contact" style="background: #FFC94C; color: #040005; text-decoration: none; padding: 12px 20px; border-radius: 12px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; margin-top: 12px">Get in touch</a>\n'
+f'</div>\n</details>\n</nav>\n</header>')
+
+def design_next(p):
+    names = [c[0] for c in DESIGN_CHAIN]
+    n, title, label = DESIGN_CHAIN[(names.index(p) + 1) % len(names)]
+    return ('<section aria-label="Next case study" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 96px">\n'
+f'<a class="next" href="/{n}" style="text-decoration: none; color: #040005; border: 1px solid #E9E2D6; border-radius: 24px; padding: 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; transition: all 200ms ease">\n'
+'<div style="display: flex; flex-direction: column; gap: 8px">\n'
+'<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5762">Next case study</div>\n'
+f'<div style="font-family: \'Schibsted Grotesk\', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em">{title}</div>\n'
+f'<div style="font-size: 16px; color: #5C5762">{label}</div>\n'
+'</div>\n<span style="font-size: 28px; font-weight: 600" aria-hidden="true">→</span>\n</a>\n</section>')
+
+def design_page(p, t):
+    a, b = t.index('<header'), t.index('</header>') + len('</header>')
+    t = t[:a] + design_header(p == 'index') + t[b:]
+    if p != 'index':
+        a = t.index('<section aria-label="Next case study"'); b = t.index('</section>', a) + len('</section>')
+        t = t[:a] + design_next(p) + t[b:]
+    old = "Looking for someone to own growth across email, paid and funnels? I'd like to hear about it."
+    assert t.count(old) == 1, 'design closing line: ' + p
+    t = t.replace(old, DESIGN_CLOSING)
+    t = t.replace('/assets/Kristina_Gaytandzhieva_CV_2026.pdf', '/assets/d/Kristina_Gaytandzhieva_CV_2026.pdf')
+    return t.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
+
+def build_design():
+    import shutil
+    out = os.path.join(ROOT, 'sites', 'design')
+    shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
+    html = []
+    for p in ['index'] + [c[0] for c in DESIGN_CHAIN]:
+        f = os.path.join(DESIGN_SRC, p + '.html')
+        if not os.path.exists(f):
+            f = os.path.join(SRC, p + '.html')
+        t = design_page(p, paths(open(f, encoding='utf-8').read(), ''))
+        open(os.path.join(out, p + '.html'), 'w', encoding='utf-8').write(t)
+        html.append(t)
+    shutil.copytree(os.path.join(ROOT, 'prototypes'), os.path.join(out, 'prototypes'))
+    shutil.copytree(os.path.join(DESIGN_SRC, 'prototypes'), os.path.join(out, 'prototypes'), dirs_exist_ok=True)
+    for f in ['favicon.svg', '404.html']:
+        shutil.copy(os.path.join(ROOT, f), out)
+    for root, _, files in os.walk(os.path.join(out, 'prototypes')):
+        html += [open(os.path.join(root, f), encoding='utf-8').read() for f in files if f.endswith('.html')]
+    used = set(re.findall(r'(?:(?<![.\w])/|\.\./\.\./)assets/([^"\'()\s?#]+)', '\n'.join(html)))  # not ./assets/ (prototype-local)
+    for a in sorted(used):
+        src = os.path.join(ROOT, 'assets', a)
+        if not os.path.exists(src):
+            src = os.path.join(DESIGN_SRC, 'assets', a)
+        os.makedirs(os.path.dirname(os.path.join(out, 'assets', a)), exist_ok=True)
+        shutil.copy(src, os.path.join(out, 'assets', a))
+    open(os.path.join(out, 'vercel.json'), 'w').write(
+        '{\n  "cleanUrls": true,\n  "trailingSlash": false,\n  "headers": [{"source": "/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]}]\n}\n')
+    open(os.path.join(out, 'robots.txt'), 'w').write('User-agent: *\nDisallow:\n')
+    print(f'sites/design (design, {DESIGN_DOMAIN or "address not set yet"}) built, {len(used)} assets')
+
 VERSIONS = {
     '': ('main site (startup)', [], {}),          # the public root: indexable
     '48217': ('startup, hidden copy', [], {}),
@@ -248,6 +340,7 @@ def main():
             open(os.path.join(out, p + '.html'), 'w', encoding='utf-8').write(t)
         print(f'/{code} ({name}) built')
     build_product()
+    build_design()
     if bad:
         print('Source text changed, update the map:\n  ' + '\n  '.join(bad)); sys.exit(1)
 

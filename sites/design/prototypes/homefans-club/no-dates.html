@@ -1,0 +1,527 @@
+<!doctype html>
+<meta charset="utf-8">
+<base href="/prototypes/homefans-club/">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style data-dc-design-system-vars>@layer{:root{--surface:#ffffff;--surface-muted:#f2f2f3;--surface-raised:#ffffff;--ink:#000f30;--ink-muted:#686b81;--ink-on-brand:#ffffff;--brand:#001a53;--brand-strong:#00123b;--ink-on-brand-dark:#001a53;--accent:#64aeff;--accent-strong:#3a6593;--signal:#ff374f;--ink-on-signal-dark:#ffffff;--gold:#e5b45e;--gold-soft:#f7e9d7;--gold-ink:#5d4926;--border:#e9e9eb;--border-strong:#b4b5be;--focus:#528ed0;--surface-well:#f9f9f9;--surface-footer:#000b22;--surface-tint:#f4f8ff;--action:#528ed0;--action-hover:#5b9fe9;--action-soft:#ecf3ff;--filter-selected:#294768;--badge-popular:#d1a456;--badge-urgent:#93202e;--placeholder:#9395a2;--red-25:#fff3f3;--red-50:#ffeaeb;--red-100:#ffd3d5;--red-200:#ffb8bd;--red-300:#ff9aa1;--red-400:#ff737e;--red-500:#ff374f;--red-600:#e93248;--red-700:#d02d40;--red-800:#b42738;--red-900:#93202e;--red-950:#681620;--navy-25:#f2f2f3;--navy-50:#e9e9eb;--navy-100:#d0d1d6;--navy-200:#b4b5be;--navy-300:#9395a2;--navy-400:#686b81;--navy-500:#001a53;--navy-600:#00184c;--navy-700:#001544;--navy-800:#00123b;--navy-900:#000f30;--navy-950:#000b22;--sky-25:#f4f8ff;--sky-50:#ecf3ff;--sky-100:#d8e7ff;--sky-200:#c2daff;--sky-300:#a8cdff;--sky-400:#8abeff;--sky-500:#64aeff;--sky-600:#5b9fe9;--sky-700:#528ed0;--sky-800:#477bb4;--sky-900:#3a6593;--sky-950:#294768;--gold-25:#fdf9f4;--gold-50:#fbf4ec;--gold-100:#f7e9d7;--gold-200:#f2ddc0;--gold-300:#eed0a6;--gold-400:#eac287;--gold-500:#e5b45e;--gold-600:#d1a456;--gold-700:#bb934d;--gold-800:#a27f42;--gold-900:#846836;--gold-950:#5d4926;--shadow-card:0 2px 12px rgba(0, 26, 83, 0.08);--shadow-float:0 12px 32px rgba(0, 26, 83, 0.16);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-8:48px;--space-10:64px;--space-12:80px;--gutter:100px;--radius-sm:4px;--radius-md:8px;--radius-lg:12px;--radius-xl:20px;--radius-full:999px;--font-sans:"Switzer", "Segoe UI", system-ui, Arial, sans-serif;--font-marketing:"Open Sans", "Segoe UI", Arial, sans-serif;--font-accent:"Permanent Marker", cursive;--text-hero:600 64px/1.1 var(--font-sans);--text-h1:600 48px/1.1 var(--font-sans);--text-title:600 40px/1.1 var(--font-sans);--text-h2:600 32px/1.1 var(--font-sans);--text-h3:600 24px/1.1 var(--font-sans);--text-h4:600 20px/1.2 var(--font-sans);--text-subtitle:400 20px/1.4 var(--font-sans);--text-body-lg:400 16px/1.4 var(--font-sans);--text-body:400 14px/1.6 var(--font-sans);--text-caption:400 12px/1.5 var(--font-sans);--text-micro:600 10px/1.2 var(--font-sans);--text-label:600 14px/1.2 var(--font-sans);--text-nav:500 14px/1.2 var(--font-sans);--text-chip:500 13px/1.2 var(--font-sans);--text-link-sm:600 12px/1.2 var(--font-sans);--text-display:700 48px/52px var(--font-marketing);--text-social-chip:600 13px/18px var(--font-marketing);--text-eyebrow:700 12px/16px var(--font-marketing);--text-handwritten:400 14px/1.1 var(--font-accent);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Boca Juniors club page — no upcoming dates</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#528ED0}a:hover{color:#5B9FE9}
+.hf-wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,6.9vw,100px);box-sizing:border-box}
+.hf-nav-links{display:flex;gap:28px;align-items:center}
+.hf-sticky{display:none}
+@media (max-width:1023px){.hf-grid4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media (max-width:599px){.hf-grid4{grid-template-columns:minmax(0,1fr) !important}}
+.hf-hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:center}
+@media (min-width:960px){.hf-hero-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+.hf-fixture{display:grid;grid-template-columns:72px minmax(0,1fr) auto auto;gap:20px;align-items:center}
+.hf-kbyg{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:start}
+@media (min-width:960px){.hf-kbyg{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+@media (max-width:760px){.hf-fixture{grid-template-columns:64px minmax(0,1fr);gap:12px}.hf-fixture .hf-fx-right{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;gap:12px}.hf-nav-links{display:none}.hf-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#ffffff;border-top:1px solid #E9E9EB;padding:12px 16px calc(12px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -4px 16px rgba(0,26,83,0.08)}.hf-hero-title{font-size:34px !important}.hf-h2{font-size:26px !important}.hf-gsum{gap:12px !important;padding:14px 0 !important;align-items:flex-start !important}.hf-gtitle{order:1;flex:1 1 0;min-width:0}.hf-gh3{font-size:17px !important;line-height:1.25 !important}.hf-gcaret{order:2;margin-top:14px}.hf-gpill{order:3;flex-basis:100%;width:fit-content;margin-left:64px}.hf-formcard{padding:20px 16px !important}.hf-formrow{flex-direction:column !important}.hf-formrow input{flex:1 1 auto !important;width:100% !important}.hf-formrow button{width:100% !important;height:50px !important}}
+input:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #528ED0;outline-offset:2px}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details[open] .hf-caret{transform:rotate(180deg)}
+</style>
+</helmet>
+
+<div style="font-family: 'Switzer', 'Helvetica Neue', Arial, sans-serif; color: #000F30; background: #ffffff; display: flex; flex-direction: column; min-width: 0">
+
+  <!-- Top bar: the live homefans.com menu -->
+  <header style="border-bottom: 1px solid #E9E9EB; background: #ffffff">
+    <div class="hf-wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px">
+      <a href="https://homefans.com/" aria-label="Homefans home" style="display: flex; align-items: center; text-decoration: none">
+        <img src="./assets/baf5a39439dabc09c5027de19b132c28.svg" alt="Homefans" style="height: 41px; width: auto; display: block">
+      </a>
+      <nav class="hf-nav-links" aria-label="Main">
+        <a href="https://homefans.com/" style="color: #000F30; text-decoration: none; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 4px">Matchdays <svg width="14" height="14" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="208 96 128 176 48 96"></polyline></svg></a>
+        <a href="https://homefans.com/destinations" style="color: #000F30; text-decoration: none; font-size: 14px; font-weight: 500">Destinations</a>
+        <a href="https://homefans.com/clubs" style="color: #64AEFF; text-decoration: none; font-size: 14px; font-weight: 500">Clubs</a>
+        <a href="https://homefans.com/sports" style="color: #000F30; text-decoration: none; font-size: 14px; font-weight: 500">Sports</a>
+      </nav>
+      <div class="hf-nav-links">
+        <a href="https://homefans.com/become-a-host" style="color: #000F30; text-decoration: none; font-size: 14px; font-weight: 500">Become a host</a>
+        <button type="button" style="display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px; border: 1px solid #E9E9EB; border-radius: 8px; background: #ffffff; color: #000F30; font: 500 14px 'Switzer', sans-serif; cursor: pointer">EUR <svg width="14" height="14" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="208 96 128 176 48 96"></polyline></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1 · Hero: copy left, upcoming fixtures right -->
+  <section id="top" style="position: relative; background: #001A53; color: #ffffff; overflow: hidden">
+    <img src="./assets/398c2bee1e20eea942a399aeef94ddfa.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%">
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,26,83,0.35) 0%, rgba(0,26,83,0.92) 100%)"></div>
+    <div class="hf-wrap" style="position: relative; padding-top: 48px; padding-bottom: 48px">
+      <div class="hf-hero-grid">
+        <div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; font-weight: 500; color: #ffffff">
+            <div style="width: 48px; height: 48px; border-radius: 999px; border: 1px solid #E9E9EB; background: #ffffff; display: flex; align-items: center; justify-content: center; padding: 4px; box-sizing: border-box"><img src="./assets/13b7ca9b2778b74da82eaeb55fd9e745.png" alt="Boca Juniors" style="width: 100%; height: 100%; display: block"></div>
+            <span>Boca Juniors · La Bombonera · Buenos Aires</span>
+          </div>
+          <h1 class="hf-hero-title" style="margin: 0; font-size: 48px; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; text-wrap: pretty; max-width: 18ch">Boca Juniors matchdays with a local host</h1>
+          <p style="margin: 0; font-size: 18px; line-height: 1.4; color: #E9E9EB; max-width: 48ch; text-wrap: pretty">Official match ticket, transport and a bilingual Buenos Aires host.&nbsp;</p>
+          <div>
+            <a href="{{ctaHref}}" style="display: inline-flex; align-items: center; justify-content: center; height: 50px; padding: 0 24px; background: #528ED0; color: #ffffff; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600">{{ctaLabel}}</a>
+          </div>
+          <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: #ffffff"><svg width="16" height="16" viewBox="0 0 256 256" fill="#D1A456" aria-hidden="true"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34L66.61,153.8,21.5,114.38a16,16,0,0,1,9.11-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L166,81.17l59.44,5.15a16,16,0,0,1,9.11,28.06Z"></path></svg>4.9 out of 5 · 2,189 reviews</span>
+        </div>
+
+        <!-- Upcoming fixtures panel -->
+        <div style="display: flex; flex-direction: column; background: #ffffff; color: #000F30; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 32px rgba(0, 26, 83, 0.16)">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #E9E9EB"><span style="font-size: 16px; font-weight: 600">{{panelTitle}}</span></div>
+          <sc-for list="{{heroFixtures}}" as="fx" hint-placeholder-count="3">
+            <a href="{{fx.href}}" onClick="{{fx.openGroup}}" style="display: flex; align-items: center; gap: 14px; padding: 12px 20px; border-bottom: 1px solid #E9E9EB; text-decoration: none; color: #000F30">
+              <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; background: #F2F2F3; border-radius: 8px; width: 52px; height: 52px; flex-shrink: 0">
+                <span style="font-size: 10px; font-weight: 600; color: #686B81; text-transform: uppercase; letter-spacing: 0.04em">{{fx.mon}}</span>
+                <span style="font-size: 20px; line-height: 1; font-weight: 600">{{fx.day}}</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex-grow: 1">
+                <span style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{fx.match}}</span>
+                <span style="font-size: 12px; color: #686B81">{{fx.sub}}</span>
+              </div>
+              <span style="font-size: 14px; font-weight: 600; white-space: nowrap; flex-shrink: 0">{{fx.price}}</span>
+              <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="#9395A2" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><polyline points="96 48 176 128 96 208"></polyline></svg>
+            </a>
+          </sc-for>
+          <sc-if value="{{noDates}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 16px; padding: 24px 20px">
+              <div style="display: flex; gap: 14px; align-items: flex-start">
+                <div style="width: 44px; height: 44px; border-radius: 999px; background: #F2F2F3; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+                  <svg width="22" height="22" viewBox="0 0 256 256" fill="none" stroke="#000F30" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="40" width="176" height="176" rx="8"></rect><line x1="176" y1="24" x2="176" y2="56"></line><line x1="80" y1="24" x2="80" y2="56"></line><line x1="40" y1="88" x2="216" y2="88"></line></svg>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 4px">
+                  <span style="font-size: 16px; font-weight: 600">No home fixtures on sale yet</span>
+                  <span style="font-size: 14px; line-height: 1.5; color: #686B81">The league confirms dates a few weeks ahead. Leave your email and we'll tell you the day the next Boca Juniors matchday opens.</span>
+                </div>
+              </div>
+              <a href="#alerts" style="display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 20px; background: #528ED0; color: #ffffff; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600">Get the fixture alert</a>
+              <a href="#other" style="font-size: 14px; font-weight: 600; color: #3A6593; text-decoration: none">Or book the Bombonera tour for any day</a>
+            </div>
+          </sc-if>
+          <a href="#other" style="display: flex; align-items: center; gap: 14px; padding: 12px 20px; background: #F9F9F9; text-decoration: none; color: #000F30">
+            <div style="display: flex; align-items: center; justify-content: center; background: #ffffff; border: 1px solid #E9E9EB; border-radius: 8px; width: 52px; height: 52px; flex-shrink: 0">
+              <svg width="22" height="22" viewBox="0 0 256 256" fill="none" stroke="#000F30" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16"></path><line x1="144" y1="80" x2="144" y2="208"></line><line x1="80" y1="112" x2="96" y2="112"></line><line x1="80" y1="152" x2="96" y2="152"></line></svg>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex-grow: 1">
+              <span style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Bombonera tour, museum &amp; Caminito walk</span>
+              <span style="font-size: 12px; color: #686B81">No match needed · runs most days · 5.0 (4)</span>
+            </div>
+            <span style="font-size: 14px; font-weight: 600; white-space: nowrap; flex-shrink: 0">From €82.95</span>
+            <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="#9395A2" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><polyline points="96 48 176 128 96 208"></polyline></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Credibility strip (green) -->
+  <section style="background: #E8F5EE; border-bottom: 1px solid #BFE3CC">
+    <div class="hf-wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px 24px; padding-top: 14px; padding-bottom: 14px">
+      <span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #0F6B38"><svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="#0F6B38" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="40 144 96 200 224 72"></polyline></svg>Official match tickets, guaranteed</span>
+      <span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #0F6B38"><svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="#0F6B38" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="40 144 96 200 224 72"></polyline></svg>Instantly confirmed when you book</span>
+      <span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #0F6B38"><svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="#0F6B38" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="40 144 96 200 224 72"></polyline></svg><span>A bilingual local host with you from meeting point to final whistle</span></span>
+    </div>
+  </section>
+
+  <!-- 2 · Experiences grouped by match -->
+  <section id="experiences" class="hf-wrap" style="padding-top: 64px; padding-bottom: 48px; scroll-margin-top: 24px">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 8px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h2 class="hf-h2" style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 600">{{expTitle}}</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #686B81">{{expSub}}</p>
+      </div>
+    </div>
+
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+      <details id="{{g.id}}" open="{{g.open}}" onToggle="{{g.toggle}}" style="display: block; padding-top: 24px; scroll-margin-top: 24px">
+        <summary class="hf-gsum" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px solid #E9E9EB; cursor: pointer">
+          <sc-if value="{{g.dated}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; background: #F2F2F3; border-radius: 8px; width: 52px; height: 52px; flex-shrink: 0">
+              <span style="font-size: 10px; font-weight: 600; color: #686B81; text-transform: uppercase; letter-spacing: 0.04em">{{g.mon}}</span>
+              <span style="font-size: 20px; line-height: 1; font-weight: 600">{{g.day}}</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{g.other}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; align-items: center; justify-content: center; background: #F9F9F9; border: 1px solid #E9E9EB; border-radius: 8px; width: 52px; height: 52px; flex-shrink: 0">
+              <svg width="22" height="22" viewBox="0 0 256 256" fill="none" stroke="#000F30" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16"></path><line x1="144" y1="80" x2="144" y2="208"></line><line x1="80" y1="112" x2="96" y2="112"></line><line x1="80" y1="152" x2="96" y2="152"></line></svg>
+            </div>
+          </sc-if>
+          <div class="hf-gtitle" style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex-grow: 1">
+            <h3 class="hf-gh3" style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600">{{g.title}}</h3>
+            <span style="font-size: 14px; color: #686B81">{{g.sub}}</span>
+          </div>
+          <span class="hf-gpill" style="display: inline-flex; align-items: center; gap: 10px; white-space: nowrap">
+            <span style="font-size: 14px; font-weight: 500; color: #686B81">{{g.count}}</span>
+            <sc-if value="{{g.hasUrgent}}" hint-placeholder-val="{{ false }}">
+              <span style="display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 8px; font-size: 12px; font-weight: 600; background: #93202E; color: #ffffff">{{g.urgent}}</span>
+            </sc-if>
+          </span>
+          <svg class="hf-caret hf-gcaret" width="22" height="22" viewBox="0 0 256 256" fill="none" stroke="#000F30" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; transition: transform 0.2s"><polyline points="208 96 128 176 48 96"></polyline></svg>
+        </summary>
+        <div class="hf-grid4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding-top: 16px">
+          <sc-for list="{{g.items}}" as="card" hint-placeholder-count="3">
+            <article style="display: flex; flex-direction: column; border: 1px solid #E9E9EB; border-radius: 12px; overflow: hidden; background: #ffffff">
+              <div style="position: relative; aspect-ratio: 4 / 3; background: #001A53; display: flex; align-items: flex-end; padding: 10px">
+                <img src="{{card.photo}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+                <sc-if value="{{card.hasBadge}}" hint-placeholder-val="{{ true }}">
+                  <span style="position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; height: 22px; padding: 4px 8px; border-radius: 8px; font-size: 10px; font-weight: 600; letter-spacing: 0.04em; color: #ffffff; background: {{card.badgeBg}}">{{card.badge}}</span>
+                </sc-if>
+                <button type="button" aria-label="Save to favourites" style="position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 999px; border: 0; background: #ffffff; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="#000F30" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M128,216S28,160,28,92A52,52,0,0,1,128,66a52,52,0,0,1,100,26C228,160,128,216,128,216Z"></path></svg></button>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; flex-grow: 1">
+                <span style="font-size: 12px; color: #686B81">{{card.meta}}</span>
+                <h4 style="margin: 0; font-size: 15px; line-height: 1.3; font-weight: 600; text-wrap: pretty">{{card.title}}</h4>
+                <div style="display: flex; align-items: center; gap: 5px; font-size: 13px; color: #686B81">
+                  <svg width="13" height="13" viewBox="0 0 256 256" fill="#D1A456" aria-hidden="true"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34L66.61,153.8,21.5,114.38a16,16,0,0,1,9.11-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L166,81.17l59.44,5.15a16,16,0,0,1,9.11,28.06Z"></path></svg>
+                  <span style="color: #000F30; font-weight: 500">{{card.rating}}</span><span>({{card.reviews}})</span><span aria-hidden="true">·</span><span>{{card.seat}}</span>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 6px">
+                  <span style="font-size: 13px; color: #686B81">From <strong style="font-size: 16px; color: #000F30; font-weight: 600">{{card.price}}</strong>/person</span>
+                  <a href="{{card.url}}" style="display: inline-flex; align-items: center; justify-content: center; height: 30px; padding: 0 12px; background: #ECF3FF; color: #3A6593; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 600; white-space: nowrap">{{card.cta}}</a>
+                </div>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+      </details>
+    </sc-for>
+  </section>
+
+  <!-- 4 · MC-1 inline alert -->
+  <section id="alerts" style="background: #F4F8FF; border-top: 1px solid #ECF3FF; border-bottom: 1px solid #ECF3FF; scroll-margin-top: 24px">
+    <div class="hf-wrap" style="padding-top: 48px; padding-bottom: 48px">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 40px; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <h2 class="hf-h2" style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 600; text-wrap: pretty">Not seeing your date? Get alerted when new Boca Juniors fixtures open</h2>
+          <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #686B81; max-width: 54ch">Be the first to hear when new Boca Juniors fixtures go on sale, plus Homefans matchday news and offers. Unsubscribe anytime.</p>
+        </div>
+        <sc-if value="{{sent1}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 12px; background: #ffffff; border: 1px solid #BFE3CC; border-radius: 12px; padding: 24px" role="status">
+            <div style="display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: #0F6B38">
+              <svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="#0F6B38" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="40 144 96 200 224 72"></polyline></svg>
+              You're on the list for Boca Juniors fixtures
+            </div>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #686B81">We'll email <strong style="color: #000F30">{{email1}}</strong> the day a new home fixture opens. Check your inbox to confirm the alert.</p>
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 12px; color: #686B81">Optional: where are you travelling from?</span>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                <button type="button" style="height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid #E9E9EB; background: #ffffff; color: #000F30; font: 500 13px 'Switzer', sans-serif; cursor: pointer">EU</button>
+                <button type="button" style="height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid #E9E9EB; background: #ffffff; color: #000F30; font: 500 13px 'Switzer', sans-serif; cursor: pointer">UK</button>
+                <button type="button" style="height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid #E9E9EB; background: #ffffff; color: #000F30; font: 500 13px 'Switzer', sans-serif; cursor: pointer">US</button>
+                <button type="button" style="height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid #E9E9EB; background: #ffffff; color: #000F30; font: 500 13px 'Switzer', sans-serif; cursor: pointer">Latin America</button>
+                <button type="button" style="height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid #E9E9EB; background: #ffffff; color: #000F30; font: 500 13px 'Switzer', sans-serif; cursor: pointer">Other</button>
+              </div>
+            </div>
+            <a href="#experiences" style="font-size: 14px; font-weight: 600; color: #3A6593">Meanwhile, see the matches already on sale</a>
+          </div>
+        </sc-if>
+        <sc-if value="{{notSent1}}" hint-placeholder-val="{{ true }}">
+          <form class="hf-formcard" onSubmit="{{submit1}}" style="display: flex; flex-direction: column; gap: 12px; background: #ffffff; border: 1px solid #ECF3FF; border-radius: 12px; padding: 24px">
+            <label for="alert-email-1" style="font-size: 14px; font-weight: 600">Email address</label>
+            <div class="hf-formrow" style="display: flex; gap: 8px; flex-wrap: wrap">
+              <input id="alert-email-1" type="email" name="email" autocomplete="email" required="" placeholder="name@example.com" value="{{email1}}" onInput="{{onEmail1}}" style="flex: 1 1 220px; height: 48px; padding: 0 16px; border: 1.5px solid #B4B5BE; border-radius: 8px; background: #F9F9F9; font: 400 16px 'Switzer', sans-serif; color: #000F30; box-sizing: border-box">
+              <button type="submit" style="height: 48px; padding: 0 20px; background: #528ED0; color: #ffffff; border: 0; border-radius: 8px; font: 600 14px 'Switzer', sans-serif; cursor: pointer; white-space: nowrap">Notify me</button>
+            </div>
+            <span style="font-size: 12px; line-height: 1.5; color: #686B81">By submitting you agree to receive emails from Homefans and to our <a href="https://homefans.com/privacy-policy" style="color: #3A6593">privacy policy</a>. We'll ask you to confirm by email. Unsubscribe anytime.</span>
+          </form>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · 4-step -->
+  <section style="background: #F2F2F3">
+    <div class="hf-wrap" style="padding-top: 64px; padding-bottom: 64px">
+      <h2 class="hf-h2" style="margin: 0 0 24px; font-size: 32px; line-height: 1.1; font-weight: 600">What your matchday looks like</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
+        <sc-for list="{{steps}}" as="step" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <img src="{{step.photo}}" alt="{{step.alt}}" style="aspect-ratio: 4 / 3; width: 100%; object-fit: cover; border-radius: 12px; display: block">
+            <span style="font-family: 'Permanent Marker', cursive; font-size: 18px; line-height: 1.1; color: #000F30">{{step.caption}}</span>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #686B81">{{step.text}}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Know before you go -->
+  <section class="hf-wrap" style="padding-top: 72px; padding-bottom: 72px">
+    <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px">
+      <h2 class="hf-h2" style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 600">Know before you go</h2>
+      <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #686B81; max-width: 54ch">The five things fans ask before booking La Bombonera, answered up front.</p>
+    </div>
+    <div class="hf-kbyg" style="align-items: stretch">
+      <div style="display: flex; flex-direction: column; border-top: 1px solid #E9E9EB">
+        <sc-for list="{{kbyg}}" as="k" hint-placeholder-count="4">
+          <div style="display: flex; gap: 16px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid #E9E9EB">
+            <div style="width: 40px; height: 40px; border-radius: 999px; background: #E8F5EE; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+              <svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="#0F6B38" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="40 144 96 200 224 72"></polyline></svg>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 18px; line-height: 1.2; font-weight: 600">{{k.title}}</span>
+              <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #686B81">{{k.text}}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <!-- Gallery from the club experiences, same height as the list -->
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; min-height: 360px">
+        <img src="./assets/07faf918a536afdecb877afe1dc3ab66.jpg" alt="La Bombonera stands on matchday" style="grid-column: 1 / -1; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; min-height: 0">
+        <img src="./assets/b5d28e0c9fe88f325d5ff48d965007ea.jpg" alt="Guests with their host in the stands" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; min-height: 0">
+        <img src="./assets/240c409003b048b2af488cccf50c4054.jpg" alt="A fan in the Boca end before kick-off" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; min-height: 0">
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · Reviews -->
+  <section class="hf-wrap" style="padding-top: 64px; padding-bottom: 32px">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px">
+      <h2 class="hf-h2" style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 600">Rated by fans who went to La Bombonera</h2>
+      <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #0F6B38; background: #E8F5EE; border-radius: 8px; padding: 6px 10px"><svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="#0F6B38" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="40 144 96 200 224 72"></polyline></svg>Verified reviews from Boca Juniors bookings</span>
+    </div>
+    <div class="hf-grid4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+      <sc-for list="{{reviews}}" as="r" hint-placeholder-count="4">
+        <article style="display: flex; flex-direction: column; gap: 12px; background: #F4F8FF; border: 1px solid #ECF3FF; border-radius: 12px; padding: 24px 20px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+            <div style="display: flex; gap: 2px" aria-label="5 out of 5">
+              <svg width="14" height="14" viewBox="0 0 256 256" fill="#D1A456" aria-hidden="true"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34L66.61,153.8,21.5,114.38a16,16,0,0,1,9.11-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L166,81.17l59.44,5.15a16,16,0,0,1,9.11,28.06Z"></path></svg>
+              <svg width="14" height="14" viewBox="0 0 256 256" fill="#D1A456" aria-hidden="true"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34L66.61,153.8,21.5,114.38a16,16,0,0,1,9.11-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L166,81.17l59.44,5.15a16,16,0,0,1,9.11,28.06Z"></path></svg>
+              <svg width="14" height="14" viewBox="0 0 256 256" fill="#D1A456" aria-hidden="true"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34L66.61,153.8,21.5,114.38a16,16,0,0,1,9.11-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L166,81.17l59.44,5.15a16,16,0,0,1,9.11,28.06Z"></path></svg>
+              <svg width="14" height="14" viewBox="0 0 256 256" fill="#D1A456" aria-hidden="true"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34L66.61,153.8,21.5,114.38a16,16,0,0,1,9.11-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L166,81.17l59.44,5.15a16,16,0,0,1,9.11,28.06Z"></path></svg>
+              <svg width="14" height="14" viewBox="0 0 256 256" fill="#D1A456" aria-hidden="true"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34L66.61,153.8,21.5,114.38a16,16,0,0,1,9.11-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L166,81.17l59.44,5.15a16,16,0,0,1,9.11,28.06Z"></path></svg>
+            </div>
+            <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #0F6B38"><svg width="12" height="12" viewBox="0 0 256 256" fill="none" stroke="#0F6B38" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="40 144 96 200 224 72"></polyline></svg>Verified booking</span>
+          </div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #000F30">{{r.quote}}</p>
+          <a href="{{r.url}}" style="font-size: 13px; font-weight: 600; color: #3A6593; text-decoration: none">Read the full review</a>
+          <span style="font-size: 12px; color: #686B81">{{r.month}} · {{r.experience}}</span>
+          <div style="display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 4px; border-top: 1px solid #ECF3FF">
+            <div style="display: flex; flex-direction: column; padding-top: 8px"><span style="font-size: 14px; font-weight: 500">{{r.name}}</span><span style="font-size: 12px; color: #686B81">{{r.member}}</span></div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- 9 · FAQ -->
+  <section class="hf-wrap" style="padding-top: 40px; padding-bottom: 72px; width: 100%; align-self: stretch; display: flex; flex-direction: column; align-items: stretch">
+    <h2 class="hf-h2" style="margin: 0 0 24px; font-size: 32px; line-height: 1.1; font-weight: 600; width: 100%">Boca Juniors tickets: questions fans ask</h2>
+    <div style="display: flex; flex-direction: column; gap: 12px; width: 100%">
+      <sc-for list="{{faqs}}" as="f" hint-placeholder-count="7">
+        <details style="background: #F9F9F9; border-radius: 12px; border: 1px solid #E9E9EB; width: 100%; box-sizing: border-box">
+          <summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 16px 20px; box-sizing: border-box; font-size: 16px; font-weight: 500; color: #000F30">
+            <span>{{f.q}}</span>
+            <svg class="hf-caret" width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; transition: transform 0.2s"><polyline points="208 96 128 176 48 96"></polyline></svg>
+          </summary>
+          <p style="margin: 0; padding: 0 20px 20px; font-size: 16px; line-height: 1.5; color: #686B81">{{f.a}}</p>
+        </details>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- 10 · Final CTA + MC-3 -->
+  <section style="background: #001A53; color: #ffffff">
+    <div class="hf-wrap" style="padding-top: 64px; padding-bottom: 64px">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 40px; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 20px">
+          <h2 class="hf-h2" style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 600; text-wrap: pretty">Ready for La Bombonera?</h2>
+          <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #E9E9EB; max-width: 52ch">Official match ticket, transport and a bilingual local host, confirmed instantly. Full refund if you cancel 30+ days before (minus the 5% service fee).</p>
+          <div>
+            <a href="#experiences" style="display: inline-flex; align-items: center; justify-content: center; height: 50px; padding: 0 24px; background: #64AEFF; color: #001A53; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600">See dates and prices</a>
+          </div>
+        </div>
+        <sc-if value="{{sent3}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 8px; background: #001544; border: 1px solid #00184C; border-radius: 12px; padding: 24px" role="status">
+            <span style="font-size: 16px; font-weight: 600">You're on the list</span>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #B4B5BE">We'll email <strong style="color: #ffffff">{{email3}}</strong> when the next Boca Juniors fixture opens. Check your inbox to confirm.</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{notSent3}}" hint-placeholder-val="{{ true }}">
+          <form class="hf-formcard" onSubmit="{{submit3}}" style="display: flex; flex-direction: column; gap: 12px; background: #001544; border: 1px solid #00184C; border-radius: 12px; padding: 24px">
+            <span style="font-size: 16px; font-weight: 600">Still deciding? Get Boca Juniors fixture updates</span>
+            <label for="alert-email-3" style="font-size: 12px; color: #B4B5BE">Email address</label>
+            <div class="hf-formrow" style="display: flex; gap: 8px; flex-wrap: wrap">
+              <input id="alert-email-3" type="email" name="email" autocomplete="email" required="" placeholder="name@example.com" value="{{email3}}" onInput="{{onEmail3}}" style="flex: 1 1 220px; height: 48px; padding: 0 16px; border: 1.5px solid #686B81; border-radius: 8px; background: #ffffff; font: 400 16px 'Switzer', sans-serif; color: #000F30; box-sizing: border-box">
+              <button type="submit" style="height: 48px; padding: 0 20px; background: #64AEFF; color: #001A53; border: 0; border-radius: 8px; font: 600 14px 'Switzer', sans-serif; cursor: pointer; white-space: nowrap">Notify me</button>
+            </div>
+            <span style="font-size: 12px; line-height: 1.5; color: #B4B5BE">By submitting you agree to receive emails from Homefans and to our <a href="https://homefans.com/privacy-policy" style="color: #A8CDFF">privacy policy</a>. Unsubscribe anytime.</span>
+          </form>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (structure as on homefans.com) -->
+  <footer style="background: #000B22; color: #ffffff">
+    <div class="hf-wrap" style="padding-top: 40px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 40px; font-size: 14px">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 32px 48px">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-weight: 600">Company</span>
+          <a href="https://homefans.com/privacy-policy" style="color: #B4B5BE; text-decoration: none">Privacy policy</a>
+          <a href="https://homefans.com/booking-conditions" style="color: #B4B5BE; text-decoration: none">Booking conditions</a>
+          <a href="https://homefans.com/legal-notice" style="color: #B4B5BE; text-decoration: none">Legal notice</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-weight: 600">Top destinations</span>
+          <a href="https://homefans.com/destinations/buenos-aires" style="color: #B4B5BE; text-decoration: none">Buenos Aires</a>
+          <a href="https://homefans.com/destinations/istanbul" style="color: #B4B5BE; text-decoration: none">Istanbul</a>
+          <a href="https://homefans.com/destinations/naples" style="color: #B4B5BE; text-decoration: none">Naples</a>
+          <a href="https://homefans.com/destinations/sao-paulo" style="color: #B4B5BE; text-decoration: none">São Paulo</a>
+          <a href="https://homefans.com/destinations/mexico-city" style="color: #B4B5BE; text-decoration: none">Mexico City</a>
+          <a href="https://homefans.com/destinations/madrid" style="color: #B4B5BE; text-decoration: none">Madrid</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-weight: 600">Experiences</span>
+          <a href="https://homefans.com/experiences" style="color: #B4B5BE; text-decoration: none">Matchday experiences</a>
+          <a href="https://homefans.com/sports/formula-1" style="color: #B4B5BE; text-decoration: none">Formula 1 tickets</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-weight: 600">Language &amp; Currency</span>
+          <button type="button" style="display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; height: 40px; padding: 0 12px; border: 1px solid #001544; border-radius: 8px; background: #001A53; color: #ffffff; font: 500 14px 'Switzer', sans-serif; cursor: pointer; max-width: 200px">English <svg width="14" height="14" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="208 96 128 176 48 96"></polyline></svg></button>
+          <button type="button" style="display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; height: 40px; padding: 0 12px; border: 1px solid #001544; border-radius: 8px; background: #001A53; color: #ffffff; font: 500 14px 'Switzer', sans-serif; cursor: pointer; max-width: 200px">€ EUR <svg width="14" height="14" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="208 96 128 176 48 96"></polyline></svg></button>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; border-top: 1px solid #001544; padding-top: 24px">
+        <div style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+          <img src="./assets/333c4f799deb1f61296f62d9c331b649.svg" alt="Homefans" style="height: 28px; width: auto; display: block">
+          <div style="display: flex; gap: 16px">
+            <a href="#top" aria-label="Facebook" style="display: inline-flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4B5BE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="#top" aria-label="Instagram" style="display: inline-flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4B5BE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="#B4B5BE"></circle></svg></a>
+            <a href="#top" aria-label="LinkedIn" style="display: inline-flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4B5BE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+            <a href="#top" aria-label="YouTube" style="display: inline-flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4B5BE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.5 7.2a3 3 0 0 0-2.1-2.1C18.6 4.6 12 4.6 12 4.6s-6.6 0-8.4.5A3 3 0 0 0 1.5 7.2 31 31 0 0 0 1 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.8.5 8.4.5 8.4.5s6.6 0 8.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23 12a31 31 0 0 0-.5-4.8z"></path><polygon points="10 15 15 12 10 9 10 15"></polygon></svg></a>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 12px; color: #B4B5BE">
+          <span>Copyright © 2026 Homefans. All rights reserved.</span>
+          <a href="https://homefans.com/booking-conditions" style="color: #B4B5BE; text-decoration: none">Terms of Use</a>
+          <a href="https://homefans.com/privacy-policy" style="color: #B4B5BE; text-decoration: none">Privacy</a>
+          <a href="https://homefans.com/cookie-policy" style="color: #B4B5BE; text-decoration: none">Cookie Policy</a>
+          <a href="#top" style="color: #B4B5BE; text-decoration: none">Cookie Preferences</a>
+        </div>
+      </div>
+    </div>
+    <div style="height: 72px"></div>
+  </footer>
+
+  <!-- Sticky mobile booking bar (under 768px) -->
+  <div class="hf-sticky">
+    <div style="display: flex; flex-direction: column; min-width: 0">
+      <span style="font-size: 12px; color: #686B81">{{stickyLabel}}</span>
+      <span style="font-size: 16px; font-weight: 600; white-space: nowrap">{{stickyValue}}</span>
+    </div>
+    <a href="{{ctaHref}}" style="display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 20px; background: #528ED0; color: #ffffff; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap">{{stickyCta}}</a>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scenario":{"editor":"enum","options":["Upcoming dates","1 upcoming date","No upcoming dates"],"default":"No upcoming dates","section":"Data state"},"$preview":{"width":1440,"height":5396}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sent1: false, email1: '', sent3: false, email3: '', openMap: {} };
+  }
+  renderVals() {
+    const heroFixtures = [
+      { mon: 'Oct', day: '13', match: 'Boca Juniors — Vasco da Gama', sub: 'Tue · La Bombonera · 3 experiences', price: 'From €252.00', href: '#match-2026-10-13' },
+      { mon: 'Nov', day: '8', match: 'Boca Juniors — Defensa y Justicia', sub: 'Sun · La Bombonera · 1 experience', price: 'From €420.00', href: '#match-2026-11-08' }
+    ];
+    const exStanding = { title: 'Boca Juniors Popular Matchday Experience (Standing Section)', rating: '5.0', reviews: '22', badge: 'SELLING FAST', badgeBg: '#93202E', hasBadge: true, meta: 'Football · 2 hours', seat: 'Standing section', photo: './img/boca-juniors-matchday-experience.jpg', url: 'https://homefans.com/en/experiences/boca-juniors-matchday-experience', cta: 'More details' };
+    const exLocal = { title: 'Boca Juniors Matchday Like a Local at La Bombonera – Long Side Seats with Transport', rating: '5.0', reviews: '41', badge: 'POPULAR', badgeBg: '#D1A456', hasBadge: true, meta: 'Football · Match day', seat: 'Long side seats', photo: './img/boca-juniors-matchday-experience-4.jpg', url: 'https://homefans.com/en/experiences/boca-juniors-matchday-experience-4', cta: 'More details' };
+    const exLongSide = { title: 'Experience Boca Juniors at La Bombonera – Long Side with Transport', rating: '5.0', reviews: '58', badge: '', badgeBg: '#D1A456', hasBadge: false, meta: 'Football · 4 hours', seat: 'Upper Circle, Sector F', photo: './img/boca-juniors-matchday-experience-1.jpg', url: 'https://homefans.com/en/experiences/boca-juniors-matchday-experience-1', cta: 'More details' };
+    const exSuper = { title: 'Boca Juniors vs River Plate | Premium Superclásico at La Bombonera', rating: '5.0', reviews: '38', badge: 'TOP RATED', badgeBg: '#D1A456', hasBadge: true, meta: 'Football · Derby day', seat: 'Premium seats', photo: './img/boca-juniors-vs-river-plate-premium-superclasico-at-la-bombonera.jpg', url: '#alerts', cta: 'Notify me' };
+    const exTour = { title: 'Boca Juniors Experience: Bombonera Tour, Museum & Caminito Walk', rating: '5.0', reviews: '4', badge: 'SELLING FAST', badgeBg: '#93202E', hasBadge: true, meta: 'Stadium tour · Most days', seat: 'Non-matchday', photo: './img/boca-juniors-experience-bombonera-tour-museum-caminito-walk.jpg', url: 'https://homefans.com/en/experiences/boca-juniors-experience-bombonera-tour-museum-caminito-walk', cta: 'More details' };
+    const scenario = this.props.scenario ?? 'No upcoming dates';
+    const n = scenario.startsWith('1') ? 1 : (scenario.startsWith('No') ? 0 : 3);
+    const gOct = { dated: true, other: false, id: 'match-2026-10-13', mon: 'Oct', day: '13', title: 'Boca Juniors — Vasco da Gama', sub: 'Tuesday October 13, 2026 · La Bombonera', count: '3 experiences', hasUrgent: false, urgent: '',
+        items: [ { ...exStanding, price: '€252.00' }, { ...exLocal, price: '€313.95' }, { ...exLongSide, price: '€336.00' } ] };
+    const gNov = { dated: true, other: false, id: 'match-2026-11-08', mon: 'Nov', day: '8', title: 'Boca Juniors — Defensa y Justicia', sub: 'Sunday November 8, 2026 · La Bombonera', count: '1 experience', hasUrgent: false, urgent: '',
+        items: [ { ...exLongSide, price: '€420.00' } ] };
+    const gOther = { dated: false, other: true, id: 'other', mon: '', day: '', title: 'Beyond matchday', sub: 'Tours and walks with no fixture attached. They run most days, so they fit any day of your trip.', count: '1 experience', hasUrgent: false, urgent: '',
+        items: [ { ...exTour, price: '€82.95' } ] };
+    let heroRows, groups, panelTitle, expTitle, expSub, ctaLabel, ctaHref, stickyLabel, stickyValue, stickyCta;
+    if (n === 3) {
+      heroRows = heroFixtures; groups = [gOct, gNov, gOther];
+      panelTitle = 'Upcoming home fixtures'; expTitle = 'Boca Juniors experiences, by match';
+      expSub = 'Every experience that includes a ticket for that match. Fixtures are confirmed late and dates can move by one to three days.';
+      ctaLabel = 'See dates and prices'; ctaHref = '#experiences';
+      stickyLabel = 'From'; stickyValue = '€252.00 · Next: Oct 13'; stickyCta = 'See dates';
+    } else if (n === 1) {
+      heroRows = [heroFixtures[1]]; groups = [gNov, gOther];
+      panelTitle = 'Next home fixture'; expTitle = 'Boca Juniors experiences, by match';
+      expSub = 'Every experience that includes a ticket for that match. More fixtures are added as soon as the league confirms them.';
+      ctaLabel = 'See dates and prices'; ctaHref = '#experiences';
+      stickyLabel = 'From'; stickyValue = '€420.00 · Next: Nov 8'; stickyCta = 'See dates';
+    } else {
+      heroRows = []; groups = [gOther];
+      panelTitle = 'Home fixtures'; expTitle = 'Boca Juniors experiences';
+      expSub = 'No home fixtures are on sale right now. Matchday experiences open the day the league confirms the schedule, usually a few weeks ahead. Until then, here is what you can book.';
+      ctaLabel = 'Get fixture alerts'; ctaHref = '#alerts';
+      stickyLabel = 'Boca Juniors'; stickyValue = 'No home fixtures on sale yet'; stickyCta = 'Get the alert';
+    }
+    const kbyg = [
+      { title: 'Your ticket is included', text: 'If a match ticket is listed in your experience, it is part of your booking and your host hands it over on the day. Seats are guaranteed in pairs; larger groups are seated together wherever the allocation allows. Admission itself is decided by stadium staff, so follow your host\u2019s pre-match instructions.' },
+      { title: 'Where you meet', text: 'Experiences \u201cwith transport\u201d include hotel pick-up and drop-off. On the others your host meets you at a set meeting point in La Boca, then you walk to La Bombonera together.' },
+      { title: 'If the date moves', text: 'Fixtures are usually confirmed by the league one to three weeks before the match and can move. If the match is rescheduled your ticket stays valid for the new date and no refund applies, so keep travel plans flexible. If the match is cancelled outright or played behind closed doors you get a full refund or 12 months\u2019 credit.' },
+      { title: 'Entry and ID', text: 'No facial registration is needed for Boca. Bring a valid government photo ID, ideally your passport; stadium staff may check it against your ticket. Your host handles the entry process.' },
+      { title: 'Travel insurance', text: 'Comprehensive travel and health insurance is a condition of booking, covering cancellation, medical costs and belongings. Match-day changes decided by the club are not covered by Homefans.' }
+    ];
+    const steps = [
+      { caption: 'Meet your local host', text: 'Your host meets you at the agreed point and makes the introductions. From here on, you are with someone who knows the city and the club.', photo: './assets/20e4dc869a2dc2389fc5de250062f437.jpg', alt: 'Guests meeting their host outside La Bombonera' },
+      { caption: 'Pre-match rituals', text: 'Food, a drink and the songs with local fans around the stadium, the part of a matchday a ticket alone never gives you.', photo: './assets/9d4ce4a9c02283b6c4a10ca4ba80ea7e.jpg', alt: 'Guests in the colourful streets of La Boca before the match' },
+      { caption: 'Head to the stadium', text: 'You walk to the ground together. Your host hands over the tickets and takes you through the gates, so you never queue alone.', photo: './assets/9a2e0b6dccfb1d605dddbf88f03a51f6.jpg', alt: 'La Bombonera exterior at night' },
+      { caption: 'Experience the match', text: 'Ninety minutes among the home fans, with someone beside you to explain the chants, the rivalries and what the result means.', photo: './assets/f1ba45da22571d4305779e95ce24f2e1.jpg', alt: 'Guests in the stands during the match' }
+    ];
+    const reviews = [
+      { quote: '“What an amazing evening, the atmosphere was top class, our host Juan was brilliant. He looked after us very well…”', month: 'September 2026', experience: 'Long Side with Transport', name: 'Paul V.', member: 'Member since 2026 · 2 experiences', url: 'https://homefans.com/en/experiences/boca-juniors-matchday-experience-1' },
+      { quote: '“If you are a football fan this is a must go and worths every cent. La Bombonera is a football temple, and you will…”', month: 'April 2026', experience: 'Long Side with Transport', name: 'András T.', member: 'Member since 2026 · 1 experience', url: 'https://homefans.com/en/experiences/boca-juniors-matchday-experience-1' },
+      { quote: '“What an experience with Juan and his team! I had heard difficult things about attending Boca matches without any help…”', month: 'April 2026', experience: 'Long Side with Transport', name: 'Ed M.', member: 'Member since 2026 · 1 experience', url: 'https://homefans.com/en/experiences/boca-juniors-matchday-experience-1' },
+      { quote: '“I have been to many spirited sporting events however the Boca Juniors top them all. The enthusiasm of the crowd is…”', month: 'September 2026', experience: 'Popular Matchday (Standing)', name: 'Robert D.', member: 'Verified booking', url: 'https://homefans.com/en/experiences/boca-juniors-matchday-experience' }
+    ];
+    const faqs = [
+      { q: 'Do I receive my ticket in advance?', a: 'No. Your match ticket is provided by your host on the day of the experience, ensuring a smooth and secure entry into La Bombonera with your group.' },
+      { q: 'Will I sit together with my group?', a: 'Seats are guaranteed in pairs in the section of your chosen experience (popular standing, long side, or VIP box). Your host makes every effort to seat larger groups together, though this cannot be guaranteed.' },
+      { q: 'Is transport to the stadium included?', a: 'Only on experiences that say “with transport”. Those include hotel pick-up and drop-off; otherwise your host meets you at a set meeting point in La Boca.' },
+      { q: 'What does the pre-match experience include?', a: 'La previa: drinks, food and songs with local fans around La Boca before walking to La Bombonera together.' },
+      { q: 'Do I need any ID or registration to enter La Bombonera?', a: 'No facial registration is required for Boca. You only need to bring a valid photo ID (passport recommended); stadium staff may check it against your ticket. Your host handles the entry process.' },
+      { q: 'Is La Bombonera safe for visiting fans?', a: 'Yes, when you go with a local host. La Boca on matchday is intense but welcoming; your host guides you through the neighbourhood, the meeting points and the entry gates, so you never navigate it alone.' },
+      { q: 'Can I cancel my booking?', a: 'Yes. Cancel 30 or more days before the match for a full refund, minus the 5% service fee. Between 7 and 30 days before, 50% of the booking is refunded. Less than 7 days before, or a no-show, is non-refundable. Full terms are in the booking conditions.' },
+      { q: 'Can I experience the Superclásico (Boca vs River)?', a: 'Yes. Superclásico experiences are offered when fixtures are announced, with premium seats and transfers. They sell out fast, so book as soon as the fixture is confirmed, or set a fixture alert on this page.' }
+    ];
+    const prevent = (e) => { if (e && e.preventDefault) e.preventDefault(); };
+    const openMap = this.state.openMap || {};
+    groups = groups.map((g, i) => ({ ...g,
+      open: openMap[g.id] !== undefined ? openMap[g.id] : i === 0,
+      toggle: (e) => { const v = e && e.target ? e.target.open : true; if ((openMap[g.id] !== undefined ? openMap[g.id] : i === 0) !== v) this.setState({ openMap: { ...this.state.openMap, [g.id]: v } }); }
+    }));
+    heroRows = heroRows.map((r) => ({ ...r, openGroup: () => this.setState({ openMap: { ...this.state.openMap, [r.href.replace('#', '')]: true } }) }));
+    return {
+      heroFixtures: heroRows, groups, kbyg, steps, reviews, faqs,
+      panelTitle, expTitle, expSub, ctaLabel, ctaHref, stickyLabel, stickyValue, stickyCta,
+      hasDates: n > 0, oneDate: n === 1, noDates: n === 0,
+      sent1: this.state.sent1, notSent1: !this.state.sent1, email1: this.state.email1,
+      sent3: this.state.sent3, notSent3: !this.state.sent3, email3: this.state.email3,
+      onEmail1: (e) => this.setState({ email1: e.target.value }),
+      onEmail3: (e) => this.setState({ email3: e.target.value }),
+      submit1: (e) => { prevent(e); if (this.state.email1) this.setState({ sent1: true }); },
+      submit3: (e) => { prevent(e); if (this.state.email3) this.setState({ sent3: true }); }
+    };
+  }
+}
+</script>
+<style>.pf-back{position:fixed;left:16px;bottom:16px;z-index:9999;background:#300045;color:#FFFDFA !important;font:600 14px/1 system-ui,sans-serif;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.2)}.pf-back:hover{background:#4a0a66}@media (max-width:760px){.pf-back{bottom:92px}}</style>
+<a class="pf-back" href="/homefans-design">← Back to case study</a>
+</body>
+</html>

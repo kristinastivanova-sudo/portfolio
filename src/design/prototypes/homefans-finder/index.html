@@ -1,0 +1,921 @@
+<!doctype html>
+<meta charset="utf-8">
+<base href="/prototypes/homefans-finder/">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style data-dc-design-system-vars>@layer{:root{--surface:#ffffff;--surface-muted:#f2f2f3;--surface-raised:#ffffff;--ink:#000f30;--ink-muted:#686b81;--ink-on-brand:#ffffff;--brand:#001a53;--brand-strong:#00123b;--ink-on-brand-dark:#001a53;--accent:#64aeff;--accent-strong:#3a6593;--signal:#ff374f;--ink-on-signal-dark:#ffffff;--gold:#e5b45e;--gold-soft:#f7e9d7;--gold-ink:#5d4926;--border:#e9e9eb;--border-strong:#b4b5be;--focus:#528ed0;--surface-well:#f9f9f9;--surface-footer:#000b22;--surface-tint:#f4f8ff;--action:#528ed0;--action-hover:#5b9fe9;--action-soft:#ecf3ff;--filter-selected:#294768;--badge-popular:#d1a456;--badge-urgent:#93202e;--placeholder:#9395a2;--red-25:#fff3f3;--red-50:#ffeaeb;--red-100:#ffd3d5;--red-200:#ffb8bd;--red-300:#ff9aa1;--red-400:#ff737e;--red-500:#ff374f;--red-600:#e93248;--red-700:#d02d40;--red-800:#b42738;--red-900:#93202e;--red-950:#681620;--navy-25:#f2f2f3;--navy-50:#e9e9eb;--navy-100:#d0d1d6;--navy-200:#b4b5be;--navy-300:#9395a2;--navy-400:#686b81;--navy-500:#001a53;--navy-600:#00184c;--navy-700:#001544;--navy-800:#00123b;--navy-900:#000f30;--navy-950:#000b22;--sky-25:#f4f8ff;--sky-50:#ecf3ff;--sky-100:#d8e7ff;--sky-200:#c2daff;--sky-300:#a8cdff;--sky-400:#8abeff;--sky-500:#64aeff;--sky-600:#5b9fe9;--sky-700:#528ed0;--sky-800:#477bb4;--sky-900:#3a6593;--sky-950:#294768;--gold-25:#fdf9f4;--gold-50:#fbf4ec;--gold-100:#f7e9d7;--gold-200:#f2ddc0;--gold-300:#eed0a6;--gold-400:#eac287;--gold-500:#e5b45e;--gold-600:#d1a456;--gold-700:#bb934d;--gold-800:#a27f42;--gold-900:#846836;--gold-950:#5d4926;--shadow-card:0 2px 12px rgba(0, 26, 83, 0.08);--shadow-float:0 12px 32px rgba(0, 26, 83, 0.16);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-8:48px;--space-10:64px;--space-12:80px;--gutter:100px;--radius-sm:4px;--radius-md:8px;--radius-lg:12px;--radius-xl:20px;--radius-full:999px;--font-sans:"Switzer", "Segoe UI", system-ui, Arial, sans-serif;--font-marketing:"Open Sans", "Segoe UI", Arial, sans-serif;--font-accent:"Permanent Marker", cursive;--text-hero:600 64px/1.1 var(--font-sans);--text-h1:600 48px/1.1 var(--font-sans);--text-title:600 40px/1.1 var(--font-sans);--text-h2:600 32px/1.1 var(--font-sans);--text-h3:600 24px/1.1 var(--font-sans);--text-h4:600 20px/1.2 var(--font-sans);--text-subtitle:400 20px/1.4 var(--font-sans);--text-body-lg:400 16px/1.4 var(--font-sans);--text-body:400 14px/1.6 var(--font-sans);--text-caption:400 12px/1.5 var(--font-sans);--text-micro:600 10px/1.2 var(--font-sans);--text-label:600 14px/1.2 var(--font-sans);--text-nav:500 14px/1.2 var(--font-sans);--text-chip:500 13px/1.2 var(--font-sans);--text-link-sm:600 12px/1.2 var(--font-sans);--text-display:700 48px/52px var(--font-marketing);--text-social-chip:600 13px/18px var(--font-marketing);--text-eyebrow:700 12px/16px var(--font-marketing);--text-handwritten:400 14px/1.1 var(--font-accent);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Experience finder — Homefans</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Switzer';src:url('./assets/30dd10498ce69761a731ac0de89681fb.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Switzer';src:url('./assets/af93730133f0c805b2826d69fbf850f9.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Switzer';src:url('./assets/8794a731b296522c7c14b7c2839eb2d9.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+body{margin:0;background:#ffffff}
+a{color:#3A6593}a:hover{color:#528ED0}
+.hf-wrap{max-width:1440px;margin:0 auto;padding:0 clamp(16px,6.9vw,100px);box-sizing:border-box;width:100%}
+.hf-nav-links{display:flex;gap:28px;align-items:center}
+.hf-sticky{display:none}
+.hf-chips{display:flex;gap:8px;flex-wrap:wrap}
+.hf-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hf-two{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media (min-width:900px){.hf-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}}
+.hf-games{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media (min-width:900px){.hf-games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hf-extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:1023px){.hf-extras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:599px){.hf-extras{grid-template-columns:minmax(0,1fr)}}
+.hf-res{display:grid;grid-template-columns:240px minmax(0,1fr) 230px}
+@media (max-width:900px){.hf-res{grid-template-columns:minmax(0,1fr)}.hf-res-photo{min-height:0 !important;aspect-ratio:16 / 9}.hf-res-price{border-left:0 !important;border-top:1px solid #E9E9EB}}
+.hf-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.hf-nav-links{display:none}.hf-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#ffffff;border-top:1px solid #E9E9EB;padding:12px 16px calc(12px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -4px 16px rgba(0,26,83,0.08)}.hf-steps{grid-template-columns:minmax(0,1fr)}.hf-h1{font-size:34px !important}.hf-h2{font-size:26px !important}.hf-card{padding:20px 16px !important}.hf-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 4px}.hf-chips button{flex-shrink:0}.hf-dialog{padding:20px 16px !important}}
+input:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #528ED0;outline-offset:2px}
+button:disabled{cursor:not-allowed}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details[open] .hf-caret{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.hf-wheel{transition:none !important}}
+</style>
+</helmet>
+
+<div style="font-family: 'Switzer', 'Segoe UI', system-ui, Arial, sans-serif; color: #000F30; background: #ffffff; display: flex; flex-direction: column; min-width: 0">
+
+  <!-- Top bar: the live homefans.com menu plus the new finder entry -->
+  <header style="border-bottom: 1px solid #E9E9EB; background: #ffffff">
+    <div class="hf-wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px">
+      <a href="https://homefans.com/" aria-label="Homefans home" style="display: flex; align-items: center; text-decoration: none">
+        <img src="./assets/ebb47dec0e3fddefe5607150e775a784.svg" alt="Homefans" style="height: 41px; width: auto; display: block">
+      </a>
+      <nav class="hf-nav-links" aria-label="Main">
+        <a href="https://homefans.com/" style="color: #000F30; text-decoration: none; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 4px">Matchdays <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></a>
+        <a href="https://homefans.com/destinations" style="color: #000F30; text-decoration: none; font-size: 14px; font-weight: 500">Destinations</a>
+        <a href="https://homefans.com/clubs" style="color: #000F30; text-decoration: none; font-size: 14px; font-weight: 500">Teams</a>
+        <a href="https://homefans.com/sports" style="color: #000F30; text-decoration: none; font-size: 14px; font-weight: 500">Sports</a>
+        <a href="#top" aria-current="page" style="color: #3A6593; text-decoration: none; font-size: 14px; font-weight: 600">Experience finder</a>
+      </nav>
+      <div class="hf-nav-links">
+        <a href="https://homefans.com/become-a-host" style="color: #000F30; text-decoration: none; font-size: 14px; font-weight: 500">Become a host</a>
+        <button type="button" style="display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px; border: 1px solid #E9E9EB; border-radius: 8px; background: #ffffff; color: #000F30; font: 500 14px 'Switzer', sans-serif; cursor: pointer">EUR <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero: what the finder does, and the three layers as a live progress row -->
+  <section id="top" style="position: relative; background: #001A53; color: #ffffff; overflow: hidden">
+    <img src="{{heroPhoto}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%">
+    <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,26,83,0.94) 0%, rgba(0,26,83,0.78) 55%, rgba(0,26,83,0.5) 100%)"></div>
+    <div class="hf-wrap" style="position: relative; padding-top: 56px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 20px">
+      <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: #ffffff"><svg width="16" height="16" viewBox="0 0 256 256" fill="#D1A456" aria-hidden="true"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34L66.61,153.8,21.5,114.38a16,16,0,0,1,9.11-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L166,81.17l59.44,5.15a16,16,0,0,1,9.11,28.06Z"></path></svg>4.9 out of 5 · 2,221 reviews</span>
+      <h1 class="hf-h1" style="margin: 0; font-size: 48px; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; max-width: 20ch; text-wrap: pretty">Find the matchday that fits your trip</h1>
+      <p style="margin: 0; font-size: 18px; line-height: 1.4; color: #E9E9EB; max-width: 56ch; text-wrap: pretty">Pick the game, add the local extras you want, and see the hosts who already do them. Three steps, and your matches update as you go.</p>
+      <nav class="hf-steps" aria-label="Finder steps" style="margin-top: 12px">
+        <a href="#step-1" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 12px; background: rgba(0,11,34,0.6); border: 1px solid rgba(255,255,255,0.2); color: #ffffff; text-decoration: none; min-width: 0">
+          <span style="width: 28px; height: 28px; border-radius: 999px; background: #64AEFF; color: #001A53; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; flex-shrink: 0">1</span>
+          <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+            <span style="font-size: 14px; font-weight: 600">The game</span>
+            <span style="font-size: 12px; line-height: 1.5; color: #E9E9EB; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{sum1}}</span>
+          </span>
+        </a>
+        <a href="#step-2" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 12px; background: rgba(0,11,34,0.6); border: 1px solid rgba(255,255,255,0.2); color: #ffffff; text-decoration: none; min-width: 0">
+          <span style="width: 28px; height: 28px; border-radius: 999px; background: #64AEFF; color: #001A53; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; flex-shrink: 0">2</span>
+          <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+            <span style="font-size: 14px; font-weight: 600">Your extras</span>
+            <span style="font-size: 12px; line-height: 1.5; color: #E9E9EB; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{sum2}}</span>
+          </span>
+        </a>
+        <a href="#results" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 12px; background: rgba(0,11,34,0.6); border: 1px solid rgba(255,255,255,0.2); color: #ffffff; text-decoration: none; min-width: 0">
+          <span style="width: 28px; height: 28px; border-radius: 999px; background: #64AEFF; color: #001A53; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; flex-shrink: 0">3</span>
+          <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+            <span style="font-size: 14px; font-weight: 600">Your matches</span>
+            <span style="font-size: 12px; line-height: 1.5; color: #E9E9EB; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{sum3}}</span>
+          </span>
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Layer 1 · The game -->
+  <section id="step-1" class="hf-wrap" style="padding-top: 48px; scroll-margin-top: 16px">
+    <div class="hf-card" style="display: flex; flex-direction: column; gap: 28px; padding: 32px; border: 1px solid #E9E9EB; border-radius: 12px; background: #ffffff">
+      <div style="display: flex; align-items: center; gap: 14px">
+        <span style="width: 40px; height: 40px; border-radius: 999px; background: #001A53; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; flex-shrink: 0">1</span>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h2 class="hf-h2" style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 600">Choose your game</h2>
+          <span style="font-size: 14px; color: #686B81">Sport, city, team and dates. Then pick a game, or keep any game in your dates.</span>
+        </div>
+      </div>
+
+      <div class="hf-two">
+        <div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <span style="font-size: 14px; font-weight: 600">Sport</span>
+            <div class="hf-chips" role="group" aria-label="Sport">
+              <sc-for list="{{sportChips}}" as="s" hint-placeholder-count="2">
+                <button type="button" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid {{s.bd}}; background: {{s.bg}}; color: {{s.fg}}; font: 500 14px 'Switzer', sans-serif; cursor: pointer; white-space: nowrap"><svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="{{s.icon}}"></path></svg>{{s.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <span style="font-size: 14px; font-weight: 600">{{cityLabel}}</span>
+            <div class="hf-chips" role="group" aria-label="{{cityLabel}}">
+              <sc-for list="{{cityChips}}" as="c" hint-placeholder-count="3">
+                <button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}; font: 500 14px 'Switzer', sans-serif; cursor: pointer; white-space: nowrap"><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.570,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"></path></svg>{{c.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <span style="font-size: 14px; font-weight: 600">When</span>
+            <div class="hf-chips" role="group" aria-label="Dates">
+              <sc-for list="{{rangeChips}}" as="r" hint-placeholder-count="4">
+                <button type="button" onClick="{{r.pick}}" aria-pressed="{{r.pressed}}" style="display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid {{r.bd}}; background: {{r.bg}}; color: {{r.fg}}; font: 500 13px 'Switzer', sans-serif; cursor: pointer; white-space: nowrap">{{r.label}}</button>
+              </sc-for>
+            </div>
+            <div class="hf-dates">
+              <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+                <label for="hf-from" style="font-size: 12px; color: #686B81">From</label>
+                <input id="hf-from" type="date" min="2026-10-20" value="{{from}}" onInput="{{onFrom}}" style="height: 48px; padding: 0 14px; border: 1.5px solid #B4B5BE; border-radius: 8px; background: #F9F9F9; font: 400 16px 'Switzer', sans-serif; color: #000F30; box-sizing: border-box; width: 100%; min-width: 0">
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+                <label for="hf-to" style="font-size: 12px; color: #686B81">To (optional)</label>
+                <input id="hf-to" type="date" min="2026-10-20" value="{{to}}" onInput="{{onTo}}" style="height: 48px; padding: 0 14px; border: 1.5px solid #B4B5BE; border-radius: 8px; background: #F9F9F9; font: 400 16px 'Switzer', sans-serif; color: #000F30; box-sizing: border-box; width: 100%; min-width: 0">
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+            <div style="display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 14px; font-weight: 600">Guests</span>
+              <span style="font-size: 12px; color: #686B81">Only experiences that take your whole group</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 4px; border: 1px solid #E9E9EB; border-radius: 999px; padding: 4px">
+              <button type="button" onClick="{{guestDown}}" disabled="{{guestMin}}" aria-label="Remove a guest" style="width: 40px; height: 40px; border-radius: 999px; border: 0; background: #F2F2F3; color: #000F30; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"></path></svg></button>
+              <span aria-live="polite" style="min-width: 84px; text-align: center; font-size: 14px; font-weight: 600">{{guestsLabel}}</span>
+              <button type="button" onClick="{{guestUp}}" disabled="{{guestMax}}" aria-label="Add a guest" style="width: 40px; height: 40px; border-radius: 999px; border: 0; background: #F2F2F3; color: #000F30; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"></path></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <sc-if value="{{showTeams}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 14px; font-weight: 600">Team</span>
+          <div class="hf-chips" role="group" aria-label="Team">
+            <sc-for list="{{teamChips}}" as="t" hint-placeholder-count="6">
+              <button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font: 500 14px 'Switzer', sans-serif; cursor: pointer; white-space: nowrap">{{t.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 4px; border-top: 1px solid #E9E9EB">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 20px">
+          <span style="font-size: 20px; line-height: 1.2; font-weight: 600">{{gamesTitle}}</span>
+          <span style="font-size: 12px; color: #686B81">{{gamesNote}}</span>
+        </div>
+        <div class="hf-games" role="group" aria-label="Games">
+          <button type="button" onClick="{{pickAnyGame}}" aria-pressed="{{anyGamePressed}}" style="display: flex; align-items: center; gap: 14px; padding: 10px 14px; min-height: 68px; box-sizing: border-box; width: 100%; border-radius: 12px; border: 1px solid {{anyGameBd}}; background: {{anyGameBg}}; color: #000F30; text-align: left; font: inherit; cursor: pointer">
+            <span style="width: 48px; height: 48px; border-radius: 8px; background: #ECF3FF; color: #3A6593; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"></path></svg></span>
+            <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex-grow: 1">
+              <span style="font-size: 14px; font-weight: 600">Any game in my dates</span>
+              <span style="font-size: 12px; color: #686B81">{{anyGameSub}}</span>
+            </span>
+            <span style="font-size: 14px; font-weight: 600; white-space: nowrap">{{anyGamePrice}}</span>
+          </button>
+          <sc-for list="{{gameRows}}" as="g" hint-placeholder-count="5">
+            <button type="button" onClick="{{g.pick}}" aria-pressed="{{g.pressed}}" style="display: flex; align-items: center; gap: 14px; padding: 10px 14px; min-height: 68px; box-sizing: border-box; width: 100%; border-radius: 12px; border: 1px solid {{g.bd}}; background: {{g.bg}}; color: #000F30; text-align: left; font: inherit; cursor: pointer">
+              <span style="width: 48px; height: 48px; border-radius: 8px; background: #F2F2F3; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; line-height: 1.1">
+                <span style="font-size: 11px; color: #686B81">{{g.wkd}}</span>
+                <span style="font-size: 18px; font-weight: 600">{{g.day}}</span>
+                <span style="font-size: 11px; color: #686B81">{{g.mon}}</span>
+              </span>
+              <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex-grow: 1">
+                <span style="font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{g.title}}</span>
+                <span style="font-size: 12px; color: #686B81; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{g.sub}}</span>
+              </span>
+              <span style="font-size: 14px; font-weight: 600; white-space: nowrap">{{g.price}}</span>
+            </button>
+          </sc-for>
+        </div>
+        <sc-if value="{{gamesHasMore}}" hint-placeholder-val="{{ true }}">
+          <div>
+            <button type="button" onClick="{{toggleGames}}" style="height: 41px; padding: 0 20px; border: 1px solid #E9E9EB; border-radius: 8px; background: #ffffff; color: #686B81; font: 600 14px 'Switzer', sans-serif; cursor: pointer">{{gamesMoreLabel}}</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{noGames}}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 0; padding: 16px 20px; background: #F9F9F9; border: 1px solid #E9E9EB; border-radius: 12px; font-size: 14px; line-height: 1.6; color: #000F30">No games on sale for this search. Try other dates, another team or fewer guests.</p>
+        </sc-if>
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 20px; background: #F4F8FF; border: 1px solid #ECF3FF; border-radius: 12px">
+        <span style="font-size: 14px; line-height: 1.5"><strong style="font-weight: 600">{{poolCountLabel}}</strong> <span style="color: #686B81">{{poolScope}}</span></span>
+        <a href="#step-2" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; background: #528ED0; color: #ffffff; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap">Next: add your extras<svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"></path></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layer 2 · The Homefans layer: extras -->
+  <section id="step-2" class="hf-wrap" style="padding-top: 32px; scroll-margin-top: 16px">
+    <div class="hf-card" style="display: flex; flex-direction: column; gap: 28px; padding: 32px; border: 1px solid #E9E9EB; border-radius: 12px; background: #ffffff">
+      <div style="display: flex; align-items: center; gap: 14px">
+        <span style="width: 40px; height: 40px; border-radius: 999px; background: #001A53; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; flex-shrink: 0">2</span>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h2 class="hf-h2" style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 600">Add the local extras you want</h2>
+          <span style="font-size: 14px; color: #686B81">Pick as many as you like. Each tile shows how many of your experiences already include it.</span>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 14px; font-weight: 600">Where do you want to watch?</span>
+        <div class="hf-chips" role="group" aria-label="Seat area">
+          <sc-for list="{{seatChips}}" as="s" hint-placeholder-count="3">
+            <button type="button" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid {{s.bd}}; background: {{s.bg}}; color: {{s.fg}}; font: 500 14px 'Switzer', sans-serif; cursor: pointer; white-space: nowrap"><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,104a8,8,0,0,0,8-8V64a16,16,0,0,0-16-16H32A16,16,0,0,0,16,64V96a8,8,0,0,0,8,8,24,24,0,0,1,0,48,8,8,0,0,0-8,8v32a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160a8,8,0,0,0-8-8,24,24,0,0,1,0-48ZM32,167.2a40,40,0,0,0,0-78.4V64H88V192H32Zm192,0V192H104V64H224V88.8a40,40,0,0,0,0,78.4Z"></path></svg>{{s.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div class="hf-extras" role="group" aria-label="Extras">
+        <sc-for list="{{extraTiles}}" as="x" hint-placeholder-count="6">
+          <button type="button" onClick="{{x.pick}}" aria-pressed="{{x.pressed}}" disabled="{{x.disabled}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; min-height: 148px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid {{x.bd}}; background: {{x.bg}}; color: #000F30; text-align: left; font: inherit; cursor: pointer; position: relative; width: 100%">
+            <span style="display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 12px">
+              <span style="width: 44px; height: 44px; border-radius: 999px; background: {{x.iconBg}}; color: {{x.iconFg}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="{{x.icon}}"></path></svg></span>
+              <span style="width: 24px; height: 24px; border-radius: 999px; border: 1.5px solid {{x.tickBd}}; background: {{x.tickBg}}; color: #ffffff; display: flex; align-items: center; justify-content: center; box-sizing: border-box; flex-shrink: 0"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path></svg></span>
+            </span>
+            <span style="font-size: 16px; line-height: 1.25; font-weight: 600">{{x.label}}</span>
+            <span style="font-size: 13px; line-height: 1.45; color: #686B81">{{x.desc}}</span>
+            <span style="margin-top: auto; font-size: 12px; font-weight: 600; color: {{x.countFg}}">{{x.count}}</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 20px; background: #F4F8FF; border: 1px solid #ECF3FF; border-radius: 12px">
+        <span style="font-size: 14px; line-height: 1.5"><strong style="font-weight: 600">{{fullCountLabel}}</strong> <span style="color: #686B81">{{fullCountSub}}</span></span>
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+          <sc-if value="{{hasWanted}}" hint-placeholder-val="{{ true }}">
+            <button type="button" onClick="{{clearExtras}}" style="height: 44px; padding: 0 16px; border: 1px solid #E9E9EB; border-radius: 8px; background: #ffffff; color: #686B81; font: 600 14px 'Switzer', sans-serif; cursor: pointer">Clear extras</button>
+          </sc-if>
+          <a href="#results" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; background: #528ED0; color: #ffffff; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap">{{seeMatchesLabel}}<svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"></path></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layer 3 · Results ranked by how many extras each experience covers -->
+  <section id="results" class="hf-wrap" style="padding-top: 56px; padding-bottom: 64px; scroll-margin-top: 16px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap">
+      <div style="display: flex; align-items: center; gap: 14px">
+        <span style="width: 40px; height: 40px; border-radius: 999px; background: #001A53; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; flex-shrink: 0">3</span>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h2 class="hf-h2" style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 600">Your matches</h2>
+          <span style="font-size: 14px; color: #686B81">{{resultsSummary}}</span>
+        </div>
+      </div>
+      <div class="hf-chips" role="group" aria-label="Sort">
+        <sc-for list="{{sortChips}}" as="s" hint-placeholder-count="3">
+          <button type="button" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid {{s.bd}}; background: {{s.bg}}; color: {{s.fg}}; font: 500 13px 'Switzer', sans-serif; cursor: pointer; white-space: nowrap">{{s.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <sc-if value="{{showPromo}}" hint-placeholder-val="{{ true }}">
+      <button type="button" onClick="{{openWheel}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px; padding: 10px 18px; box-sizing: border-box; border: 1px solid #F2DDC0; border-radius: 12px; background: #FBF4EC; color: #5D4926; font: 500 14px 'Switzer', sans-serif; text-align: left; cursor: pointer">
+        <span style="display: inline-flex; align-items: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,72H180.92c.39-.33.79-.65,1.170-1A29.53,29.53,0,0,0,192,49.57,32.62,32.62,0,0,0,158.44,16,29.53,29.53,0,0,0,137,25.91a54.94,54.94,0,0,0-9,14.48,54.94,54.94,0,0,0-9-14.48A29.53,29.53,0,0,0,97.56,16,32.62,32.62,0,0,0,64,49.57,29.53,29.53,0,0,0,73.91,71c.38.33.78.65,1.17,1H40A16,16,0,0,0,24,88v32a16,16,0,0,0,16,16v64a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V136a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM149,36.51a13.69,13.69,0,0,1,10-4.5h.49A16.62,16.62,0,0,1,176,49.08a13.69,13.69,0,0,1-4.5,10c-9.49,8.4-25.24,11.36-35,12.4C137.7,60.89,141,45.5,149,36.51Zm-64.09.36A16.63,16.63,0,0,1,96.59,32h.49a13.69,13.69,0,0,1,10,4.5c8.39,9.48,11.35,25.2,12.39,34.92-9.72-1-25.44-4-34.92-12.39a13.69,13.69,0,0,1-4.5-10A16.6,16.6,0,0,1,84.87,36.87ZM40,88h80v32H40Zm16,48h64v64H56Zm144,64H136V136h64Zm16-80H136V88h80v32Z"></path></svg><span><strong style="font-weight: 600">First booking with Homefans?</strong> Spin the wheel for 5%, 10% or 15% off.</span></span>
+        <span style="font-weight: 600; white-space: nowrap">Spin now</span>
+      </button>
+    </sc-if>
+    <sc-if value="{{showApplied}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 18px; box-sizing: border-box; border: 1px solid #BFE3CC; border-radius: 12px; background: #E8F5EE; color: #0F6B38; font-size: 14px; font-weight: 500">
+        <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" style="flex-shrink: 0"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path></svg>
+        <span>{{appliedLabel}}</span>
+      </div>
+    </sc-if>
+
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <sc-for list="{{cards}}" as="c" hint-placeholder-count="3">
+        <sc-if value="{{c.divider}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; align-items: center; gap: 12px; padding-top: 8px">
+            <span style="font-size: 14px; font-weight: 600; white-space: nowrap">Missing some of your extras</span>
+            <span style="flex-grow: 1; height: 1px; background: #E9E9EB"></span>
+          </div>
+        </sc-if>
+        <article class="hf-res" style="border: 1px solid {{c.cardBd}}; border-radius: 12px; overflow: hidden; background: #ffffff">
+          <div class="hf-res-photo" style="position: relative; min-height: 220px; background: #001A53">
+            <sc-if value="{{c.hasPhoto}}" hint-placeholder-val="{{ false }}">
+              <img src="{{c.photo}}" alt="{{c.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+            </sc-if>
+            <sc-if value="{{c.noPhoto}}" hint-placeholder-val="{{ true }}">
+              <span style="position: absolute; left: 10px; bottom: 10px; font-size: 11px; color: #B4B5BE; border: 1px dashed #686B81; border-radius: 8px; padding: 3px 8px">[listing photo]</span>
+            </sc-if>
+            <sc-if value="{{c.hasBadge}}" hint-placeholder-val="{{ false }}">
+              <span style="position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; height: 22px; padding: 4px 8px; box-sizing: border-box; border-radius: 8px; font-size: 10px; font-weight: 600; letter-spacing: 0.02em; color: #ffffff; background: {{c.badgeBg}}">{{c.badge}}</span>
+            </sc-if>
+            <button type="button" aria-label="Save to favourites" style="position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 999px; border: 0; background: #ffffff; color: #000F30; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.690,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z"></path></svg></button>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; min-width: 0">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+              <sc-if value="{{c.isBest}}" hint-placeholder-val="{{ false }}">
+                <span style="display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 8px; background: #001A53; color: #ffffff; font-size: 12px; font-weight: 600"><svg width="14" height="14" viewBox="0 0 256 256" fill="#64AEFF" aria-hidden="true"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.920,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"></path></svg>{{c.bestLabel}}</span>
+              </sc-if>
+              <sc-if value="{{c.hasMatch}}" hint-placeholder-val="{{ true }}">
+                <span style="display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 8px; background: {{c.matchBg}}; color: {{c.matchFg}}; font-size: 12px; font-weight: 600">{{c.matchLabel}}</span>
+              </sc-if>
+              <span style="font-size: 12px; color: #686B81">{{c.meta}}</span>
+            </div>
+            <h3 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; text-wrap: pretty">{{c.title}}</h3>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap">
+              <sc-for list="{{c.chips}}" as="x" hint-placeholder-count="3">
+                <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid {{x.bd}}; background: {{x.bg}}; color: {{x.fg}}; font-size: 13px; font-weight: 500; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="{{x.icon}}"></path></svg>{{x.label}}</span>
+              </sc-for>
+            </div>
+            <span style="display: flex; align-items: flex-start; gap: 6px; font-size: 13px; line-height: 1.4; color: #000F30; font-weight: 500"><svg width="15" height="15" viewBox="0 0 256 256" fill="#3A6593" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M232,104a8,8,0,0,0,8-8V64a16,16,0,0,0-16-16H32A16,16,0,0,0,16,64V96a8,8,0,0,0,8,8,24,24,0,0,1,0,48,8,8,0,0,0-8,8v32a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160a8,8,0,0,0-8-8,24,24,0,0,1,0-48ZM32,167.2a40,40,0,0,0,0-78.4V64H88V192H32Zm192,0V192H104V64H224V88.8a40,40,0,0,0,0,78.4Z"></path></svg>{{c.seat}}</span>
+            <span style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; color: #686B81">
+              <sc-if value="{{c.hasRating}}" hint-placeholder-val="{{ true }}">
+                <span style="display: inline-flex; align-items: center; gap: 4px; color: #000F30; font-weight: 500"><svg width="14" height="14" viewBox="0 0 256 256" fill="#D1A456" aria-hidden="true"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34L66.61,153.8,21.5,114.38a16,16,0,0,1,9.11-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L166,81.17l59.44,5.15a16,16,0,0,1,9.11,28.06Z"></path></svg>{{c.rating}}</span>
+              </sc-if>
+              <span>{{c.hostLine}}</span>
+            </span>
+            <details style="border-top: 1px solid #E9E9EB; padding-top: 8px; margin-top: 2px">
+              <summary style="display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: 13px; font-weight: 600; color: #3A6593">What's included<svg class="hf-caret" width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" style="transition: transform 0.2s"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></summary>
+              <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 6px">
+                <sc-for list="{{c.inc}}" as="i" hint-placeholder-count="4">
+                  <span style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.5; color: #000F30"><svg width="14" height="14" viewBox="0 0 256 256" fill="#0F6B38" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path></svg>{{i.text}}</span>
+                </sc-for>
+                <sc-if value="{{c.hasAlso}}" hint-placeholder-val="{{ false }}">
+                  <span style="font-size: 12px; font-weight: 600; color: #686B81; padding-top: 4px">Also in the listing</span>
+                  <sc-for list="{{c.also}}" as="a" hint-placeholder-count="1">
+                    <span style="font-size: 13px; line-height: 1.5; color: #686B81">{{a.text}}</span>
+                  </sc-for>
+                </sc-if>
+              </div>
+            </details>
+          </div>
+          <div class="hf-res-price" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 18px 20px; border-left: 1px solid #E9E9EB; background: #ffffff">
+            <div style="display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 12px; color: #686B81">{{c.dateHead}}</span>
+              <span style="font-size: 14px; font-weight: 600">{{c.dateLabel}}</span>
+              <span style="font-size: 12px; color: #686B81">{{c.moreDates}}</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 13px; color: #686B81">From <strong style="font-size: 20px; color: #000F30; font-weight: 600">{{c.price}}</strong>/person</span>
+              <span style="font-size: 12px; color: #686B81">{{c.total}}</span>
+              <sc-if value="{{c.hasDiscount}}" hint-placeholder-val="{{ false }}">
+                <span style="font-size: 13px; font-weight: 600; color: #0F6B38">{{c.discount}}</span>
+              </sc-if>
+            </div>
+            <a href="{{c.url}}" style="display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 16px; background: #528ED0; color: #ffffff; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap">See dates and book</a>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #F9F9F9; border: 1px solid #E9E9EB; border-radius: 12px">
+        <span style="font-size: 20px; line-height: 1.2; font-weight: 600">Nothing on sale for this search yet</span>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #686B81; max-width: 64ch">Widen the dates, choose any team or change the seat area. Your extras never hide a game: they only change the order.</p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button type="button" onClick="{{anyDate}}" style="height: 44px; padding: 0 16px; border: 1px solid #E9E9EB; border-radius: 8px; background: #ffffff; color: #000F30; font: 600 14px 'Switzer', sans-serif; cursor: pointer">Any date</button>
+          <button type="button" onClick="{{anyTeam}}" style="height: 44px; padding: 0 16px; border: 1px solid #E9E9EB; border-radius: 8px; background: #ffffff; color: #000F30; font: 600 14px 'Switzer', sans-serif; cursor: pointer">Any team</button>
+          <button type="button" onClick="{{anySeat}}" style="height: 44px; padding: 0 16px; border: 1px solid #E9E9EB; border-radius: 8px; background: #ffffff; color: #000F30; font: 600 14px 'Switzer', sans-serif; cursor: pointer">Any seat</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; justify-content: center">
+        <button type="button" onClick="{{toggleAll}}" style="height: 41px; padding: 0 20px; border: 1px solid #E9E9EB; border-radius: 8px; background: #ffffff; color: #686B81; font: 600 14px 'Switzer', sans-serif; cursor: pointer">{{moreLabel}}</button>
+      </div>
+    </sc-if>
+
+    <!-- Fill the gap: a standalone tour in the same city adds the missing extra -->
+    <sc-if value="{{hasAddon}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 20px 24px; background: #F4F8FF; border: 1px solid #ECF3FF; border-radius: 12px">
+        <div style="width: 48px; height: 48px; border-radius: 999px; background: #ECF3FF; color: #3A6593; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.580H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"></path></svg></div>
+        <div style="display: flex; flex-direction: column; gap: 4px; flex: 999 1 320px; min-width: 0">
+          <span style="font-size: 12px; font-weight: 600; color: #3A6593">{{addonHead}}</span>
+          <span style="font-size: 16px; line-height: 1.3; font-weight: 600">{{addonTitle}}</span>
+          <span style="font-size: 13px; color: #686B81">{{addonSub}}</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px; flex: 1 1 auto; justify-content: flex-end; flex-wrap: wrap">
+          <span style="font-size: 13px; color: #686B81">From <strong style="font-size: 16px; color: #000F30; font-weight: 600">{{addonPrice}}</strong>/person</span>
+          <a href="{{addonUrl}}" style="display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 16px; background: #ECF3FF; color: #3A6593; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap">Add to my trip</a>
+        </div>
+      </div>
+    </sc-if>
+  </section>
+
+  <!-- First-order discount wheel -->
+  <section style="background: #001A53; color: #ffffff">
+    <div class="hf-wrap" style="padding-top: 56px; padding-bottom: 56px">
+      <div style="display: flex; align-items: center; gap: 40px; flex-wrap: wrap">
+        <div style="width: 180px; height: 180px; flex-shrink: 0">
+          <svg viewBox="0 0 300 300" width="180" height="180" aria-hidden="true">
+            <circle cx="150" cy="150" r="148" fill="#ffffff"></circle>
+            <path d="M150,150 L150.00,10.00 A140,140 0 0 1 232.29,36.74 Z" fill="#E5B45E" stroke="#ffffff" stroke-width="2"></path>
+            <path d="M150,150 L232.29,36.74 A140,140 0 0 1 283.15,106.74 Z" fill="#294768" stroke="#ffffff" stroke-width="2"></path>
+            <path d="M150,150 L283.15,106.74 A140,140 0 0 1 283.15,193.26 Z" fill="#64AEFF" stroke="#ffffff" stroke-width="2"></path>
+            <path d="M150,150 L283.15,193.26 A140,140 0 0 1 232.29,263.26 Z" fill="#294768" stroke="#ffffff" stroke-width="2"></path>
+            <path d="M150,150 L232.29,263.26 A140,140 0 0 1 150.00,290.00 Z" fill="#64AEFF" stroke="#ffffff" stroke-width="2"></path>
+            <path d="M150,150 L150.00,290.00 A140,140 0 0 1 67.71,263.26 Z" fill="#294768" stroke="#ffffff" stroke-width="2"></path>
+            <path d="M150,150 L67.71,263.26 A140,140 0 0 1 16.85,193.26 Z" fill="#E5B45E" stroke="#ffffff" stroke-width="2"></path>
+            <path d="M150,150 L16.85,193.26 A140,140 0 0 1 16.85,106.74 Z" fill="#294768" stroke="#ffffff" stroke-width="2"></path>
+            <path d="M150,150 L16.85,106.74 A140,140 0 0 1 67.71,36.74 Z" fill="#64AEFF" stroke="#ffffff" stroke-width="2"></path>
+            <path d="M150,150 L67.71,36.74 A140,140 0 0 1 150.00,10.00 Z" fill="#294768" stroke="#ffffff" stroke-width="2"></path>
+            <circle cx="150" cy="150" r="24" fill="#ffffff"></circle>
+          </svg>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 14px; flex: 999 1 360px; min-width: 0">
+          <h2 class="hf-h2" style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 600; text-wrap: pretty">{{bandTitle}}</h2>
+          <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #E9E9EB; max-width: 58ch">{{bandText}}</p>
+          <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+            <sc-if value="{{bandCanSpin}}" hint-placeholder-val="{{ true }}">
+              <button type="button" onClick="{{openWheel}}" style="display: inline-flex; align-items: center; gap: 8px; height: 50px; padding: 0 24px; background: #64AEFF; color: #001A53; border: 0; border-radius: 8px; font: 600 14px 'Switzer', sans-serif; cursor: pointer">Spin for my discount</button>
+            </sc-if>
+            <sc-if value="{{bandCanApply}}" hint-placeholder-val="{{ false }}">
+              <button type="button" onClick="{{applyDiscount}}" style="display: inline-flex; align-items: center; gap: 8px; height: 50px; padding: 0 24px; background: #64AEFF; color: #001A53; border: 0; border-radius: 8px; font: 600 14px 'Switzer', sans-serif; cursor: pointer">{{applyLabel}}</button>
+            </sc-if>
+            <span style="font-size: 12px; line-height: 1.5; color: #B4B5BE">Odds: 15% off 1 in 5 · 10% off 3 in 10 · 5% off 1 in 2</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (structure as on homefans.com) -->
+  <footer style="background: #000B22; color: #ffffff">
+    <div class="hf-wrap" style="padding-top: 40px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 40px; font-size: 14px">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 32px 48px">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-weight: 600">Company</span>
+          <a href="https://homefans.com/privacy-policy" style="color: #B4B5BE; text-decoration: none">Privacy policy</a>
+          <a href="https://homefans.com/booking-conditions" style="color: #B4B5BE; text-decoration: none">Booking conditions</a>
+          <a href="https://homefans.com/legal-notice" style="color: #B4B5BE; text-decoration: none">Legal notice</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-weight: 600">Top destinations</span>
+          <a href="https://homefans.com/destinations/buenos-aires" style="color: #B4B5BE; text-decoration: none">Buenos Aires</a>
+          <a href="https://homefans.com/destinations/istanbul" style="color: #B4B5BE; text-decoration: none">Istanbul</a>
+          <a href="https://homefans.com/destinations/naples" style="color: #B4B5BE; text-decoration: none">Naples</a>
+          <a href="https://homefans.com/destinations/sao-paulo" style="color: #B4B5BE; text-decoration: none">São Paulo</a>
+          <a href="https://homefans.com/destinations/mexico-city" style="color: #B4B5BE; text-decoration: none">Mexico City</a>
+          <a href="https://homefans.com/destinations/madrid" style="color: #B4B5BE; text-decoration: none">Madrid</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-weight: 600">Experiences</span>
+          <a href="#top" style="color: #ffffff; text-decoration: none">Experience finder</a>
+          <a href="https://homefans.com/experiences" style="color: #B4B5BE; text-decoration: none">Matchday experiences</a>
+          <a href="https://homefans.com/sports/formula-1" style="color: #B4B5BE; text-decoration: none">Formula 1 tickets</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-weight: 600">Language &amp; Currency</span>
+          <button type="button" style="display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; height: 40px; padding: 0 12px; border: 1px solid #001544; border-radius: 8px; background: #001A53; color: #ffffff; font: 500 14px 'Switzer', sans-serif; cursor: pointer; max-width: 200px">English <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+          <button type="button" style="display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; height: 40px; padding: 0 12px; border: 1px solid #001544; border-radius: 8px; background: #001A53; color: #ffffff; font: 500 14px 'Switzer', sans-serif; cursor: pointer; max-width: 200px">€ EUR <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; border-top: 1px solid #001544; padding-top: 24px">
+        <img src="./assets/80a6d7fb19662fc4678453c3d010578c.svg" alt="Homefans" style="height: 28px; width: auto; display: block">
+        <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 12px; color: #B4B5BE">
+          <span>Copyright © 2026 Homefans. All rights reserved.</span>
+          <a href="https://homefans.com/booking-conditions" style="color: #B4B5BE; text-decoration: none">Terms of Use</a>
+          <a href="https://homefans.com/privacy-policy" style="color: #B4B5BE; text-decoration: none">Privacy</a>
+          <a href="https://homefans.com/cookie-policy" style="color: #B4B5BE; text-decoration: none">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+    <div style="height: 72px"></div>
+  </footer>
+
+  <!-- Sticky mobile bar (under 760px) -->
+  <div class="hf-sticky">
+    <div style="display: flex; flex-direction: column; min-width: 0">
+      <span style="font-size: 12px; color: #686B81">{{stickyTop}}</span>
+      <span style="font-size: 16px; font-weight: 600; white-space: nowrap">{{stickyValue}}</span>
+    </div>
+    <a href="#results" style="display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 20px; background: #528ED0; color: #ffffff; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap">See matches</a>
+  </div>
+
+  <!-- Discount wheel dialog -->
+  <sc-if value="{{wheelOpen}}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{backdrop}}" style="position: fixed; inset: 0; z-index: 100; background: rgba(0,11,34,0.6); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; overflow-y: auto">
+      <div class="hf-dialog" role="dialog" aria-modal="true" aria-labelledby="wheel-title" style="position: relative; width: 100%; max-width: 880px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px; align-items: center; padding: 36px; box-sizing: border-box; background: #ffffff; color: #000F30; border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 26, 83, 0.16)">
+        <button type="button" onClick="{{closeWheel}}" aria-label="Close" style="position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 999px; border: 0; background: #F2F2F3; color: #000F30; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"></path></svg></button>
+
+        <div style="position: relative; width: min(320px, 100%); aspect-ratio: 1 / 1; margin: 0 auto">
+          <svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true" style="position: absolute; top: -8px; left: 50%; transform: translateX(-50%); z-index: 2"><path d="M17 27 L4 4 H30 Z" fill="#001A53" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"></path></svg>
+          <div class="hf-wheel" style="width: 100%; height: 100%; border-radius: 999px; transform: rotate({{wheelDeg}}deg); transition: transform {{wheelMs}}ms cubic-bezier(0.12, 0.7, 0.16, 1)">
+            <svg viewBox="0 0 300 300" width="100%" height="100%" role="img" aria-label="Discount wheel with two 15% segments, three 10% segments and five 5% segments">
+              <circle cx="150" cy="150" r="148" fill="#001A53"></circle>
+              <path d="M150,150 L150.00,10.00 A140,140 0 0 1 232.29,36.74 Z" fill="#E5B45E" stroke="#ffffff" stroke-width="2"></path>
+              <path d="M150,150 L232.29,36.74 A140,140 0 0 1 283.15,106.74 Z" fill="#294768" stroke="#ffffff" stroke-width="2"></path>
+              <path d="M150,150 L283.15,106.74 A140,140 0 0 1 283.15,193.26 Z" fill="#64AEFF" stroke="#ffffff" stroke-width="2"></path>
+              <path d="M150,150 L283.15,193.26 A140,140 0 0 1 232.29,263.26 Z" fill="#294768" stroke="#ffffff" stroke-width="2"></path>
+              <path d="M150,150 L232.29,263.26 A140,140 0 0 1 150.00,290.00 Z" fill="#64AEFF" stroke="#ffffff" stroke-width="2"></path>
+              <path d="M150,150 L150.00,290.00 A140,140 0 0 1 67.71,263.26 Z" fill="#294768" stroke="#ffffff" stroke-width="2"></path>
+              <path d="M150,150 L67.71,263.26 A140,140 0 0 1 16.85,193.26 Z" fill="#E5B45E" stroke="#ffffff" stroke-width="2"></path>
+              <path d="M150,150 L16.85,193.26 A140,140 0 0 1 16.85,106.74 Z" fill="#294768" stroke="#ffffff" stroke-width="2"></path>
+              <path d="M150,150 L16.85,106.74 A140,140 0 0 1 67.71,36.74 Z" fill="#64AEFF" stroke="#ffffff" stroke-width="2"></path>
+              <path d="M150,150 L67.71,36.74 A140,140 0 0 1 150.00,10.00 Z" fill="#294768" stroke="#ffffff" stroke-width="2"></path>
+              <g font-family="Switzer, 'Segoe UI', sans-serif" font-size="22" font-weight="600" text-anchor="middle">
+                <text x="150" y="68" dy="0.35em" transform="rotate(18 150 150)" fill="#001A53">15%</text>
+                <text x="150" y="68" dy="0.35em" transform="rotate(54 150 150)" fill="#ffffff">5%</text>
+                <text x="150" y="68" dy="0.35em" transform="rotate(90 150 150)" fill="#001A53">10%</text>
+                <text x="150" y="68" dy="0.35em" transform="rotate(126 150 150)" fill="#ffffff">5%</text>
+                <text x="150" y="68" dy="0.35em" transform="rotate(162 150 150)" fill="#001A53">10%</text>
+                <text x="150" y="68" dy="0.35em" transform="rotate(198 150 150)" fill="#ffffff">5%</text>
+                <text x="150" y="68" dy="0.35em" transform="rotate(234 150 150)" fill="#001A53">15%</text>
+                <text x="150" y="68" dy="0.35em" transform="rotate(270 150 150)" fill="#ffffff">5%</text>
+                <text x="150" y="68" dy="0.35em" transform="rotate(306 150 150)" fill="#001A53">10%</text>
+                <text x="150" y="68" dy="0.35em" transform="rotate(342 150 150)" fill="#ffffff">5%</text>
+              </g>
+              <circle cx="150" cy="150" r="26" fill="#ffffff" stroke="#001A53" stroke-width="4"></circle>
+              <circle cx="150" cy="150" r="7" fill="#001A53"></circle>
+            </svg>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+          <sc-if value="{{phaseForm}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 16px">
+              <h2 id="wheel-title" style="margin: 0; font-size: 24px; line-height: 1.15; font-weight: 600; padding-right: 40px">Spin for your first-booking discount</h2>
+              <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #686B81">Everyone wins 5%, 10% or 15% off their first Homefans experience. Enter your email, spin once and we'll send your code.</p>
+              <form onSubmit="{{spin}}" style="display: flex; flex-direction: column; gap: 12px">
+                <label for="wheel-email" style="font-size: 14px; font-weight: 600">Email address</label>
+                <input id="wheel-email" type="email" name="email" autocomplete="email" required="" placeholder="name@example.com" value="{{email}}" onInput="{{onEmail}}" style="height: 48px; padding: 0 16px; border: 1.5px solid #B4B5BE; border-radius: 8px; background: #F9F9F9; font: 400 16px 'Switzer', sans-serif; color: #000F30; box-sizing: border-box; width: 100%">
+                <label for="wheel-consent" style="display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.5; color: #000F30; cursor: pointer">
+                  <input id="wheel-consent" type="checkbox" checked="{{consent}}" onChange="{{onConsent}}" style="width: 20px; height: 20px; margin: 0; flex-shrink: 0; accent-color: #294768">
+                  <span>Also send me matchday news and offers (optional)</span>
+                </label>
+                <button type="submit" disabled="{{spinDisabled}}" style="height: 50px; padding: 0 24px; background: {{spinBg}}; color: #ffffff; border: 0; border-radius: 8px; font: 600 14px 'Switzer', sans-serif; cursor: pointer">Spin the wheel</button>
+              </form>
+              <span style="font-size: 12px; line-height: 1.5; color: #686B81">Your odds: 15% off 1 in 5 · 10% off 3 in 10 · 5% off 1 in 2. One spin per email, for your first booking only. [Code validity and terms]. See our <a href="https://homefans.com/privacy-policy" style="color: #3A6593">privacy policy</a>.</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{phaseSpin}}" hint-placeholder-val="{{ false }}">
+            <div role="status" style="display: flex; flex-direction: column; gap: 12px">
+              <h2 id="wheel-title" style="margin: 0; font-size: 24px; line-height: 1.15; font-weight: 600; padding-right: 40px">Spinning…</h2>
+              <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #686B81">Your discount is on its way.</p>
+            </div>
+          </sc-if>
+          <sc-if value="{{phaseWon}}" hint-placeholder-val="{{ false }}">
+            <div role="status" style="display: flex; flex-direction: column; gap: 14px">
+              <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #0F6B38"><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path></svg>Your first-booking discount</span>
+              <h2 id="wheel-title" style="margin: 0; font-size: 40px; line-height: 1.1; font-weight: 600">{{wonTitle}}</h2>
+              <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #686B81">{{wonText}}</p>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 18px; border: 1.5px dashed #B4B5BE; border-radius: 8px; background: #F9F9F9">
+                <span style="font-size: 20px; font-weight: 600; letter-spacing: 0.06em">[CODE]</span>
+                <button type="button" onClick="{{copyCode}}" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: 1px solid #E9E9EB; border-radius: 8px; background: #ffffff; color: #000F30; font: 600 14px 'Switzer', sans-serif; cursor: pointer"><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path></svg>{{copyLabel}}</button>
+              </div>
+              <span style="font-size: 12px; line-height: 1.5; color: #686B81">Use it at checkout on your first Homefans booking. [Valid until DATE]</span>
+              <button type="button" onClick="{{applyDiscount}}" style="height: 50px; padding: 0 24px; background: #528ED0; color: #ffffff; border: 0; border-radius: 8px; font: 600 14px 'Switzer', sans-serif; cursor: pointer">{{applyLabel}}</button>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"wheel":{"editor":"enum","options":["Closed","Open","Won 10%"],"default":"Closed","section":"Discount wheel"},"$preview":{"width":1440,"height":4700}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sport: 'football', city: 'Buenos Aires', team: 'any', range: 'any', from: '2026-10-20', to: '', guests: 2, game: 'any', seat: 'any', extras: ['pre', 'transport'], sort: 'best', showAll: false, gamesAll: false, wheelOpen: undefined, phase: undefined, prize: undefined, deg: 0, email: '', consent: false, applied: false, copied: false };
+    this.timer = null;
+  }
+  componentWillUnmount() { if (this.timer) clearTimeout(this.timer); }
+  listings() {
+    const PH = { stands: './assets/b0d5706feb56b6e07b47d8c60cc695fd.jpg', host: './assets/bd6d87bbf1d5a340977f2c8be5fb9578.jpg', night: './assets/50827ae4539c7f5a3d071f352be7c419.jpg', bombonera: './assets/5a580e55bc4a8b62ff6aca00f6592cb3.jpg', laboca: './assets/f8dbb4b123db9bae96dcf855839fe5b2.jpg' };
+    const BA = 'Buenos Aires', RIO = 'Rio de Janeiro';
+    const x = (o) => ({ sport: 'football', kind: 'match', photo: null, alt: '', badge: null, duration: null, max: null, seat: null, seatText: null, host: null, rating: '5.0', reviews: 0, tags: [], inc: [], also: [], clubs: null, dateText: null, ...o });
+    return [
+      // Buenos Aires: live listings, 20 Oct 2026
+      x({ id: 'river-short', city: BA, club: 'River Plate', venue: 'El Monumental', title: 'Experience River Plate Matchday like a local at El Monumental - Shortside Seats', slug: 'river-plate-matchday-experience', photo: './img/river-plate-matchday-experience.jpg', alt: '', host: 'Homefans', reviews: 36, max: 28, seat: 'goal', seatText: 'Centenario stand, short side', tags: ['pre', 'food', 'transport'], inc: ['Match Ticket (Centenario Tribune - Shortside)', 'Return Transportation', 'One drink', 'Billingual local host'], also: ['Pregame drinks with River fans near the stadium (itinerary)'], dates: [['2026-10-25', 282.45]] }),
+      x({ id: 'san-lorenzo', city: BA, club: 'San Lorenzo', venue: 'Estadio Pedro Bidegain', title: 'San Lorenzo Matchday Experience', slug: 'san-lorenzo-matchday-experience', photo: './img/san-lorenzo-matchday-experience.jpg', alt: '', host: 'Marjorie', reviews: 17, max: 15, badge: 'SELLING FAST', duration: '1 day', seat: 'goal', seatText: 'Standing', tags: ['pre'], inc: ['Match ticket (standing)', 'Bilingual Local Guide', 'Pre-match Experience'], dates: [['2026-10-24', 115.50], ['2026-11-08', 115.50]] }),
+      x({ id: 'argentinos', city: BA, club: 'Argentinos Juniors', venue: 'Estadio Diego Armando Maradona', title: 'Argentinos Juniors Matchday Experience & Museum tour', slug: 'diego-armando-maradona-stadium-behind-the-scenes-matchday-experience', photo: './img/diego-armando-maradona-stadium-behind-the-scenes-matchday-experience.jpg', alt: '', host: 'Homefans', reviews: 16, max: 20, badge: 'Top rated', seat: 'side', seatText: 'Long side', tags: ['pre', 'food', 'tour', 'walk'], inc: ['Match Ticket (Long Side)', 'Bilingual Local Host', 'Drinks', 'Pre-game experience'], also: ['Museum tour (title and itinerary)', 'A short walking tour around the stadium (description)'], dates: [['2026-10-27', 103.95], ['2026-11-08', 93.45]] }),
+      x({ id: 'ultimate', kind: 'trip', city: BA, club: null, clubs: ['Boca Juniors', 'River Plate', 'Huracán', 'Argentinos Juniors'], venue: null, title: 'Ultimate Argentina: 11 Day Football Adventure in Buenos Aires', slug: 'ultimate-argentina', photo: './img/ultimate-argentina.jpg', alt: '', host: 'Homefans', reviews: 33, max: 10, badge: 'SELLING FAST', duration: '11 days', seatText: 'Seats vary by match', tags: ['pre', 'food', 'tour', 'walk', 'hotel'], inc: ['Accommodation (Twin share)', 'Traditional Argentine Asado', 'Football Bike Tour', 'Bilingual Local Hosts'], also: ['Atlanta Stadium Tour on day 6 (itinerary)'], dates: [['2026-10-23', 1669.00]] }),
+      x({ id: 'huracan', city: BA, club: 'Huracán', venue: 'Estadio Tomás Adolfo Ducó', title: 'Buenos Aires: CA Huracán Matchday Experience', slug: 'huracan-experience-standing-spots', photo: './img/huracan-experience-standing-spots.jpg', alt: '', host: 'Sol', reviews: 13, max: 10, badge: 'Top rated', duration: '3 hours', seat: 'goal', seatText: 'Short side', tags: ['pre', 'food', 'walk'], inc: ['Match ticket', 'Bilingual Local host', 'Pre Match Experience', 'One Drink'], also: ['A walk through Parque Patricios before the match (itinerary)'], dates: [['2026-10-30', 94.50]] }),
+      x({ id: 'boca-standing', city: BA, club: 'Boca Juniors', venue: 'La Bombonera', title: 'Boca Juniors Popular Matchday Experience (Standing Section)', slug: 'boca-juniors-matchday-experience', photo: PH.stands, alt: 'Guests in the stands during the match', host: 'Fran', reviews: 22, badge: 'SELLING FAST', duration: '2 hours', seat: 'goal', seatText: 'Short side, standing sector', tags: ['pre'], inc: ['Match Ticket', 'Local Host', 'Pre-game experience'], dates: [['2026-11-01', 714.00], ['2026-11-08', 252.00]] }),
+      x({ id: 'boca-4', city: BA, club: 'Boca Juniors', venue: 'La Bombonera', title: 'Boca Juniors Matchday Like a Local at La Bombonera - Long Side Seats with Transport', slug: 'boca-juniors-matchday-experience-4', photo: PH.host, alt: 'Guests meeting their host outside La Bombonera', reviews: 41, max: 48, badge: 'Popular', seat: 'side', seatText: 'Long side upper', tags: ['pre', 'food', 'transport'], inc: ['Match ticket (Long Side Upper)', 'Bilingual Local Host', 'Pre-match experience before the game', 'Transportation'], also: ['Drinks included (description)'], dates: [['2026-11-01', 1029.00], ['2026-11-08', 334.95]] }),
+      x({ id: 'superclasico', city: BA, club: 'Boca Juniors', venue: 'La Bombonera', title: 'Boca Juniors vs River Plate | Premium Superclásico at La Bombonera', slug: 'boca-juniors-vs-river-plate-premium-superclasico-at-la-bombonera', photo: PH.bombonera, alt: '', host: 'Milton', reviews: 38, max: 12, badge: 'Top rated', seatText: 'Lower section L or middle section', tags: ['pre', 'transport'], inc: ['Premium Match Ticket', 'Pre-Match Cultural Experience', 'Personal Bostero Guide', 'Door-to-Door Transfer Service'], dates: [['2026-11-01', 1680.00], ['2026-11-08', 420.00]] }),
+      x({ id: 'independiente', city: BA, club: 'Independiente', venue: 'Estadio Libertadores de América', title: 'CA Independiente Local Matchday Experience', slug: 'independiente-local-matchday-experience', photo: './img/independiente-local-matchday-experience.jpg', alt: '', reviews: 7, max: 22, badge: 'Popular', seatText: 'Seat area set by the host', tags: ['pre', 'food'], inc: ['Match Ticket', 'Bilingual Guide', 'Pre-match Experience (drink included)'], dates: [['2026-10-25', 261.45], ['2026-11-07', 166.95]] }),
+      x({ id: 'boca-1', city: BA, club: 'Boca Juniors', venue: 'La Bombonera', title: 'Experience Boca Juniors at La Bombonera - Long Side with Transport', slug: 'boca-juniors-matchday-experience-1', photo: PH.night, alt: 'La Bombonera from outside at night', host: 'Juan', reviews: 59, max: 10, seat: 'side', seatText: 'Upper circle, long side (sector F)', tags: ['pre', 'transport'], inc: ['Match ticket', 'Transport', 'Local Guide', 'Pre game experience'], dates: [['2026-11-08', 336.00]] }),
+      x({ id: 'bombonera-tour', kind: 'tour', city: BA, club: 'Boca Juniors', venue: 'La Bombonera', title: 'Boca Juniors Experience: Bombonera Tour, Museum & Caminito Walk', slug: 'boca-juniors-experience-bombonera-tour-museum-caminito-walk', photo: PH.laboca, host: 'Homefans', reviews: 4, max: 10, badge: 'SELLING FAST', tags: ['tour', 'walk'], inc: ['Museum Ticket', 'Bilingual Guide', 'Walking Tour La Boca'], dates: [['2026-10-20', 82.95], ['2026-10-21', 82.95], ['2026-10-22', 82.95]] }),
+      // Rio de Janeiro: live listings, 20 Oct 2026
+      x({ id: 'flu-top', city: RIO, club: 'Fluminense', venue: 'Maracanã', title: 'Fluminense Matchday Experience', slug: 'see-fluminense-live-in-the-iconic-maracana', photo: './img/see-fluminense-live-in-the-iconic-maracana.jpg', alt: '', host: 'Pedro', reviews: 128, max: 50, badge: 'Top rated', seat: 'goal', seatText: 'Short side (south)', tags: ['pre'], inc: ['Face-ID Registration', 'Match Ticket (Short Side)', 'English speaking Local Guide', 'Local pre-match experience with Fluminense fans'], dates: [['2026-10-28', 82.95], ['2026-11-21', 82.95], ['2026-11-29', 82.95]] }),
+      x({ id: 'bota-long', city: RIO, club: 'Botafogo', venue: 'Estádio Nilton Santos', title: 'Botafogo Matchday Experience - Longside Ticket, Round Transport, Local Guide & Pre Match Experience', slug: 'botafogo-matchday-experience-longside-ticket-round-transport-local-guide-pre-match-experience', photo: './img/botafogo-matchday-experience-longside-ticket-round-transport-local-guide-pre-match-experience.jpg', alt: '', host: 'Matheus', reviews: 66, max: 20, seat: 'side', seatText: 'Long side upper', tags: ['pre', 'food', 'transport'], inc: ['Face-ID Registration', 'Long Side Upper Ticket', 'A local pre-match experience', 'Local Guide'], also: ['Round transport (title)', 'A barbecue and a local beer (description)'], dates: [['2026-11-04', 93.45], ['2026-11-22', 93.45], ['2026-11-29', 93.45]] }),
+      x({ id: 'flu-fc', city: RIO, club: 'Fluminense', venue: 'Maracanã', title: 'Fluminense FC Matchday Experience - Short Side seats & Local Guide', slug: 'fluminense-fc-matchday-experience', photo: './img/fluminense-fc-matchday-experience.jpg', alt: '', host: 'Marcelo', reviews: 26, max: 15, badge: 'Popular', duration: '2 hours', seat: 'goal', seatText: 'Short side, behind the goal', tags: ['pre', 'food', 'transport'], inc: ['Face-ID Registration', 'Match Ticket (Short Side)', 'Pre-match experience with Fluminense fans', 'Bilingual Local Guide'], also: ['Round-trip metro transportation (itinerary)', 'One drink included (itinerary)'], dates: [['2026-10-28', 73.50], ['2026-11-21', 73.50]] }),
+      x({ id: 'bota-van', city: RIO, club: 'Botafogo', venue: 'Estádio Nilton Santos', title: 'Botafogo Matchday Experience with Transport (Van or Car)', slug: 'botafogo-matchday-experience', photo: './img/botafogo-matchday-experience.jpg', alt: '', host: 'Mariana', reviews: 21, max: 12, badge: 'Popular', seat: 'side', seatText: 'Long side upper', tags: ['pre', 'transport'], inc: ['Face-ID Registration', 'Long Side Upper Ticket', 'A local pre-match experience', 'Local Guide'], also: ['Van or car from Copacabana and back (title and description)'], dates: [['2026-11-04', 82.95], ['2026-11-22', 93.45], ['2026-11-29', 93.45]] }),
+      x({ id: 'flu-local', city: RIO, club: 'Fluminense', venue: 'Maracanã', title: 'See Fluminense like a local at Maracanã Stadium', slug: 'watch-fluminense-live-at-maracana-stadium', photo: './img/watch-fluminense-live-at-maracana-stadium.jpg', alt: '', host: 'Victor', reviews: 34, max: 120, badge: 'Popular', duration: '7 hours', seat: 'goal', seatText: 'Short side, behind the goal', tags: ['pre'], inc: ['Face-ID Registration', 'Official Short Side ticket', 'A local pre-match experience', 'Bilingual Lifelong Fan'], dates: [['2026-10-28', 82.95], ['2026-11-21', 82.95], ['2026-11-28', 89.25]] }),
+      x({ id: 'vasco-long', city: RIO, club: 'Vasco da Gama', venue: 'São Januário', title: 'Vasco da Gama Matchday Experience – Long Side Seats on Exclusive Sector', slug: 'vasco-da-gama-matchday-experience-3', photo: './img/vasco-da-gama-matchday-experience-3.jpg', alt: '', host: 'Luiz Fernando', reviews: 41, max: 101, seat: 'side', seatText: 'Long side', tags: ['pre'], inc: ['Face-ID Registration', 'Long Side ticket', 'A local pre-match experience', 'Local Guide'], dates: [['2026-10-29', 126.00], ['2026-11-08', 315.00], ['2026-11-19', 126.00]] }),
+      x({ id: 'fla-ultras', city: RIO, club: 'Flamengo', venue: 'Maracanã', title: 'Flamengo at Maracanã | Official Tickets, Ultras Atmosphere & Local Host', slug: 'flamengo-matchday-experience', photo: './img/flamengo-matchday-experience.jpg', alt: '', host: 'Pedro Henrique', reviews: 29, max: 4, badge: 'Popular', seat: 'goal', seatText: 'Short side, close to the ultras', tags: ['pre'], inc: ['Face-ID Registration', 'Short Side ticket', 'A local pre-match experience', 'Experienced and Bilingual Local Host'], dates: [['2026-10-22', 472.50], ['2026-10-26', 99.75], ['2026-10-29', 110.25], ['2026-11-04', 99.75]] }),
+      x({ id: 'fla-best', city: RIO, club: 'Flamengo', venue: 'Maracanã', title: 'Flamengo Matchday at Maracanã - Tickets, Pre Match Experience & Local Host', slug: 'flamengo-match-day-experience-tour', photo: './img/flamengo-match-day-experience-tour.jpg', alt: '', host: 'Matheus', reviews: 215, max: 30, badge: 'Top rated', duration: '6 hours', seat: 'goal', seatText: 'Short side, behind the goal', tags: ['pre'], inc: ['Face ID Registration Assistance', 'Short Side Ticket', 'Local Pre-Game Rituals', 'Trilingual Local Host'], dates: [['2026-10-26', 82.95], ['2026-10-29', 114.45], ['2026-11-04', 82.95], ['2026-11-18', 82.95]] }),
+      x({ id: 'fla-watch', city: RIO, club: 'Flamengo', venue: 'Maracanã', title: 'Watch Flamengo at Maracanã: Ticket + Matchday Experience with a Local!', slug: 'flamengo-live-at-maracana-stadium', photo: './img/flamengo-live-at-maracana-stadium.jpg', alt: '', host: 'Fabio', reviews: 51, max: 10, badge: 'Popular', duration: '6 hours', seat: 'goal', seatText: 'Short side, behind the goal', tags: ['pre'], inc: ['Face-ID Registration', 'Match Ticket (Short Side)', 'A local pre-match experience', 'Bilingual Local Guide'], dates: [['2026-10-22', 93.45], ['2026-10-26', 198.45], ['2026-10-29', 93.45], ['2026-11-04', 114.45]] }),
+      x({ id: 'fla-transport', city: RIO, club: 'Flamengo', venue: 'Maracanã', title: 'Flamengo Matchday with Transport & Long Side Seats', slug: 'flamengos-game-at-maracana-stadium', photo: './img/flamengos-game-at-maracana-stadium.jpg', alt: '', host: 'Raul', reviews: 9, max: 20, duration: '5 hours', seat: 'side', seatText: 'Long side upper', tags: ['transport', 'tour'], inc: ['Face-ID Registration', 'Match Ticket (Long Side Upper)', 'Local Guide', 'Private Van'], also: ['Admission to the Flamengo Museum (description)'], dates: [['2026-10-22', 94.50], ['2026-10-24', 189.00], ['2026-10-29', 94.50], ['2026-11-04', 94.50]] }),
+      x({ id: 'vasco-reg', city: RIO, club: 'Vasco da Gama', venue: 'São Januário', title: 'Vasco da Gama Match Day Experience (Regular stands)', slug: 'vasco-gama', photo: './img/vasco-gama.jpg', alt: '', host: 'Gabriel', reviews: 9, max: 2, badge: 'Popular', seatText: 'Regular stands', tags: ['pre', 'food', 'transport'], inc: ['Face-ID Registration', 'Match Ticket (Regular Stands)', 'A local pre-match experience', 'Local Guide'], also: ['Subway or taxi ticket and 2 local beers (description)'], dates: [['2026-10-20', 367.50], ['2026-10-24', 124.95], ['2026-10-29', 124.95], ['2026-11-08', 135.45]] }),
+      x({ id: 'fla-adv', city: RIO, club: 'Flamengo', venue: 'Maracanã', title: 'Flamengo Matchday Adventure - Experience our Atmosphere!', slug: 'flamengo-matchday-experience-2', photo: './img/flamengo-matchday-experience-2.jpg', alt: '', host: 'Kairan', reviews: 28, max: 34, badge: 'SELLING FAST', seat: 'goal', seatText: 'Short side', tags: ['pre'], inc: ['Face-ID Registration', 'Match Ticket (Short Side)', 'Pre-match experience with Flamengo fans', 'Local Fan'], dates: [['2026-10-26', 93.45], ['2026-10-29', 93.45], ['2026-11-04', 109.20], ['2026-11-18', 93.45]] }),
+      // Formula 1: the five listings on the F1 page (19 Oct 2026)
+      x({ id: 'qatar-3day', sport: 'f1', city: 'Doha', club: 'Qatar Grand Prix', venue: 'Lusail International Circuit', title: 'Qatar Grand Prix Weekend – 3-Day Formula 1 Experience in Doha', slug: 'qatar-grand-prix-weekend-3-day-formula-1-experience-in-doha', photo: './img/qatar-grand-prix-weekend-3-day-formula-1-experience-in-doha.jpg', alt: '', host: 'Sports Worldsolutions', rating: null, max: 20, duration: '4 days / 3 nights', seat: 'ga', seatText: '3-day general admission', tags: ['transport', 'hotel'], inc: ['3-day general admission', 'Hotel', 'Airport transfers'], dateText: '27–29 Nov 2026', dates: [['2026-11-27', 2916.90]] }),
+      x({ id: 'qatar-champions', sport: 'f1', city: 'Doha', club: 'Qatar Grand Prix', venue: 'Lusail International Circuit', title: 'Qatar Grand Prix Weekend – Champions Club Experience at Lusail Circuit', slug: 'qatar-grand-prix-weekend-champions-club-experience-at-lusail-circuit', photo: './img/qatar-grand-prix-weekend-3-day-formula-1-experience-in-doha.jpg', alt: '', host: 'Sports Worldsolutions', rating: null, max: 5, duration: '4 days / 3 nights', seat: 'hospitality', seatText: 'Champions Club, Friday to Sunday', tags: ['transport', 'hotel'], inc: ['Champions Club, Friday to Sunday', 'Hotel with breakfast', 'Airport transfers'], dateText: '27–29 Nov 2026', dates: [['2026-11-27', 9584.40]] }),
+      x({ id: 'miami', sport: 'f1', city: 'Miami', club: 'Miami Grand Prix', venue: 'Miami International Autodrome', title: 'Miami Grand Prix — Formula 1 in Miami', slug: 'miami-grand-prix-formula-1-in-miami', photo: './img/miami-grand-prix-formula-1-in-miami.jpg', alt: '', host: 'Homefans', rating: null, max: 10, seat: 'grandstand', seatText: 'Grandstand North Beach, Friday to Sunday', tags: [], inc: ['Grandstand North Beach, Friday to Sunday', 'Mobile ticket', 'Up to 10 seats together'], dateText: '30 Apr – 2 May 2027', dates: [['2027-04-30', 833.70]] }),
+      x({ id: 'budapest', sport: 'f1', city: 'Budapest', club: 'Hungarian Grand Prix', venue: 'Hungaroring', title: 'Hungarian Grand Prix — Formula 1 in Budapest', slug: 'hungarian-grand-prix-formula-1-in-budapest', photo: './img/qatar-grand-prix-weekend-3-day-formula-1-experience-in-doha.jpg', alt: '', host: 'Homefans', rating: null, max: 10, badge: 'Popular', seat: 'ga', seatText: 'General admission, Friday to Sunday', tags: [], inc: ['General admission, Friday to Sunday', 'Ticket guaranteed'], dateText: '30 Jul – 1 Aug 2027', dates: [['2027-07-30', 233.10]] }),
+      x({ id: 'monza', sport: 'f1', city: 'Monza', club: 'Italian Grand Prix', venue: 'Autodromo Nazionale Monza', title: 'Italian Grand Prix — Formula 1 at Monza', slug: 'italian-grand-prix-formula-1-at-monza', photo: './img/qatar-grand-prix-weekend-3-day-formula-1-experience-in-doha.jpg', alt: '', host: 'Homefans', rating: null, max: 10, seat: 'ga', seatText: 'General admission, Friday to Sunday', tags: [], inc: ['General admission, Friday to Sunday', 'E-ticket'], dateText: '3–5 Sep 2027', dates: [['2027-09-03', 325.50]] })
+    ];
+  }
+  renderVals() {
+    const st = this.state;
+    const TODAY = '2026-10-20';
+    const BASE = 'https://homefans.com/en/experiences/';
+    const ICON = {
+      ball: 'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm76.52,147.42H170.9l-9.26-12.76,12.63-36.78,15-4.89,26.24,20.13A87.38,87.38,0,0,1,204.52,171.42Zm-164-34.3L66.71,117l15,4.89,12.630,36.78L85.1,171.42H51.48A87.38,87.38,0,0,1,40.47,137.12Zm10-50.64,5.51,18.6L40.71,116.770A87.33,87.33,0,0,1,50.43,86.48ZM109,152,97.54,118.65,128,97.71l30.46,20.94L147,152Zm91.07-46.92,5.51-18.6a87.33,87.33,0,0,1,9.72,30.29Zm-6.2-35.38-9.51,32.08-15.07,4.89L136,83.79V68.21l29.09-20A88.58,88.58,0,0,1,193.86,69.7ZM146.07,41.87,128,54.29,109.93,41.87a88.24,88.24,0,0,1,36.14,0ZM90.91,48.21l29.09,20V83.79L86.72,106.67l-15.07-4.89L62.14,69.7A88.58,88.58,0,0,1,90.91,48.21ZM63.15,187.42H83.52l7.17,20.27A88.4,88.4,0,0,1,63.15,187.42ZM110,214.13,98.12,180.71,107.35,168h41.3l9.23,12.71-11.83,33.42a88,88,0,0,1-36.1,0Zm55.36-6.44,7.17-20.27h20.37A88.4,88.4,0,0,1,165.31,207.69Z',
+      flag: 'M227.32,48.75A8,8,0,0,0,218.76,50c-28,24.22-51.72,12.48-79.21-1.13C111.07,34.76,78.78,18.79,42.76,50A8,8,0,0,0,40,56V224a8,8,0,0,0,16,0V179.77c26.79-21.16,49.87-9.75,76.45,3.41,28.49,14.09,60.77,30.06,96.79-1.13a8,8,0,0,0,2.76-6V56A8,8,0,0,0,227.32,48.75ZM216,71.6v40.65c-14,11.06-27,13.22-40,10.88V79.34A60.05,60.05,0,0,0,216,71.6Zm-56,3.76v43c-6.66-2.67-13.43-6-20.45-9.48-8.82-4.37-18-8.91-27.55-12.18v-43c6.66,2.66,13.43,6,20.45,9.48C141.27,67.55,150.46,72.09,160,75.36ZM96,48.91V92.69a60.06,60.06,0,0,0-40,7.75V59.78C70,48.72,83,46.57,96,48.91ZM86.58,152A60.06,60.06,0,0,0,56,160.43V119.78c14-11.06,27-13.22,40-10.88v43.8A65.61,65.61,0,0,0,86.58,152ZM112,156.67v-43c6.66,2.66,13.43,6,20.45,9.48,8.82,4.37,18,8.9,27.550,12.17v43c-6.66-2.67-13.43-6-20.45-9.48C130.73,164.47,121.54,159.94,112,156.67Zm64,26.45v-43.8a65.61,65.61,0,0,0,9.42.72A60.11,60.11,0,0,0,216,131.57v40.68C202,183.31,189,185.46,176,183.12Z',
+      users3: 'M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z',
+      fork: 'M72,88V40a8,8,0,0,1,16,0V88a8,8,0,0,1-16,0ZM216,40V224a8,8,0,0,1-16,0V176H152a8,8,0,0,1-8-8,268.75,268.75,0,0,1,7.22-56.88c9.78-40.49,28.32-67.63,53.63-78.47A8,8,0,0,1,216,40ZM200,53.9c-32.17,24.57-38.47,84.42-39.7,106.1H200ZM119.89,38.69a8,8,0,1,0-15.78,2.63L112,88.63a32,32,0,0,1-64,0l7.88-47.31a8,8,0,1,0-15.78-2.63l-8,48A8.170,8.170,0,0,0,32,88a48.07,48.07,0,0,0,40,47.32V224a8,8,0,0,0,16,0V135.32A48.07,48.07,0,0,0,128,88a8.17,8.17,0,0,0-.11-1.31Z',
+      trophy: 'M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z',
+      van: 'M254.07,106.79,208.53,53.73A16,16,0,0,0,196.26,48H32A16,16,0,0,0,16,64V176a16,16,0,0,0,16,16H49a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V112A8,8,0,0,0,254.07,106.79ZM230.59,104H176V64h20.26ZM104,104V64h56v40ZM88,64v40H32V64ZM80,200a16,16,0,1,1,16-16A16,16,0,0,1,80,200Zm112,0a16,16,0,1,1,16-16A16,16,0,0,1,192,200Zm31-24a32,32,0,0,0-62,0H111a32,32,0,0,0-62,0H32V120H240v56Z',
+      walk: 'M152,80a32,32,0,1,0-32-32A32,32,0,0,0,152,80Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,152,32Zm64,112a8,8,0,0,1-8,8c-35.31,0-52.95-17.81-67.12-32.12-2.74-2.77-5.36-5.4-8-7.84l-13.43,30.88,37.2,26.57A8,8,0,0,1,160,176v56a8,8,0,0,1-16,0V180.12l-31.07-22.2L79.34,235.19A8,8,0,0,1,72,240a7.84,7.84,0,0,1-3.19-.67,8,8,0,0,1-4.15-10.52l54.08-124.37c-9.31-1.65-20.92,1.2-34.7,8.58a163.88,163.88,0,0,0-30.57,21.77,8,8,0,0,1-10.95-11.66c2.5-2.35,61.69-57.23,98.72-25.08,3.83,3.32,7.48,7,11,10.57C166.19,122.7,179.36,136,208,136A8,8,0,0,1,216,144Z',
+      bed: 'M216,72H32V48a8,8,0,0,0-16,0V208a8,8,0,0,0,16,0V176H240v32a8,8,0,0,0,16,0V112A40,40,0,0,0,216,72ZM32,88h72v72H32Zm88,72V88h96a24,24,0,0,1,24,24v48Z',
+      check: 'M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z',
+      x: 'M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z'
+    };
+    const EX = {
+      pre: { label: 'Pre-match with locals', short: 'Pre-match', desc: 'Drinks, songs and rituals with home fans before kick-off', icon: ICON.users3 },
+      food: { label: 'Food and drinks included', short: 'Food and drinks', desc: 'A drink, a barbecue or street food, already paid for', icon: ICON.fork },
+      tour: { label: 'Stadium or museum tour', short: 'Stadium or museum tour', desc: 'The club museum or a look behind the scenes', icon: ICON.trophy },
+      transport: { label: 'Transport there and back', short: 'Transport', desc: 'Pick-up, van, metro or transfers, arranged for you', icon: ICON.van },
+      walk: { label: 'Neighbourhood walk', short: 'Neighbourhood walk', desc: 'The barrio around the ground, walked with your host', icon: ICON.walk },
+      hotel: { label: 'Hotel nights', short: 'Hotel', desc: 'Your stay booked as part of the package', icon: ICON.bed }
+    };
+    const SPORTS = {
+      football: { label: 'Football', icon: ICON.ball, cityLabel: 'City', cities: ['Buenos Aires', 'Rio de Janeiro'], allCities: 'Both cities', teams: true, seats: [['any', 'Any seat'], ['goal', 'Behind the goal, with the home fans'], ['side', 'Long side, with a side view']], extras: ['pre', 'food', 'tour', 'transport', 'walk', 'hotel'] },
+      f1: { label: 'Formula 1', icon: ICON.flag, cityLabel: 'Grand Prix', cities: ['Doha', 'Miami', 'Budapest', 'Monza'], allCities: 'All Grands Prix', teams: false, seats: [['any', 'Any seat'], ['ga', 'General admission'], ['grandstand', 'Grandstand'], ['hospitality', 'Hospitality']], extras: ['transport', 'hotel', 'pre', 'food'] }
+    };
+    const OPP = { 'Boca Juniors|2026-11-01': 'River Plate', 'Boca Juniors|2026-11-08': 'Defensa y Justicia' };
+    const WK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const dt = (iso) => new Date(iso + 'T12:00:00Z');
+    const fmt = (iso) => { const d = dt(iso); return WK[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MO[d.getUTCMonth()] + (d.getUTCFullYear() !== 2026 ? ' ' + d.getUTCFullYear() : ''); };
+    const addDays = (iso, n) => { const d = dt(iso); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+    const money = (n) => '€' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+    const chip = (on) => ({ pressed: on ? 'true' : 'false', bg: on ? '#294768' : '#ffffff', fg: on ? '#ffffff' : '#000F30', bd: on ? '#294768' : '#E9E9EB' });
+    const prevent = (e) => { if (e && e.preventDefault) e.preventDefault(); };
+
+    // ---------- Layer 1: the game ----------
+    const sport = st.sport;
+    const cfg = SPORTS[sport];
+    const all = this.listings();
+    const sportL = all.filter((l) => l.sport === sport);
+    const upcoming = (l) => l.dates.some((d) => d[0] >= TODAY);
+    const cityCounts = {};
+    sportL.filter((l) => l.kind !== 'tour' && upcoming(l)).forEach((l) => { cityCounts[l.city] = (cityCounts[l.city] || 0) + 1; });
+    const city = st.city === 'all' || cfg.cities.indexOf(st.city) >= 0 ? st.city : 'all';
+    const inCity = (l) => city === 'all' || l.city === city;
+    const clubCounts = {};
+    sportL.filter((l) => l.kind === 'match' && inCity(l) && upcoming(l)).forEach((l) => { clubCounts[l.club] = (clubCounts[l.club] || 0) + 1; });
+    const team = cfg.teams && clubCounts[st.team] ? st.team : 'any';
+    const from = st.from || TODAY;
+    const to = st.to || '';
+    const inRange = (d) => d >= from && (!to || d <= to);
+    const datesIn = (l) => l.dates.filter((d) => inRange(d[0]));
+    const clubsOf = (l) => l.clubs || (l.club ? [l.club] : []);
+    const guests = st.guests;
+    const base = sportL.filter((l) => l.kind !== 'tour' && inCity(l) && (team === 'any' || clubsOf(l).indexOf(team) >= 0) && (l.max == null || l.max >= guests) && datesIn(l).length > 0);
+
+    const gameMap = {};
+    base.forEach((l) => {
+      if (l.kind !== 'match') return;
+      datesIn(l).forEach((d) => {
+        const k = l.club + '|' + d[0];
+        if (!gameMap[k]) gameMap[k] = { key: k, club: l.club, venue: l.venue, d: d[0], dateText: l.dateText, min: d[1], n: 0 };
+        gameMap[k].n += 1;
+        gameMap[k].min = Math.min(gameMap[k].min, d[1]);
+      });
+    });
+    const gamesArr = Object.keys(gameMap).map((k) => gameMap[k]).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : a.club.localeCompare(b.club)));
+    const gameKey = gameMap[st.game] ? st.game : 'any';
+    const gameSel = gameKey === 'any' ? null : gameMap[gameKey];
+    const afterGame = gameSel ? base.filter((l) => l.kind === 'match' && l.club === gameSel.club && l.dates.some((d) => d[0] === gameSel.d)) : base;
+    const seatKey = cfg.seats.some((s) => s[0] === st.seat) ? st.seat : 'any';
+    const pool = afterGame.filter((l) => seatKey === 'any' || l.seat === seatKey);
+    const wanted = st.extras.filter((k) => cfg.extras.indexOf(k) >= 0);
+
+    const setSport = (k) => this.setState({ sport: k, city: k === 'football' ? 'Buenos Aires' : 'all', team: 'any', game: 'any', seat: 'any', extras: k === 'football' ? ['pre', 'transport'] : ['hotel'], showAll: false, gamesAll: false });
+    const sportChips = Object.keys(SPORTS).map((k) => ({ label: SPORTS[k].label, icon: SPORTS[k].icon, ...chip(k === sport), pick: () => setSport(k) }));
+    const cityChips = [{ key: 'all', label: cfg.allCities }].concat(cfg.cities.map((c) => ({ key: c, label: c + ' · ' + (cityCounts[c] || 0) })))
+      .map((c) => ({ ...c, ...chip(c.key === city), pick: () => this.setState({ city: c.key, team: 'any', game: 'any', showAll: false, gamesAll: false }) }));
+    const teamChips = [{ key: 'any', label: 'Any team' }].concat(Object.keys(clubCounts).sort((a, b) => (clubCounts[b] - clubCounts[a]) || a.localeCompare(b)).map((c) => ({ key: c, label: c + ' · ' + clubCounts[c] })))
+      .map((t) => ({ ...t, ...chip(t.key === team), pick: () => this.setState({ team: t.key, game: 'any', showAll: false, gamesAll: false }) }));
+    const RANGES = [['any', 'Any date', ''], ['2w', 'Next 2 weeks', addDays(TODAY, 14)], ['1m', 'Next month', addDays(TODAY, 31)], ['3m', 'Next 3 months', addDays(TODAY, 92)]];
+    const rangeChips = RANGES.map((r) => ({ label: r[1], ...chip(st.range === r[0]), pick: () => this.setState({ range: r[0], from: TODAY, to: r[2], game: 'any', showAll: false, gamesAll: false }) }));
+    const rangeLabel = st.range === 'custom' ? (to ? fmt(from) + ' – ' + fmt(to) : 'From ' + fmt(from)) : (RANGES.find((r) => r[0] === st.range) || RANGES[0])[1];
+
+    const shownGames = st.gamesAll ? gamesArr : gamesArr.slice(0, 7);
+    const gameRows = shownGames.map((g) => {
+      const d = dt(g.d);
+      const opp = OPP[g.club + '|' + g.d];
+      const on = g.key === gameKey;
+      return {
+        wkd: WK[d.getUTCDay()], day: String(d.getUTCDate()), mon: MO[d.getUTCMonth()],
+        title: sport === 'f1' ? g.club : (opp ? g.club + ' v ' + opp : g.club + ' at ' + g.venue),
+        sub: (sport === 'f1' ? g.venue + ' · ' + g.dateText : g.venue + ' · ' + fmt(g.d)) + ' · ' + plural(g.n, 'experience', 'experiences'),
+        price: 'From ' + money(g.min),
+        pressed: on ? 'true' : 'false', bg: on ? '#F4F8FF' : '#ffffff', bd: on ? '#294768' : '#E9E9EB',
+        pick: () => this.setState({ game: g.key, showAll: false })
+      };
+    });
+    const anyOn = gameKey === 'any';
+    const baseMin = base.length ? Math.min.apply(null, base.map((l) => Math.min.apply(null, datesIn(l).map((d) => d[1])))) : null;
+
+    // ---------- Layer 2: extras ----------
+    const has = (l, k) => l.tags.indexOf(k) >= 0;
+    const cityName = city === 'all' ? (sport === 'f1' ? 'these Grands Prix' : 'these cities') : city;
+    const extraTiles = cfg.extras.map((k) => {
+      const on = wanted.indexOf(k) >= 0;
+      const n = pool.filter((l) => has(l, k)).length;
+      const off = n === 0 && !on;
+      return {
+        label: EX[k].label, desc: EX[k].desc, icon: EX[k].icon,
+        count: pool.length === 0 ? 'No experiences in this search' : n === 0 ? 'None in ' + (sport === 'f1' ? 'Formula 1' : cityName) + ' yet' : 'In ' + n + ' of ' + pool.length + ' experiences',
+        countFg: n === 0 ? '#686B81' : '#3A6593',
+        pressed: on ? 'true' : 'false', disabled: off,
+        bg: on ? '#F4F8FF' : off ? '#F9F9F9' : '#ffffff', bd: on ? '#294768' : '#E9E9EB',
+        iconBg: on ? '#294768' : '#ECF3FF', iconFg: on ? '#ffffff' : '#3A6593',
+        tickBg: on ? '#294768' : '#ffffff', tickBd: on ? '#294768' : '#B4B5BE',
+        pick: () => this.setState({ extras: on ? this.state.extras.filter((e) => e !== k) : this.state.extras.concat([k]), showAll: false })
+      };
+    });
+    const seatChips = cfg.seats.map((s) => ({ label: s[1], ...chip(s[0] === seatKey), pick: () => this.setState({ seat: s[0], showAll: false }) }));
+
+    // ---------- Layer 3: matches ----------
+    const priceOf = (l) => {
+      if (gameSel) { const hit = l.dates.find((d) => d[0] === gameSel.d); if (hit) return hit[1]; }
+      return Math.min.apply(null, datesIn(l).map((d) => d[1]));
+    };
+    const scored = pool.map((l) => ({ l, score: wanted.filter((k) => has(l, k)).length, price: priceOf(l) }));
+    const rev = (l) => l.reviews || 0;
+    const SORTS = {
+      best: (a, b) => (b.score - a.score) || (rev(b.l) - rev(a.l)) || (a.price - b.price),
+      price: (a, b) => (a.price - b.price) || (b.score - a.score),
+      reviews: (a, b) => (rev(b.l) - rev(a.l)) || (b.score - a.score) || (a.price - b.price)
+    };
+    const sortKey = SORTS[st.sort] ? st.sort : 'best';
+    scored.sort(SORTS[sortKey]);
+    const nW = wanted.length;
+    const full = nW ? scored.filter((s) => s.score === nW).length : scored.length;
+
+    // Discount wheel state (tweak previews the open and won states)
+    const wheelProp = this.props.wheel ?? 'Closed';
+    const wheelOpen = st.wheelOpen !== undefined ? st.wheelOpen : wheelProp !== 'Closed';
+    const phase = st.phase !== undefined ? st.phase : (wheelProp === 'Won 10%' ? 'won' : 'form');
+    const prize = st.prize !== undefined ? st.prize : (wheelProp === 'Won 10%' ? 10 : null);
+    const deg = st.phase !== undefined ? st.deg : (wheelProp === 'Won 10%' ? 270 : 0);
+    const won = phase === 'won' && prize;
+    const applied = st.applied && won;
+
+    const visible = st.showAll ? scored : scored.slice(0, 6);
+    let dividerDone = false;
+    const cards = visible.map((s, i) => {
+      const l = s.l;
+      const ds = gameSel ? l.dates.filter((d) => d[0] === gameSel.d) : datesIn(l);
+      const isFull = nW > 0 && s.score === nW;
+      const divider = nW > 0 && !isFull && !dividerDone && i > 0 && sortKey === 'best';
+      if (nW > 0 && !isFull) dividerDone = true;
+      const chips = [];
+      wanted.forEach((k) => {
+        const ok = has(l, k);
+        chips.push(ok ? { label: EX[k].short, icon: ICON.check, bg: '#E8F5EE', fg: '#0F6B38', bd: '#BFE3CC' } : { label: 'No ' + EX[k].short.toLowerCase(), icon: ICON.x, bg: '#ffffff', fg: '#686B81', bd: '#E9E9EB' });
+      });
+      cfg.extras.forEach((k) => { if (wanted.indexOf(k) < 0 && has(l, k)) chips.push({ label: nW ? 'Also: ' + EX[k].short.toLowerCase() : EX[k].short, icon: EX[k].icon, bg: '#F2F2F3', fg: '#000F30', bd: '#F2F2F3' }); });
+      const isBest = i === 0 && sortKey === 'best' && nW > 0 && s.score > 0;
+      const meta = l.kind === 'trip' ? 'Multi-day trip · ' + l.duration + ' · Boca or River, plus Huracán, Vélez or Argentinos' : [l.club, l.venue, l.duration].filter(Boolean).join(' · ');
+      const total = guests > 1 ? money(s.price * guests) + ' for ' + guests + ' guests' : '1 guest';
+      return {
+        divider,
+        cardBd: isBest ? '#294768' : '#E9E9EB',
+        title: l.title, url: BASE + l.slug, meta,
+        hasPhoto: !!l.photo, noPhoto: !l.photo, photo: l.photo || '', alt: l.alt,
+        hasBadge: !!l.badge, badge: l.badge || '', badgeBg: l.badge === 'SELLING FAST' ? '#93202E' : '#D1A456',
+        isBest, bestLabel: isFull ? 'Best match' : 'Closest match',
+        hasMatch: nW > 0, matchLabel: isFull ? 'Has all ' + nW + ' of your extras' : s.score + ' of ' + nW + ' extras',
+        matchBg: isFull ? '#E8F5EE' : '#F2F2F3', matchFg: isFull ? '#0F6B38' : '#686B81',
+        chips,
+        seat: l.seatText || 'Seat area set by the host',
+        hasRating: !!l.rating, rating: l.rating ? l.rating + ' (' + l.reviews + ')' : '',
+        hostLine: [l.host ? 'Hosted by ' + l.host : 'Homefans local hosts', l.max ? 'Up to ' + l.max + ' guests' : null].filter(Boolean).join(' · '),
+        inc: l.inc.map((t) => ({ text: t })), hasAlso: l.also.length > 0, also: l.also.map((t) => ({ text: t })),
+        dateHead: gameSel ? 'Your game' : l.kind === 'trip' ? 'Starts' : ds.length > 1 ? 'Dates in your search' : 'Date',
+        dateLabel: l.dateText || ds.slice(0, 2).map((d) => fmt(d[0])).join(' · '),
+        moreDates: ds.length > 2 ? '+ ' + plural(ds.length - 2, 'more date', 'more dates') : '',
+        price: money(s.price), total,
+        hasDiscount: !!applied, discount: applied ? 'With your ' + prize + '% off: ' + money(s.price * (1 - prize / 100)) + '/person' : ''
+      };
+    });
+
+    // Fill the gap: a standalone tour in the same city that adds a missing extra
+    const top = scored[0];
+    const missing = top ? wanted.filter((k) => !has(top.l, k)) : [];
+    const addon = missing.length ? sportL.find((l) => l.kind === 'tour' && inCity(l) && (team === 'any' || l.club === team) && missing.some((k) => has(l, k)) && (l.max == null || l.max >= guests)) : null;
+    const addonGives = addon ? missing.filter((k) => has(addon, k)).map((k) => EX[k].short.toLowerCase()) : [];
+
+    // ---------- Summaries ----------
+    const scope = [city === 'all' ? cfg.allCities : city, cfg.teams ? (team === 'any' ? 'any team' : team) : null, gameSel ? (sport === 'f1' ? gameSel.dateText : fmt(gameSel.d)) : rangeLabel.toLowerCase(), plural(guests, 'guest', 'guests')].filter(Boolean).join(' · ');
+    const sum1 = [cfg.label, city === 'all' ? cfg.allCities : city, cfg.teams ? (team === 'any' ? 'Any team' : team) : null, gameSel ? (sport === 'f1' ? gameSel.dateText : fmt(gameSel.d)) : rangeLabel].filter(Boolean).join(' · ');
+    const sum2 = nW ? wanted.map((k) => EX[k].short).join(', ') : 'No extras picked yet';
+    const sum3 = pool.length ? plural(pool.length, 'experience', 'experiences') + (nW ? ' · ' + full + ' with everything' : '') : 'Nothing on sale yet';
+
+    // ---------- Wheel ----------
+    const SEG = [15, 5, 10, 5, 10, 5, 15, 5, 10, 5];
+    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.email || '');
+    const spin = (e) => {
+      prevent(e);
+      if (!validEmail || this.state.phase === 'spinning') return;
+      const r = Math.random();
+      const p = r < 0.2 ? 15 : r < 0.5 ? 10 : 5;
+      const idx = SEG.map((v, i) => (v === p ? i : -1)).filter((i) => i >= 0);
+      const seg = idx[Math.floor(Math.random() * idx.length)];
+      const cur = this.state.deg || 0;
+      const target = (Math.floor(cur / 360) + 6) * 360 + (360 - (seg * 36 + 18)) + (Math.random() * 20 - 10);
+      const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.setState({ wheelOpen: true, phase: 'spinning', prize: p, deg: target });
+      if (this.timer) clearTimeout(this.timer);
+      this.timer = setTimeout(() => this.setState({ phase: 'won' }), reduce ? 200 : 4400);
+    };
+    const keepOpen = { wheelOpen: true, phase: phase, prize: prize, deg: deg };
+    const closeWheel = () => { if (this.state.phase === 'spinning') return; this.setState({ ...keepOpen, wheelOpen: false }); };
+
+    return {
+      heroPhoto: sport === 'f1' ? './assets/aa9e01b6774d0c21451d78cebaa45118.jpg' : './assets/5a580e55bc4a8b62ff6aca00f6592cb3.jpg',
+      sum1, sum2, sum3,
+      sportChips, cityChips, cityLabel: cfg.cityLabel, showTeams: cfg.teams, teamChips, rangeChips,
+      from, to,
+      onFrom: (e) => this.setState({ from: (e && e.target && e.target.value) || TODAY, range: 'custom', game: 'any' }),
+      onTo: (e) => this.setState({ to: (e && e.target && e.target.value) || '', range: 'custom', game: 'any' }),
+      guestsLabel: plural(guests, 'guest', 'guests'), guestMin: guests <= 1, guestMax: guests >= 12,
+      guestDown: () => this.setState({ guests: Math.max(1, this.state.guests - 1) }),
+      guestUp: () => this.setState({ guests: Math.min(12, this.state.guests + 1) }),
+      gamesTitle: sport === 'f1' ? 'Pick your race weekend' : 'Pick your game',
+      gamesNote: gamesArr.length ? plural(gamesArr.length, 'game', 'games') + ' on sale in your dates' : '',
+      gameRows, gamesHasMore: gamesArr.length > 7, gamesMoreLabel: st.gamesAll ? 'Show fewer games' : 'Show all ' + gamesArr.length + ' games',
+      toggleGames: () => this.setState({ gamesAll: !this.state.gamesAll }),
+      noGames: gamesArr.length === 0 && base.length === 0,
+      pickAnyGame: () => this.setState({ game: 'any', showAll: false }),
+      anyGamePressed: anyOn ? 'true' : 'false', anyGameBg: anyOn ? '#F4F8FF' : '#ffffff', anyGameBd: anyOn ? '#294768' : '#E9E9EB',
+      anyGameSub: plural(gamesArr.length, 'game', 'games') + ' · ' + plural(base.length, 'experience', 'experiences'),
+      anyGamePrice: baseMin != null ? 'From ' + money(baseMin) : '',
+      poolCountLabel: plural(afterGame.length, 'experience', 'experiences'), poolScope: 'for ' + scope,
+      seatChips, extraTiles,
+      hasWanted: nW > 0, clearExtras: () => this.setState({ extras: [], showAll: false }),
+      fullCountLabel: nW ? plural(full, 'experience has', 'experiences have') + ' all your extras' : 'Pick extras to rank your matches',
+      fullCountSub: nW ? 'out of ' + pool.length + ' for this game search' : plural(pool.length, 'experience', 'experiences') + ' for this game search',
+      seeMatchesLabel: 'See ' + plural(pool.length, 'match', 'matches'),
+      resultsSummary: plural(pool.length, 'experience', 'experiences') + ' · ' + scope + (nW ? ' · ranked by your ' + plural(nW, 'extra', 'extras') : ''),
+      sortChips: [['best', 'Best match'], ['price', 'Lowest price'], ['reviews', 'Most reviewed']].map((s) => ({ label: s[1], ...chip(s[0] === sortKey), pick: () => this.setState({ sort: s[0] }) })),
+      cards, noResults: pool.length === 0,
+      hasMore: scored.length > 6, moreLabel: st.showAll ? 'Show fewer' : 'Show all ' + scored.length + ' experiences',
+      toggleAll: () => this.setState({ showAll: !this.state.showAll }),
+      anyDate: () => this.setState({ range: 'any', from: TODAY, to: '', game: 'any' }),
+      anyTeam: () => this.setState({ team: 'any', game: 'any' }),
+      anySeat: () => this.setState({ seat: 'any' }),
+      hasAddon: !!addon,
+      addonHead: addon ? 'Add the missing ' + addonGives.join(' and ') + ' on another day' : '',
+      addonTitle: addon ? addon.title : '', addonSub: addon ? 'Runs most days · ' + plural(addon.reviews, 'review', 'reviews') + ' · Up to ' + addon.max + ' guests' : '',
+      addonPrice: addon ? money(addon.dates[0][1]) : '', addonUrl: addon ? BASE + addon.slug : '#results',
+      showPromo: !won, showApplied: !!applied,
+      appliedLabel: applied ? 'Your ' + prize + '% first-booking discount is shown on the prices below. Code [CODE] at checkout.' : '',
+      stickyTop: plural(pool.length, 'match', 'matches') + (nW ? ' · ' + full + ' with all extras' : ''),
+      stickyValue: scored.length ? 'From ' + money(Math.min.apply(null, scored.map((s) => s.price))) + '/person' : 'No matches yet',
+      bandTitle: won ? 'You won ' + prize + '% off your first booking' : 'First booking with Homefans? Spin for up to 15% off',
+      bandText: won ? (applied ? 'Your discount is on the prices above. Use code [CODE] at checkout.' : 'Show your prices with the discount, then use code [CODE] at checkout.') : 'Everyone wins 5%, 10% or 15% off their first experience. One spin per email, and the code arrives in your inbox.',
+      bandCanSpin: !won, bandCanApply: !!won && !applied,
+      openWheel: () => this.setState({ ...keepOpen, wheelOpen: true }),
+      closeWheel,
+      backdrop: (e) => { if (e && e.target === e.currentTarget) closeWheel(); },
+      wheelOpen, phaseForm: phase === 'form', phaseSpin: phase === 'spinning', phaseWon: phase === 'won',
+      wheelDeg: deg, wheelMs: phase === 'spinning' ? 4200 : 0,
+      email: st.email, consent: st.consent,
+      onEmail: (e) => this.setState({ email: e.target.value }),
+      onConsent: (e) => this.setState({ consent: !!e.target.checked }),
+      spin, spinDisabled: !validEmail, spinBg: validEmail ? '#528ED0' : '#9395A2',
+      wonTitle: prize ? prize + '% off' : '',
+      wonText: st.email ? 'We’ve sent your code to ' + st.email + '. It takes ' + prize + '% off your first Homefans booking.' : 'Your code is on its way to your inbox. It takes ' + (prize || 10) + '% off your first Homefans booking.',
+      copyLabel: st.copied ? 'Copied' : 'Copy',
+      copyCode: () => { try { if (navigator.clipboard) navigator.clipboard.writeText('[CODE]'); } catch (err) { } this.setState({ copied: true }); },
+      applyLabel: 'Show my prices with ' + (prize || 10) + '% off',
+      applyDiscount: () => this.setState({ ...keepOpen, wheelOpen: false, applied: true })
+    };
+  }
+}
+</script>
+<style>.pf-back{position:fixed;left:16px;bottom:16px;z-index:9999;background:#300045;color:#FFFDFA !important;font:600 14px/1 system-ui,sans-serif;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.2)}.pf-back:hover{background:#4a0a66}@media (max-width:760px){.pf-back{bottom:92px}}</style>
+<a class="pf-back" href="/homefans-design">← Back to case study</a>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homefans design system and concepts — Kristina Gaytandzhieva</title>
+<meta name="description" content="Kristina Gaytandzhieva — growth marketing and product design portfolio.">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFDFA}
+a{color:#040005}a:hover{color:#300045}
+.btn-primary:hover{filter:brightness(0.94);box-shadow:0 6px 18px rgba(230,176,63,0.35)}
+.btn-ghost:hover{background:#FFFDFA !important;color:#300045 !important}
+.navlink:hover{color:#040005}
+.next:hover{box-shadow:0 12px 32px rgba(48,0,69,0.10)}
+.phone:hover{transform:translateY(-4px)}
+@media (max-width:640px){.navlink{display:none !important}}
+/* nav */
+section[id]{scroll-margin-top:84px}
+.nav-dd-menu{opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity 160ms ease,transform 160ms ease,visibility 160ms}
+.nav-dd:hover .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu{opacity:1;visibility:visible;transform:none}
+.nav-dd:hover .nav-dd-trigger{color:#040005 !important}
+.nav-dd-item:hover{background:#F5EFE6}
+.nav-mobile{display:none}
+.nav-mobile summary{list-style:none;cursor:pointer}
+.nav-mobile summary::-webkit-details-marker{display:none}
+.nav-mobile .ic-close{display:none}
+.nav-mobile[open] .ic-close{display:block}
+.nav-mobile[open] .ic-open{display:none}
+.nav-m-link:hover{color:#300045 !important}
+@media (max-width:760px){.nav-desktop{display:none !important}.nav-mobile{display:block}}
+</style>
+
+<style>html{-webkit-text-size-adjust:100%}img{max-width:100%}</style>
+<style>html,body{overflow-x:clip}
+@media (max-width:720px){
+  [style*="repeat(auto-fit, minmax("],
+  [style*="grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr)"],
+  [style*="grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)"],
+  [style*="grid-template-columns: minmax(0, 2fr) minmax(0, 1fr)"]{grid-template-columns:minmax(0,1fr) !important}
+  figure,figure *{max-width:100%;box-sizing:border-box}
+}
+</style>
+<style>
+.toc{position:sticky;top:81px;z-index:9;margin-bottom:48px;background:#F5EFE6;border-bottom:1px solid #E9E2D6;box-shadow:0 8px 20px rgba(48,0,69,0.07)}
+.toc-in{max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toc-label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#300045;white-space:nowrap;margin-right:6px}
+.toc a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;color:#2A2530;font-size:15px;font-weight:600;padding:6px 14px 6px 6px;border-radius:999px;min-height:40px;box-sizing:border-box;background:#FFFDFA;border:1px solid #E9E2D6;transition:background .15s,border-color .15s}
+.toc a:hover{border-color:#300045}
+.toc-n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#F5EFE6;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#5C5762}
+.toc a.done .toc-n{background:#FFC94C;color:#040005}
+.toc a.on{background:#300045;border-color:#300045;color:#FFFDFA}
+.toc a.on .toc-n{background:#FFC94C;color:#040005}
+.toc-prog{height:3px}.toc-prog span{display:block;height:100%;width:0;background:#FFC94C}
+.toc-m{display:none}
+.toc-m summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 16px;min-height:52px;box-sizing:border-box}
+.toc-m summary::-webkit-details-marker{display:none}
+.toc-cur{flex:1 1 auto;min-width:0;font-weight:700;font-size:16px;color:#040005;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toc-count{font-size:14px;color:#5C5762;white-space:nowrap}
+.toc-m summary svg{flex:0 0 auto;transition:transform .2s}
+.toc-m[open] summary svg{transform:rotate(180deg)}
+.toc-list{display:flex;flex-direction:column;gap:6px;padding:0 16px 14px;max-height:60vh;overflow:auto}
+section[id]{scroll-margin-top:150px}
+@media (max-width:900px){.toc-in{display:none}.toc-m{display:block}section[id]{scroll-margin-top:150px}}
+@media (max-width:760px){.toc{top:83px}}
+</style>
+</head>
+<body>
+<div id="root">
+
+<div style="font-family: Figtree, system-ui, sans-serif; color: #040005; background: #FFFDFA; width: 100%">
+
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(255,253,250,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid #E9E2D6">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; position: relative">
+<a href="/" style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 800; font-size: 22px; text-decoration: none; color: #040005; letter-spacing: -0.02em">Kristina G.</a>
+<div class="nav-desktop" style="display: flex; align-items: center; gap: 28px; font-size: 16px; font-weight: 500">
+<div class="nav-dd" style="position: relative">
+<a class="navlink nav-dd-trigger" href="/#work" aria-haspopup="true" style="color: #5C5762; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 12px 0">Work<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></a>
+<div class="nav-dd-menu" style="position: absolute; top: 100%; left: -14px; min-width: 270px; background: #FFFDFA; border: 1px solid #E9E2D6; border-radius: 16px; box-shadow: 0 16px 40px rgba(48,0,69,0.12); padding: 8px; display: flex; flex-direction: column; gap: 2px; z-index: 20">
+<a class="nav-dd-item" href="/homefans-design" style="text-decoration: none; color: #040005; padding: 12px 14px; border-radius: 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Homefans</span><span style="font-size: 14px; color: #5C5762">Design system and concepts</span></a>
+<a class="nav-dd-item" href="/drops-of-emotions" style="text-decoration: none; color: #040005; padding: 12px 14px; border-radius: 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Drops of Emotions</span><span style="font-size: 14px; color: #5C5762">Brand, design &amp; build</span></a>
+<a class="nav-dd-item" href="/learnify" style="text-decoration: none; color: #040005; padding: 12px 14px; border-radius: 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Learnify Academy</span><span style="font-size: 14px; color: #5C5762">UX case study</span></a>
+<a class="nav-dd-item" href="/mymultisport" style="text-decoration: none; color: #040005; padding: 12px 14px; border-radius: 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">MyMultiSport</span><span style="font-size: 14px; color: #5C5762">UX case study</span></a>
+</div>
+</div>
+<a class="navlink" href="/#how" style="color: #5C5762; text-decoration: none">How I work</a>
+<a class="navlink" href="#resume" style="color: #5C5762; text-decoration: none">Resume</a>
+<a class="btn-primary" href="#contact" style="background: #FFC94C; color: #040005; text-decoration: none; padding: 12px 20px; border-radius: 12px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Get in touch</a>
+</div>
+<details class="nav-mobile">
+<summary aria-label="Menu" style="width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid #E9E2D6; display: flex; align-items: center; justify-content: center; color: #040005"><svg class="ic-open" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="ic-close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></summary>
+<div class="nav-mobile-panel" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFDFA; border-bottom: 1px solid #E9E2D6; box-shadow: 0 16px 32px rgba(48,0,69,0.10); padding: 8px 24px 24px; display: flex; flex-direction: column; font-size: 18px; font-weight: 600">
+<a class="nav-m-link" href="/#work" style="color: #040005; text-decoration: none; padding: 14px 0 6px">Work</a>
+<a class="nav-m-link" href="/homefans-design" style="color: #5C5762; text-decoration: none; padding: 10px 0 10px 16px; border-left: 2px solid #E9E2D6; font-weight: 500; font-size: 17px">Homefans</a>
+<a class="nav-m-link" href="/drops-of-emotions" style="color: #5C5762; text-decoration: none; padding: 10px 0 10px 16px; border-left: 2px solid #E9E2D6; font-weight: 500; font-size: 17px">Drops of Emotions</a>
+<a class="nav-m-link" href="/learnify" style="color: #5C5762; text-decoration: none; padding: 10px 0 10px 16px; border-left: 2px solid #E9E2D6; font-weight: 500; font-size: 17px">Learnify Academy</a>
+<a class="nav-m-link" href="/mymultisport" style="color: #5C5762; text-decoration: none; padding: 10px 0 10px 16px; border-left: 2px solid #E9E2D6; font-weight: 500; font-size: 17px">MyMultiSport</a>
+<a class="nav-m-link" href="/#how" style="color: #040005; text-decoration: none; padding: 14px 0; border-top: 1px solid #F0EBE3; margin-top: 8px">How I work</a>
+<a class="nav-m-link" href="#resume" style="color: #040005; text-decoration: none; padding: 14px 0; border-top: 1px solid #F0EBE3">Resume</a>
+<a class="btn-primary" href="#contact" style="background: #FFC94C; color: #040005; text-decoration: none; padding: 12px 20px; border-radius: 12px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; margin-top: 12px">Get in touch</a>
+</div>
+</details>
+</nav>
+</header>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 48px; display: flex; flex-direction: column; gap: 28px">
+<a href="/" style="font-size: 15px; font-weight: 600; color: #5C5762; text-decoration: none">← All case studies</a>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="background: #F5EFE6; border: 1px solid #E9E2D6; color: #040005; font-size: 14px; font-weight: 700; padding: 5px 12px; border-radius: 999px">Design system · UX/UI concepts</span>
+<span style="font-size: 15px; color: #5C5762; font-weight: 500">Homefans · Football travel marketplace</span>
+</div>
+<h1 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(34px, 4vw, 52px); line-height: 1.08; letter-spacing: -0.025em; max-width: 960px">Helping fans find the matchday that fits their trip</h1>
+<p style="margin: 0; font-size: clamp(18px, 1.6vw, 20px); line-height: 1.5; color: #5C5762; max-width: 780px">On Homefans, a club's experiences looked alike, and fans had to open them one by one to see which match and dates each covered. I set up a design system in Claude Design from the brand's existing Figma files, then used it to design two concepts that put the match first: new club pages and an experience finder.</p>
+</section>
+
+<nav class="toc" aria-label="On this page"><div class="toc-in"><span class="toc-label">On this page</span><a href="#problem"><span class="toc-n">1</span>Problem</a><a href="#system"><span class="toc-n">2</span>Design system</a><a href="#club"><span class="toc-n">3</span>Club pages</a><a href="#states"><span class="toc-n">4</span>Page states</a><a href="#finder"><span class="toc-n">5</span>Experience finder</a><a href="#prototype"><span class="toc-n">6</span>Prototypes</a><a href="#next"><span class="toc-n">7</span>Next steps</a></div><details class="toc-m"><summary><span class="toc-label">On this page</span><span class="toc-cur">Jump to a section</span><span class="toc-count">7 sections</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#300045" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="toc-list"><a href="#problem"><span class="toc-n">1</span>Problem</a><a href="#system"><span class="toc-n">2</span>Design system</a><a href="#club"><span class="toc-n">3</span>Club pages</a><a href="#states"><span class="toc-n">4</span>Page states</a><a href="#finder"><span class="toc-n">5</span>Experience finder</a><a href="#prototype"><span class="toc-n">6</span>Prototypes</a><a href="#next"><span class="toc-n">7</span>Next steps</a></div></details><div class="toc-prog" aria-hidden="true"><span></span></div></nav>
+
+<section aria-label="Project snapshot" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 56px">
+<div style="background: #F5EFE6; border: 1px solid #E9E2D6; border-radius: 24px; padding: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5762">Role</div><div style="font-size: 17px; font-weight: 600; line-height: 1.45">Solo, as a consultant: design system and UX/UI</div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5762">Status</div><div style="font-size: 17px; font-weight: 600; line-height: 1.45">Concepts, not live</div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5762">Deliverables</div><div style="font-size: 17px; font-weight: 600; line-height: 1.45">Design system · Club page template in 3 states · Experience finder · Desktop &amp; mobile</div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5762">Tools</div><div style="font-size: 17px; font-weight: 600; line-height: 1.45">Figma · Claude Design</div></div>
+</div>
+</section>
+
+<section aria-label="Concept screens" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 96px">
+<img src="/assets/hf/homefans-design-card.jpg" alt="The club page concept on desktop and the experience finder on a phone" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 24px">
+</section>
+
+<section id="problem" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 260px; min-width: 0"><h2 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(24px, 2.4vw, 30px); letter-spacing: -0.02em">The problem</h2></div>
+<div style="flex: 999 1 560px; min-width: 0; font-size: 18px; line-height: 1.6; color: #2A2530; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0">On homefans.com, a club's page listed its experiences with near-identical titles: several cards all called some version of "Boca Juniors Matchday Experience". The cards didn't say which match or dates each experience covered.</p>
+<p style="margin: 0">So a fan planning a trip to Buenos Aires had to open every experience, one by one, to find out what was on while they were in town.</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<figure style="margin: 0; background: #F5EFE6; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 20px">Titles that look the same</span><figcaption style="font-size: 17px; line-height: 1.55; color: #5C5762">What set experiences apart (seats, transport, extras, the host) was hidden on each page.</figcaption></figure>
+<figure style="margin: 0; background: #F5EFE6; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 20px">Dates one click away</span><figcaption style="font-size: 17px; line-height: 1.55; color: #5C5762">Fixtures and available dates only showed after opening an experience.</figcaption></figure>
+<figure style="margin: 0; background: #F5EFE6; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 20px">Listings first, trips second</span><figcaption style="font-size: 17px; line-height: 1.55; color: #5C5762">Fans start from their travel dates and the game they want to see, but the site started from listings.</figcaption></figure>
+</div>
+</section>
+
+<section id="system" style="background: #F5EFE6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5762">Design system</div>
+<h2 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 2.8vw, 36px); line-height: 1.1; letter-spacing: -0.025em">One system from scattered files</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #2A2530">The brand lived in four places: the website's Figma file, a Figma design system board, the Klaviyo email templates and a retired 2020 brand manual. I pulled them together into one design system in Claude Design. Every screen in this case study is built from it, so new pages come out on-brand from the first draft.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="background: #FFFDFA; border: 1px solid #E9E2D6; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: #300045">77</div><div style="font-size: 16px; line-height: 1.5; color: #5C5762">colour tokens: 29 named by role, each with a light and a navy value, plus the colour scales</div></div>
+<div style="background: #FFFDFA; border: 1px solid #E9E2D6; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: #300045">2</div><div style="font-size: 16px; line-height: 1.5; color: #5C5762">themes: light, as on the website, and navy, as in the social posts</div></div>
+<div style="background: #FFFDFA; border: 1px solid #E9E2D6; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: #300045">10</div><div style="font-size: 16px; line-height: 1.5; color: #5C5762">spacing steps, measured from the website frames, plus 5 corner radii and 2 shadows</div></div>
+<div style="background: #FFFDFA; border: 1px solid #E9E2D6; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: #300045">3</div><div style="font-size: 16px; line-height: 1.5; color: #5C5762">type families: Switzer for the product, Open Sans for marketing, a handwritten accent</div></div>
+</div>
+<div style="background: #FFFDFA; border: 1px solid #E9E2D6; border-radius: 24px; padding: clamp(20px, 3vw, 32px); display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; height: 64px; border-radius: 12px; overflow: hidden; border: 1px solid #E9E2D6"><span style="flex: 1; background: #001A53"></span><span style="flex: 1; background: #64AEFF"></span></div><span style="font-size: 15px; font-weight: 700">brand</span><span style="font-size: 13px; color: #5C5762">#001A53 · #64AEFF</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; height: 64px; border-radius: 12px; overflow: hidden; border: 1px solid #E9E2D6"><span style="flex: 1; background: #64AEFF"></span><span style="flex: 1; background: #64AEFF"></span></div><span style="font-size: 15px; font-weight: 700">accent</span><span style="font-size: 13px; color: #5C5762">#64AEFF · #64AEFF</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; height: 64px; border-radius: 12px; overflow: hidden; border: 1px solid #E9E2D6"><span style="flex: 1; background: #528ED0"></span><span style="flex: 1; background: #64AEFF"></span></div><span style="font-size: 15px; font-weight: 700">action</span><span style="font-size: 13px; color: #5C5762">#528ED0 · #64AEFF</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; height: 64px; border-radius: 12px; overflow: hidden; border: 1px solid #E9E2D6"><span style="flex: 1; background: #E5B45E"></span><span style="flex: 1; background: #E5B45E"></span></div><span style="font-size: 15px; font-weight: 700">gold</span><span style="font-size: 13px; color: #5C5762">#E5B45E · #E5B45E</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; height: 64px; border-radius: 12px; overflow: hidden; border: 1px solid #E9E2D6"><span style="flex: 1; background: #FF374F"></span><span style="flex: 1; background: #FF737E"></span></div><span style="font-size: 15px; font-weight: 700">signal</span><span style="font-size: 13px; color: #5C5762">#FF374F · #FF737E</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; height: 64px; border-radius: 12px; overflow: hidden; border: 1px solid #E9E2D6"><span style="flex: 1; background: #93202E"></span><span style="flex: 1; background: #FF737E"></span></div><span style="font-size: 15px; font-weight: 700">badge-urgent</span><span style="font-size: 13px; color: #5C5762">#93202E · #FF737E</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; height: 64px; border-radius: 12px; overflow: hidden; border: 1px solid #E9E2D6"><span style="flex: 1; background: #000F30"></span><span style="flex: 1; background: #ffffff"></span></div><span style="font-size: 15px; font-weight: 700">ink</span><span style="font-size: 13px; color: #5C5762">#000F30 · #FFFFFF</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; height: 64px; border-radius: 12px; overflow: hidden; border: 1px solid #E9E2D6"><span style="flex: 1; background: #F4F8FF"></span><span style="flex: 1; background: #001544"></span></div><span style="font-size: 15px; font-weight: 700">surface-tint</span><span style="font-size: 13px; color: #5C5762">#F4F8FF · #001544</span></div>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #5C5762">Each token is named by its job (surface, ink, action, badge), not its colour, and carries a note on where it's used. That's what lets Claude Design, or a developer, pick the right value without guessing.</p>
+</div>
+</section>
+
+<section id="club" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5762">Concept 1 · Club pages</div>
+<h2 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 2.8vw, 36px); line-height: 1.1; letter-spacing: -0.025em">The match comes first</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #2A2530">A club page that answers "what's on, and when?" before anything else. The upcoming home fixtures sit in the hero, and every experience is grouped under the match it includes a ticket for.</p>
+</div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 16px">
+<img src="/assets/hf/club-many-hero.jpg" alt="Boca Juniors club page: hero with upcoming home fixtures and prices" loading="lazy" style="width: 100%; display: block; border-radius: 18px; border: 1px solid #E9E2D6">
+</figure>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 20px">Fixtures up front</span><span style="font-size: 17px; line-height: 1.55; color: #5C5762">Date, opponent, stadium and a "from" price for each home match, right in the hero.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 20px">Grouped by match</span><span style="font-size: 17px; line-height: 1.55; color: #5C5762">Experiences sit under their match. Tours that don't need a match go in "Beyond matchday".</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 20px">Cards that show the difference</span><span style="font-size: 17px; line-height: 1.55; color: #5C5762">Seats, length, rating and a badge on every card, so similar titles stop mattering.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 20px">Know before you go</span><span style="font-size: 17px; line-height: 1.55; color: #5C5762">The questions fans ask before booking (tickets, meeting point, date changes, ID, insurance), answered on the page.</span></div>
+</div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 16px">
+<img src="/assets/hf/club-many-bymatch.jpg" alt="Experiences grouped under each Boca Juniors match, with seats, ratings and prices on each card" loading="lazy" style="width: 100%; display: block; border-radius: 18px; border: 1px solid #E9E2D6">
+<figcaption style="font-size: 16px; color: #5C5762">Three experiences for one match, side by side: the seats and extras show what makes each one different.</figcaption>
+</figure>
+</section>
+
+<section id="states" style="background: #F5EFE6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5762">Page states</div>
+<h2 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 2.8vw, 36px); line-height: 1.1; letter-spacing: -0.025em">Designed for every fixture list</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #2A2530">Leagues confirm fixtures late, so a club can have several matches on sale, one, or none. The template handles all three, and works for any club.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 32px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 14px"><img src="/assets/hf/club-many-hero.jpg" alt="Club page with several upcoming fixtures" loading="lazy" style="width: 100%; display: block; border-radius: 14px; border: 1px solid #E9E2D6"><figcaption style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 19px">Several dates</span><span style="font-size: 16px; line-height: 1.55; color: #5C5762">Every upcoming fixture in the hero, each one a shortcut to its experiences.</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 14px"><img src="/assets/hf/club-one-hero.jpg" alt="Club page with one upcoming fixture" loading="lazy" style="width: 100%; display: block; border-radius: 14px; border: 1px solid #E9E2D6"><figcaption style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 19px">One date</span><span style="font-size: 16px; line-height: 1.55; color: #5C5762">The hero shows the next fixture, and the list shrinks to fit.</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 14px"><img src="/assets/hf/club-none-hero.jpg" alt="Club page with no fixtures on sale, offering fixture alerts" loading="lazy" style="width: 100%; display: block; border-radius: 14px; border: 1px solid #E9E2D6"><figcaption style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 19px">No dates yet</span><span style="font-size: 16px; line-height: 1.55; color: #5C5762">No dead end: the main button becomes "Get fixture alerts", and the stadium tour is offered for fans already in town.</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 14px"><img src="/assets/hf/club-river-hero.jpg" alt="The same template as a River Plate club page" loading="lazy" style="width: 100%; display: block; border-radius: 14px; border: 1px solid #E9E2D6"><figcaption style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 19px">Any club</span><span style="font-size: 16px; line-height: 1.55; color: #5C5762">The same template as a River Plate page: new club pages without a new design.</span></figcaption></figure>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; max-width: 560px">
+<img src="/assets/hf/club-mobile-1.jpg" alt="Club page on a phone: hero, fixtures and a sticky price bar" loading="lazy" style="width: 100%; display: block; border-radius: 22px; box-shadow: 0 12px 32px rgba(2,3,51,0.18)">
+<img src="/assets/hf/club-mobile-2.jpg" alt="Club page on a phone: experiences grouped by match" loading="lazy" style="width: 100%; display: block; border-radius: 22px; box-shadow: 0 12px 32px rgba(2,3,51,0.18)">
+</div>
+<p style="margin: -16px 0 0; font-size: 16px; color: #5C5762">On a phone, a sticky bar keeps the lowest price and the next date in reach.</p>
+</div>
+</section>
+
+<section id="finder" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5762">Concept 2 · Experience finder</div>
+<h2 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 2.8vw, 36px); line-height: 1.1; letter-spacing: -0.025em">Start from the trip, not the listing</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #2A2530">For fans who know when they're travelling but not what to book. Three steps on one page, and the matches update as they go.</p>
+</div>
+<img src="/assets/hf/finder-hero.jpg" alt="Experience finder hero with the three steps: the game, your extras, your matches" loading="lazy" style="width: 100%; display: block; border-radius: 18px; border: 1px solid #E9E2D6">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5762">Step 1</span><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 22px">Choose your game</span><span style="font-size: 17px; line-height: 1.55; color: #5C5762">Sport, city, team, dates and group size. Fans see every game on sale in their dates with a "from" price, or keep "any game in my dates".</span></div>
+<img src="/assets/hf/finder-step1.jpg" alt="Step 1: filters for sport, city, dates, guests and team, and the games on sale" loading="lazy" style="width: 100%; display: block; border-radius: 14px; border: 1px solid #E9E2D6">
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5762">Step 2</span><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 22px">Add the local extras</span><span style="font-size: 17px; line-height: 1.55; color: #5C5762">Pre-match with locals, food and drinks, transport, a stadium tour, a neighbourhood walk, hotel nights. Each tile shows how many experiences include it ("in 4 of 10"), so nobody picks an extra no one offers.</span></div>
+<img src="/assets/hf/finder-step2.jpg" alt="Step 2: extras as tiles, each showing how many experiences include it" loading="lazy" style="width: 100%; display: block; border-radius: 14px; border: 1px solid #E9E2D6">
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5762">Step 3</span><span style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 22px">Your matches</span><span style="font-size: 17px; line-height: 1.55; color: #5C5762">Ranked by fit: experiences with all the chosen extras first, then "missing some of your extras". Every card shows the dates in the search, the seats, the host and the price for the whole group.</span></div>
+<img src="/assets/hf/finder-results.jpg" alt="Step 3: matches ranked by how many chosen extras they include" loading="lazy" style="width: 100%; display: block; border-radius: 14px; border: 1px solid #E9E2D6">
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; max-width: 560px">
+<img src="/assets/hf/finder-mobile-1.jpg" alt="Experience finder on a phone: the three steps" loading="lazy" style="width: 100%; display: block; border-radius: 22px; box-shadow: 0 12px 32px rgba(2,3,51,0.18)">
+<img src="/assets/hf/finder-mobile-2.jpg" alt="Experience finder on a phone: ranked matches" loading="lazy" style="width: 100%; display: block; border-radius: 22px; box-shadow: 0 12px 32px rgba(2,3,51,0.18)">
+</div>
+<p style="margin: -16px 0 0; font-size: 16px; color: #5C5762">On a phone, a sticky bar counts the matches that fit and shows the lowest price as fans change their choices.</p>
+</section>
+
+<section id="prototype" aria-label="Clickable prototypes" style="background: #300045; color: #FFFDFA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 56px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #FFC94C">Clickable prototypes</div>
+<h2 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 2.8vw, 36px); line-height: 1.08; letter-spacing: -0.025em">Try them yourself</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: rgba(255,253,250,0.82)">Both concepts run in the browser, on desktop and on a phone. In the finder, change the game, dates and extras and watch the matches re-rank. On the club page, open each match to see its experiences.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
+<a class="btn-primary" href="/prototypes/homefans-finder/" style="background: #FFC94C; color: #040005; text-decoration: none; padding: 16px 26px; border-radius: 12px; font-size: 18px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Open the experience finder</a>
+<a class="btn-ghost" href="/prototypes/homefans-club/" style="color: #FFFDFA; text-decoration: none; padding: 15px 24px; border-radius: 12px; font-size: 18px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border: 1.5px solid rgba(255,253,250,0.5)">Open the club page</a>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: rgba(255,253,250,0.72)">More club page states: <a href="/prototypes/homefans-club/one-date.html" style="color: #FFFDFA">one date</a> · <a href="/prototypes/homefans-club/no-dates.html" style="color: #FFFDFA">no dates</a> · <a href="/prototypes/homefans-club/river.html" style="color: #FFFDFA">River Plate</a></p>
+</div>
+<a class="phone" href="/prototypes/homefans-finder/" aria-label="Open the experience finder" style="justify-self: center; display: block; width: 320px; background: #0B0B12; border-radius: 48px; padding: 12px; box-shadow: 0 30px 70px rgba(0,0,0,0.45); transition: transform 200ms ease">
+<img src="/assets/hf/finder-mobile-1.jpg" alt="" style="width: 100%; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; display: block; border-radius: 38px">
+</a>
+</div>
+</section>
+
+<section id="next" aria-label="Next steps" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5762">Next steps</div>
+<h2 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 2.8vw, 36px); line-height: 1.1; letter-spacing: -0.025em">What I'd test next</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #2A2530">These are concepts, so nothing has been measured yet. This is what I'd test before building them.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div style="border: 1px solid #E9E2D6; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5762">Match first</div><div style="font-size: 18px; line-height: 1.55">Whether grouping by match gets more fans from a club page to an experience, and on to checkout.</div></div>
+<div style="border: 1px solid #E9E2D6; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 10px"><div style="font-family: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5762">The finder</div><div style="font-size: 18px; line-height: 1.55">Whether fans who use it book more often, and which extras they actually pick.</div></div>
+<div style="border: 1px solid #E9E2D6; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5762">Paid traffic</div><div style="font-size: 18px; line-height: 1.55">Club pages as landing pages for club-name searches on Google Ads, against today's pages.</div></div>
+</div>
+</section>
+
+<section aria-label="Next case study" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 96px">
+<a class="next" href="/drops-of-emotions" style="text-decoration: none; color: #040005; border: 1px solid #E9E2D6; border-radius: 24px; padding: 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; transition: all 200ms ease">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5762">Next case study</div>
+<div style="font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em">From redesign to a live online shop for a handmade brand</div>
+<div style="font-size: 16px; color: #5C5762">Drops of Emotions · Brand, design &amp; build</div>
+</div>
+<span style="font-size: 28px; font-weight: 600" aria-hidden="true">→</span>
+</a>
+</section>
+
+<footer id="contact" style="background: #300045; color: #FFFDFA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 40px; display: flex; flex-direction: column; gap: 64px">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
+<h2 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(34px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.025em">Let's work together.</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: rgba(255,253,250,0.8); max-width: 540px">Looking for a product designer who understands growth? I'd like to hear about it.</p>
+<div id="resume" style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px">
+<a class="btn-primary" href="/assets/d/Kristina_Gaytandzhieva_CV_2026.pdf" target="_blank" rel="noopener" download="Kristina_Gaytandzhieva_CV_2026.pdf" style="background: #FFC94C; color: #040005; text-decoration: none; padding: 16px 28px; border-radius: 12px; font-size: 18px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download my CV</a>
+<span style="font-size: 16px; color: rgba(255,253,250,0.72)">or email <a href="mailto:kristina.st.ivanova@gmail.com" style="color: #FFFDFA; text-decoration: underline; text-underline-offset: 3px">kristina.st.ivanova@gmail.com</a></span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255,253,250,0.18); font-size: 15px; color: rgba(255,253,250,0.72)">
+<span>© Kristina Gaytandzhieva 2026</span>
+<a href="https://www.linkedin.com/in/kristina-gaitanova/" target="_blank" rel="noopener" style="color: rgba(255,253,250,0.85)">LinkedIn</a>
+</div>
+</div>
+</footer>
+
+</div>
+</div>
+
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.nav-mobile-panel a');if(a){var d=a.closest('details');if(d)d.open=false}});</script>
+
+<script>(function(){var nav=document.querySelector('.toc');if(!nav)return;var links=[].slice.call(nav.querySelectorAll('.toc-in a'));var mlinks=[].slice.call(nav.querySelectorAll('.toc-list a'));var ids=links.map(function(a){return a.getAttribute('href').slice(1)});var secs=ids.map(function(id){return document.getElementById(id)});var cur=nav.querySelector('.toc-cur'),cnt=nav.querySelector('.toc-count'),bar=nav.querySelector('.toc-prog span'),det=nav.querySelector('.toc-m');var last=-2;function upd(){var y=nav.getBoundingClientRect().bottom+24,idx=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=y)idx=i});var h=document.documentElement.scrollHeight-innerHeight;if(bar)bar.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%';if(idx===last)return;last=idx;[links,mlinks].forEach(function(L){L.forEach(function(a,i){a.classList.toggle('on',i===idx);a.classList.toggle('done',i<idx)})});if(cur)cur.textContent=idx<0?'Jump to a section':links[idx].textContent.replace(/^\d+/,'');if(cnt)cnt.textContent=idx<0?ids.length+' sections':(idx+1)+' of '+ids.length;var a=links[idx];}window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);mlinks.forEach(function(a){a.addEventListener('click',function(){if(det)det.open=false})});upd()})();</script>
+</body>
+</html>
