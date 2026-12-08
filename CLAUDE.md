@@ -20,7 +20,7 @@ Kristina's personal portfolio: a senior growth marketer with hands-on UX trainin
 - Drops of Emotions: the old/new logo pair under "1. Brand refresh" is capped at 720px wide (not full width).
 - Case study pages keep their gold tag above the title (Kristina's choice); only the homepage cards lost theirs.
 - Design case studies: the "Looking back at v1 · what I'd fix" critique is a small bordered box between Version 1 and Version 2 (no longer a purple section, and not in the table of contents).
-- `prototypes/`: clickable prototypes linked from the UX case studies (`learnify/`, `learnify-desktop/`, `drops/`).
+- `prototypes/`: clickable prototypes linked from the UX case studies (`learnify/`, `learnify-desktop/`, `drops/`). The `learnify/` and `drops/` home screens (`index.html`) carry `<base href="/prototypes/<name>/">` right after the charset line, so their relative links work when Vercel serves the folder without a trailing slash. Keep it when editing them.
 - `assets/`: images (webp/jpg/png, already compressed) and `Kristina_Gaytandzhieva_CV_2026.pdf`. To update the CV, replace the PDF and keep the file name.
 - `404.html`, `favicon.svg`.
 - Styles are inline on each page (a `<style>` block plus inline `style=""` attributes from the export). There is no shared stylesheet, so a global style change means editing every page.
