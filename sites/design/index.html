@@ -70,10 +70,10 @@ section[id]{scroll-margin-top:150px}
 @media (max-width:760px){.toc{top:83px}}
 </style>
 <style>
-.bigcard-frame img{transition:filter 300ms ease}
-.bigcard:hover .bigcard-frame img{filter:brightness(1.04)}
-@media (max-width:760px){.bigcard-frame{padding:20px 0 !important}}
-.bigcard:hover .bigcard-cta{color:#300045;text-decoration:underline;text-underline-offset:4px}
+.bigcard .bc-media img{transition:filter 300ms ease}
+.bigcard:hover .bc-media img{filter:brightness(1.03)}
+@media (max-width:900px){.bc-grid{grid-template-columns:minmax(0,1fr) !important;gap:32px !important}.bc-text{order:2 !important}.bc-shape{width:80% !important;height:46% !important;top:6% !important}}
+.bigcard:hover .bigcard-cta{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:760px){.hero-photo{display:none !important}.hero{padding-top:48px !important;padding-bottom:72px !important}}
 </style>
 </head>
@@ -131,72 +131,68 @@ section[id]{scroll-margin-top:150px}
 </div>
 </section>
 
-<section id="work" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 120px; display: flex; flex-direction: column; gap: 56px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<section id="work" style="padding: 0 0 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 56px; box-sizing: border-box"><div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5762">Selected work</div>
 <h2 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.08; letter-spacing: -0.025em">Four case studies, from research to a live product</h2>
+</div></div>
+<a class="bigcard" href="/homefans-design.html" style="display: block; position: relative; overflow: hidden; text-decoration: none; color: #FFFDFA; background: #001A53">
+<div class="bc-shape" aria-hidden="true" data-px="60" style="position: absolute; top: 12%; height: 76%; width: 58%; right: 0; border-radius: 999px 0 0 999px; background: #0D2F73"></div>
+<div class="bc-grid" style="position: relative; max-width: 1200px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) 24px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center">
+<div class="bc-text" style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="background: #FFC94C; color: #040005; font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 999px">Concepts</span><span style="font-size: 15px; color: rgba(255,253,250,0.8); font-weight: 500">Homefans · Football travel marketplace</span></div>
+<h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.1; letter-spacing: -0.02em">Helping fans find the matchday that fits their trip</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: rgba(255,253,250,0.8)">A design system pulled together from four sources, then two match-first concepts built with it: club pages in three states and an experience finder.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px"><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,253,250,0.35)">Design system</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,253,250,0.35)">UX/UI</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,253,250,0.35)">Desktop &amp; mobile</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,253,250,0.35)">Clickable prototypes</span></div>
+<span class="bigcard-cta" style="font-size: 17px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; padding-top: 8px">View case study <span aria-hidden="true">→</span></span>
 </div>
-<a class="bigcard" href="/homefans-design.html" style="text-decoration: none; color: #040005; display: flex; flex-direction: column; gap: 28px">
-<div class="bigcard-frame" style="position: relative; overflow: hidden; margin: 0 calc(50% - 50vw); background: #001A53; padding: clamp(28px, 5vw, 72px) 24px">
-<img src="/assets/hf/homefans-design-card.jpg" alt="The Homefans club page and experience finder concepts" data-px="36" style="display: block; margin: 0 auto; width: auto; height: auto; max-width: min(1240px, 100%); max-height: 80vh; will-change: transform">
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: flex-start; justify-content: space-between">
-<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="background: #300045; color: #FFFDFA; font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 999px">Concepts</span><span style="font-size: 15px; color: #5C5762; font-weight: 500">Homefans · Football travel marketplace</span></div>
-<h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.12; letter-spacing: -0.02em">Helping fans find the matchday that fits their trip</h3>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #5C5762; max-width: 680px">A design system pulled together from four sources, then two match-first concepts built with it: club pages in three states and an experience finder.</p>
-</div>
-<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #E9E2D6; color: #2A2530">Design system</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #E9E2D6; color: #2A2530">UX/UI</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #E9E2D6; color: #2A2530">Desktop &amp; mobile</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #E9E2D6; color: #2A2530">Clickable prototypes</span></div>
-<span class="bigcard-cta" style="font-size: 17px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px">View case study <span aria-hidden="true">→</span></span>
+<div class="bc-media">
+<img src="/assets/mock/homefans.webp" alt="The Homefans club page concept on desktop and the experience finder on a phone" data-px="18" style="display: block; width: 100%; height: auto; will-change: transform">
 </div>
 </div>
 </a>
-<a class="bigcard" href="/drops-of-emotions.html" style="text-decoration: none; color: #040005; display: flex; flex-direction: column; gap: 28px">
-<div class="bigcard-frame" style="position: relative; overflow: hidden; margin: 0 calc(50% - 50vw); background: #F5E9EB; padding: clamp(28px, 5vw, 72px) 24px">
-<img src="/assets/drops-card.jpg" alt="Drops of Emotions website and custom order redesign" data-px="36" loading="lazy" style="display: block; margin: 0 auto; width: auto; height: auto; max-width: min(1240px, 100%); max-height: 80vh; will-change: transform">
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: flex-start; justify-content: space-between">
-<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<a class="bigcard bc-rev" href="/drops-of-emotions.html" style="display: block; position: relative; overflow: hidden; text-decoration: none; color: #040005; background: #F5E9EB">
+<div class="bc-shape" aria-hidden="true" data-px="60" style="position: absolute; top: 12%; height: 76%; width: 58%; left: 0; border-radius: 0 999px 999px 0; background: #EBD3DA"></div>
+<div class="bc-grid" style="position: relative; max-width: 1200px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) 24px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: center">
+<div class="bc-text" style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start; order: 2">
 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="background: #300045; color: #FFFDFA; font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 999px">Live</span><span style="font-size: 15px; color: #5C5762; font-weight: 500">Drops of Emotions · Handmade jewellery</span></div>
-<h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.12; letter-spacing: -0.02em">From redesign to a live online shop for a handmade brand</h3>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #5C5762; max-width: 680px">A refreshed identity and a guided order form, critiqued and redesigned, then a new shop designed in Claude Design and built with Claude: Stripe checkout, courier integration and its own admin.</p>
+<h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.1; letter-spacing: -0.02em">From redesign to a live online shop for a handmade brand</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #5C5762">A refreshed identity and a guided order form, critiqued and redesigned, then a new shop designed in Claude Design and built with Claude: Stripe checkout, courier integration and its own admin.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px"><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(4,0,5,0.16)">Brand</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(4,0,5,0.16)">UX/UI</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(4,0,5,0.16)">Built with Claude</span></div>
+<span class="bigcard-cta" style="font-size: 17px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; padding-top: 8px">View case study <span aria-hidden="true">→</span></span>
 </div>
-<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #E9E2D6; color: #2A2530">Brand</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #E9E2D6; color: #2A2530">UX/UI</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #E9E2D6; color: #2A2530">Built with Claude</span></div>
-<span class="bigcard-cta" style="font-size: 17px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px">View case study <span aria-hidden="true">→</span></span>
+<div class="bc-media">
+<img src="/assets/mock/drops.webp" alt="The Drops of Emotions home page and custom order form" data-px="18" loading="lazy" style="display: block; width: 100%; height: auto; will-change: transform">
 </div>
 </div>
 </a>
-<a class="bigcard" href="/learnify.html" style="text-decoration: none; color: #040005; display: flex; flex-direction: column; gap: 28px">
-<div class="bigcard-frame" style="position: relative; overflow: hidden; margin: 0 calc(50% - 50vw); background: #E4E6FF; padding: clamp(28px, 5vw, 72px) 24px">
-<img src="/assets/learnify-card.jpg" alt="Learnify Academy redesigned mobile screens" data-px="36" loading="lazy" style="display: block; margin: 0 auto; width: auto; height: auto; max-width: min(1240px, 100%); max-height: 80vh; will-change: transform">
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: flex-start; justify-content: space-between">
-<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<a class="bigcard" href="/learnify.html" style="display: block; position: relative; overflow: hidden; text-decoration: none; color: #040005; background: #E4E6FF">
+<div class="bc-shape" aria-hidden="true" data-px="60" style="position: absolute; top: 12%; height: 76%; width: 58%; right: 0; border-radius: 999px 0 0 999px; background: #D2D5FA"></div>
+<div class="bc-grid" style="position: relative; max-width: 1200px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) 24px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center">
+<div class="bc-text" style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="font-size: 15px; color: #5C5762; font-weight: 500">Learnify Academy · E-learning</span></div>
-<h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.12; letter-spacing: -0.02em">Helping motivated learners finish what they start</h3>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #5C5762; max-width: 680px">Five user interviews, a first version and an honest critique of it, then a redesigned course builder and checkout for mobile and desktop.</p>
+<h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.1; letter-spacing: -0.02em">Helping motivated learners finish what they start</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #5C5762">Five user interviews, a first version and an honest critique of it, then a redesigned course builder and checkout for mobile and desktop.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px"><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(4,0,5,0.16)">Research</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(4,0,5,0.16)">UX/UI</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(4,0,5,0.16)">Clickable prototype</span></div>
+<span class="bigcard-cta" style="font-size: 17px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; padding-top: 8px">View case study <span aria-hidden="true">→</span></span>
 </div>
-<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #E9E2D6; color: #2A2530">Research</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #E9E2D6; color: #2A2530">UX/UI</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #E9E2D6; color: #2A2530">Clickable prototype</span></div>
-<span class="bigcard-cta" style="font-size: 17px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px">View case study <span aria-hidden="true">→</span></span>
+<div class="bc-media">
+<img src="/assets/mock/learnify.webp" alt="Learnify home, module picker and course review screens" data-px="18" loading="lazy" style="display: block; width: 100%; height: auto; will-change: transform">
 </div>
 </div>
 </a>
-<a class="bigcard" href="/mymultisport.html" style="text-decoration: none; color: #040005; display: flex; flex-direction: column; gap: 28px">
-<div class="bigcard-frame" style="position: relative; overflow: hidden; margin: 0 calc(50% - 50vw); background: #EBEDFA; padding: clamp(28px, 5vw, 72px) 24px">
-<img src="/assets/multisport-card.jpg" alt="MyMultiSport redesigned booking screens" data-px="36" loading="lazy" style="display: block; margin: 0 auto; width: auto; height: auto; max-width: min(1240px, 100%); max-height: 80vh; will-change: transform">
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: flex-start; justify-content: space-between">
-<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<a class="bigcard bc-rev" href="/mymultisport.html" style="display: block; position: relative; overflow: hidden; text-decoration: none; color: #040005; background: #EBEDFA">
+<div class="bc-shape" aria-hidden="true" data-px="60" style="position: absolute; top: 12%; height: 76%; width: 58%; left: 0; border-radius: 0 999px 999px 0; background: #DADEF5"></div>
+<div class="bc-grid" style="position: relative; max-width: 1200px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) 24px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: center">
+<div class="bc-text" style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start; order: 2">
 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="font-size: 15px; color: #5C5762; font-weight: 500">MyMultiSport · Fitness benefits app</span></div>
-<h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.12; letter-spacing: -0.02em">Adding activity scheduling, then making it better</h3>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #5C5762; max-width: 680px">An MVP that turns a digital membership card into a daily companion, then a redesign that took booking from about 10 screens down to 3 steps.</p>
+<h3 style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.1; letter-spacing: -0.02em">Adding activity scheduling, then making it better</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #5C5762">An MVP that turns a digital membership card into a daily companion, then a redesign that took booking from about 10 screens down to 3 steps.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px"><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(4,0,5,0.16)">MVP feature</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(4,0,5,0.16)">UX/UI</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(4,0,5,0.16)">v1 → v2</span></div>
+<span class="bigcard-cta" style="font-size: 17px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; padding-top: 8px">View case study <span aria-hidden="true">→</span></span>
 </div>
-<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #E9E2D6; color: #2A2530">MVP feature</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #E9E2D6; color: #2A2530">UX/UI</span><span style="font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #E9E2D6; color: #2A2530">v1 → v2</span></div>
-<span class="bigcard-cta" style="font-size: 17px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px">View case study <span aria-hidden="true">→</span></span>
+<div class="bc-media">
+<img src="/assets/mock/multisport.webp" alt="MyMultiSport activities, add activity and booking screens" data-px="18" loading="lazy" style="display: block; width: 100%; height: auto; will-change: transform">
 </div>
 </div>
 </a>
