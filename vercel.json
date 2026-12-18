@@ -1,5 +1,16 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [{ "source": "/sites/:path*", "destination": "/", "permanent": false }]
+  "redirects": [
+    {
+      "source": "/sites/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/katalysta",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
 }

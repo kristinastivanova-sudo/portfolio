@@ -9,12 +9,11 @@ so nobody can find one version from another. Run after any change in src/:
 import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
-PAGES = ['index', 'homefans', 'grow-by-mia', 'katalysta', 'vitesse-running', 'geegee', 'ahoy-connect',
+PAGES = ['index', 'homefans', 'grow-by-mia', 'vitesse-running', 'geegee', 'ahoy-connect',
          'luxe-lips', 'plantsnap', 'story-of-lola', 'learnify', 'drops-of-emotions', 'mymultisport']
 
 # Wording used on several pages (titles also appear in homepage cards and next-project cards).
 ENT_ALL = [
-    ('Scaling an AI-driven EdTech platform in a new market', 'Launching an AI-driven EdTech platform in a new market'),
     ('Planning and building social content for a B2B community platform', 'Building a scalable B2B content engine for a SaaS platform'),
     ('A last-minute Black Friday campaign on a small budget', 'Doubling Black Friday sales with a staged paid-social campaign'),
     ('Leading marketing for a football travel marketplace, with AI built into the workflow',
@@ -33,8 +32,6 @@ ENT_PAGE = {
    "As a consultant, leading the social and PPC teams and setting up their processes, owning Meta Ads and lifecycle email, and aligning campaigns with sales and supply."),
   ("Lead magnets, email flows and paid ads that turned cold leads into buyers of a €5,000 flagship program.",
    "A full-funnel system of lead magnets, lifecycle email and paid media that converted cold audiences into buyers of a €5,000 program."),
-  ("Fear-specific lead magnets, concrete career messaging and behavior-based emails that turned a 0.7% conversion launch in Georgia into a profitable engine.",
-   "Market entry in Georgia: audience research, outcome-focused messaging and behaviour-based lifecycle email that lifted conversion from 0.7% to 1.8% and made the market profitable."),
   ("Performance marketing across Google UAC, Apple Search Ads and Meta, optimized for real runs instead of installs.",
    "Performance marketing across Google UAC, Apple Search Ads and Meta, measured on activation (real runs), not installs."),
   ("Research and positioning, then paid acquisition across TikTok, Snapchat and Meta in New Zealand, Australia and the UK.",
@@ -69,10 +66,6 @@ ENT_PAGE = {
  'grow-by-mia': [
   ("a full funnel of lead magnets, webinars, email flows and Meta Ads that sold a €5,000 flagship program to 100+ women.",
    "a full-funnel system of lead magnets, webinars, lifecycle email and Meta Ads that sold a €5,000 flagship program to 100+ customers."),
- ],
- 'katalysta': [
-  ("How fear-specific lead magnets, concrete career messaging and behavior-based emails turned a 0.7% conversion launch in Georgia into a profitable, scalable engine within 12 months.",
-   "Market entry in Georgia: targeted lead magnets, outcome-focused career messaging and behaviour-based email turned a 0.7% conversion launch into a profitable, scalable market within 12 months."),
  ],
  'geegee': [
   ("Research, positioning and paid acquisition for a Gen Z MicroSports app. After defining who it was for and what to say, I ran install campaigns across five channels over five months, cutting the cost of an install by 77% along the way.",
